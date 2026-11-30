@@ -25,6 +25,11 @@ const series = [
       'machine-learning-artifact',
       'machine-learning-dataset-explorer',
       'machine-learning-char-encoding',
+      'machine-learning-language-id',
+      'machine-learning-char-lm',
+      'machine-learning-word-alignment',
+      'machine-learning-language-distance',
+      'machine-learning-script-readability',
     ],
   },
 ];
