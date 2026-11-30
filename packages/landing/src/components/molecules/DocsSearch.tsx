@@ -8,9 +8,11 @@ import { PiMagnifyingGlass } from 'react-icons/pi';
 import { sectionLabel } from '@/lib/sections';
 
 interface SearchEntry {
+  kind: 'doc' | 'post';
   slug: string;
   title: string;
   section: string;
+  href: string;
   headings: string[];
   text: string;
 }
@@ -32,8 +34,6 @@ const INDEX_URL =
     : '/api/search-index';
 
 const MAX_RESULTS = 8;
-
-const docHref = (slug: string): string => (slug ? `/docs/${slug}/` : '/docs/');
 
 const search = (index: SearchEntry[], query: string): Result[] => {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -130,7 +130,7 @@ const DocsSearch: FC = () => {
       setActive((a) => Math.max(a - 1, -1));
     } else if (e.key === 'Enter' && active >= 0 && results[active]) {
       e.preventDefault();
-      go(docHref(results[active].entry.slug));
+      go(results[active].entry.href);
     }
   };
 
@@ -160,9 +160,9 @@ const DocsSearch: FC = () => {
           ) : (
             <ul>
               {results.map((r, i) => (
-                <li key={r.entry.slug || 'index'}>
+                <li key={`${r.entry.kind}:${r.entry.slug || 'index'}`}>
                   <Link
-                    href={docHref(r.entry.slug)}
+                    href={r.entry.href}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => {
                       setOpen(false);

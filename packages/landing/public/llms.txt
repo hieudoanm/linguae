@@ -21,3 +21,16 @@
 ### overview
 
 - [linguae documentation](https://hieudoanm.github.io/linguae/docs/)
+
+## Blog
+
+- [Blog index](https://hieudoanm.github.io/linguae/blog/)
+- [Series](https://hieudoanm.github.io/linguae/blog/series/)
+- [Machine Learning with Linguae](https://hieudoanm.github.io/linguae/blog/machine-learning-linguae/)
+- [Why a character-level CNN](https://hieudoanm.github.io/linguae/blog/machine-learning-char-cnn/)
+- [The Candle training loop](https://hieudoanm.github.io/linguae/blog/machine-learning-training-loop/)
+- [Curating language data](https://hieudoanm.github.io/linguae/blog/machine-learning-language-data/)
+- [Evaluating 329 languages](https://hieudoanm.github.io/linguae/blog/machine-learning-evaluation/)
+- [The model artifact](https://hieudoanm.github.io/linguae/blog/machine-learning-artifact/)
+- [Exploring the training data (notebook)](https://hieudoanm.github.io/linguae/blog/machine-learning-dataset-explorer/)
+- [From characters to tensors (notebook)](https://hieudoanm.github.io/linguae/blog/machine-learning-char-encoding/)

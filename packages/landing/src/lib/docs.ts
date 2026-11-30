@@ -2,7 +2,7 @@ import { marked } from 'marked';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-const DOCS_DIR = path.join(process.cwd(), 'docs');
+const DOCS_DIR = path.join(process.cwd(), 'md', 'docs');
 const REPO_BLOB = 'https://github.com/hieudoanm/linguae/blob/master';
 // Must match basePath in next.config.ts (GitHub Pages project site).
 // Used in raw HTML hrefs, so basePath is not applied automatically.
@@ -100,7 +100,7 @@ const slugify = (text: string): string => {
 };
 
 /** Add id attributes to h1–h6 so `#anchor` links resolve. */
-const addHeadingIds = (html: string): string => {
+export const addHeadingIds = (html: string): string => {
   const used = new Map<string, number>();
   return html.replace(
     /<h([1-6])>([\s\S]*?)<\/h\1>/g,
@@ -115,10 +115,10 @@ const addHeadingIds = (html: string): string => {
 };
 
 /** Generated SVG diagrams can't take utilities — frame them via class injection. */
-const SVG_CLASS =
+export const SVG_CLASS =
   'my-4 max-w-full rounded-2xl border border-gray-200 bg-gray-50 p-4';
 
-const frameSvgs = (html: string): string => {
+export const frameSvgs = (html: string): string => {
   return html.replace(/<svg\b([^>]*)>/g, (match, attrs: string) => {
     const cls = attrs.match(/class="([^"]*)"/);
     if (cls) {
@@ -141,7 +141,7 @@ const ENTITIES: Record<string, string> = {
 };
 
 /** HTML → plain text for the search index. */
-const toPlainText = (html: string): string => {
+export const toPlainText = (html: string): string => {
   return html
     .replace(/<script[\s\S]*?<\/script>/g, ' ')
     .replace(/<style[\s\S]*?<\/style>/g, ' ')

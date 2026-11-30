@@ -1,0 +1,85 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { FC } from 'react';
+import { getPosts } from '@/lib/blog';
+
+export const metadata: Metadata = {
+  title: 'Series',
+  description:
+    'Curated series on language identification, character-level CNNs, Candle training in Rust, and machine learning.',
+  alternates: { canonical: '/blog/series/' },
+};
+
+const series = [
+  {
+    slug: 'machine-learning',
+    title: 'Machine Learning with Linguae',
+    description:
+      'A deep dive into the character-level CNN at the heart of Linguae: architecture, Candle training loop, dataset curation, evaluation, and the artifact format.',
+    posts: [
+      'machine-learning-linguae',
+      'machine-learning-char-cnn',
+      'machine-learning-training-loop',
+      'machine-learning-language-data',
+      'machine-learning-evaluation',
+      'machine-learning-artifact',
+      'machine-learning-dataset-explorer',
+      'machine-learning-char-encoding',
+    ],
+  },
+];
+
+const SeriesPage: FC = () => {
+  const posts = getPosts();
+  const postMap = new Map(posts.map((post) => [post.slug, post]));
+
+  return (
+    <main>
+      <section className="py-20">
+        <div className="mx-auto w-full max-w-3xl px-5">
+          <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
+            Series
+          </h1>
+          <p className="mt-3 text-lg text-gray-500">
+            Curated collections of posts exploring language identification and
+            machine learning in Rust.
+          </p>
+
+          <div className="mt-10 space-y-8">
+            {series.map((item) => (
+              <div
+                key={item.slug}
+                className="card border-base-300 bg-base-100 border p-6">
+                <h2 className="text-base-content m-0 text-xl leading-tight">
+                  {item.title}
+                </h2>
+                <p className="text-base-content/60 mt-2 text-sm">
+                  {item.description}
+                </p>
+                <div className="mt-4 space-y-2">
+                  {item.posts.map((slug) => {
+                    const post = postMap.get(slug);
+                    if (!post) return null;
+                    return (
+                      <Link
+                        key={slug}
+                        href={`/blog/${slug}/`}
+                        className="border-base-content/10 group bg-base-200/40 hover:border-primary/50 flex items-center justify-between rounded-lg border px-4 py-3 text-sm no-underline">
+                        <span className="text-base-content group-hover:text-primary font-medium">
+                          {post.title}
+                        </span>
+                        <span className="text-primary">→</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default SeriesPage;
