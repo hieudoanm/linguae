@@ -40,6 +40,13 @@ const series = [
       'machine-learning-translation-shift',
       'machine-learning-typo-channel-model',
       'machine-learning-word-order',
+      'machine-learning-cross-lingual-lexicon',
+      'machine-learning-subword-lid',
+      'machine-learning-ne-linking',
+      'machine-learning-readability',
+      'machine-learning-adjective-position',
+      'machine-learning-numerals',
+      'machine-learning-cognates',
     ],
   },
 ];
