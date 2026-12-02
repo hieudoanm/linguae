@@ -9,7 +9,7 @@ via GitHub Releases tagged `latest`.
 
 ## Release Artifacts
 
-Each `web-release` run produces bundles for all three platforms:
+Each release run produces bundles for all three platforms:
 
 - **Linux** — `.AppImage`, `.deb`
 - **macOS** — `.dmg`, `.app`
@@ -53,9 +53,9 @@ pnpm run test:run       # Vitest
 
 ## Release Process
 
-On push to `master`/`main`, CI runs `web-build` (lint, test, build, upload `out`
-artifact) followed by `web-release`, which builds Tauri bundles for Linux, macOS,
-and Windows and uploads them to the `latest` GitHub Release.
+On push to `master`, CI runs the `desktop-quality`, `desktop-build`, and
+`desktop-tauri` jobs (lint, test, build, then Tauri bundles for Linux, macOS,
+and Windows) and uploads them to the `latest` GitHub Release.
 
 ## License
 

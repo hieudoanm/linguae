@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Topics: `language-detection`, `rust`, `candle`, `machine-learning`, `cli`, `fastapi`
+Topics: `language-detection`, `rust`, `candle`, `machine-learning`, `cli`, `tauri`
 
 **Detect the language of text with a local character-level model — no cloud, no pretrained weights, no network calls.**
 
@@ -29,12 +29,9 @@ string. Everything runs on your own machine.
     - [Install the CLI](#install-the-cli)
     - [Train the model (optional)](#train-the-model-optional)
     - [Run](#run)
-  - [HTTP Server and Web App](#http-server-and-web-app)
-    - [Install and Run](#install-and-run)
-    - [Endpoints](#endpoints)
-    - [Examples](#examples)
-    - [Configuration](#configuration)
-    - [Middlewares](#middlewares)
+  - [Desktop App and Website](#desktop-app-and-website)
+    - [Desktop app](#desktop-app)
+    - [Landing site](#landing-site)
   - [Use Cases](#use-cases)
   - [Why This Project?](#why-this-project)
   - [Training Visualisations](#training-visualisations)
@@ -101,7 +98,8 @@ linguae --json "Bonjour tout le monde, comment allez-vous ?"
 ### Prerequisites
 
 - [Rust](https://www.rust-lang.org/) 1.85+ (CLI, data pipeline, training)
-- [Python](https://www.python.org/) 3.14.8 and [uv](https://github.com/astral-sh/uv) (HTTP server only)
+- [Node.js](https://nodejs.org/) 26.x and [pnpm](https://pnpm.io/) 12.x (desktop app and landing site)
+- [Python](https://www.python.org/) + [uv](https://github.com/astral-sh/uv) (optional, only for the model export script in `crates/linguae-train/export`)
 
 ### Install the CLI
 
@@ -127,97 +125,49 @@ SVG plots to `crates/linguae-train/artifacts/images`.
 crates/target/release/linguae "Bonjour tout le monde"
 ```
 
-## HTTP Server and Web App
+## Desktop App and Website
 
-The `packages/app/server` package exposes the same language detector as a FastAPI HTTP API. The `packages/app` package contains a Next.js web app to interact with it.
+`packages/desktop` is a desktop app built with Next.js and
+[Tauri](https://tauri.app/): the UI is a Next.js static export and a small Rust
+shell exposes `greet` and `detect` commands that run inference with
+`linguae-core` and the same artifact as the CLI. `packages/landing` is the
+project website (docs, blog, downloads) — a Next.js static export deployed to
+GitHub Pages.
 
-### Install and Run
-
-```bash
-# Start both with docker-compose
-docker-compose up --build
-
-# Or run separately
-cd packages/app/server
-uv sync
-linguae-server
-
-cd packages/app
-npm install
-npm run dev
-```
-
-The server binds to `0.0.0.0:8000` by default. The web app runs on `http://localhost:3000`.
-Open <http://127.0.0.1:8000/docs> for the interactive API docs.
-
-### Endpoints
-
-| Method | Path            | Body         | Description                |
-| ------ | --------------- | ------------ | -------------------------- |
-| GET    | `/health`       | —            | Health check               |
-| POST   | `/detect`       | JSON         | Single text detection      |
-| POST   | `/detect/form`  | Form-encoded | Single text (form upload)  |
-| POST   | `/detect/batch` | JSON         | Batch of texts             |
-| POST   | `/detect/file`  | File upload  | Batch from UTF-8 text file |
-
-### Examples
-
-Detect a single language via JSON:
+### Desktop app
 
 ```bash
-curl -X POST http://127.0.0.1:8000/detect \
-  -H "Content-Type: application/json" \
-  -d '{"text":"Bonjour tout le monde, comment allez-vous ?","top_k":3}'
-# {"text":"...","language":"fra","confidence":0.99,"top_k":[...]}
+cd packages/desktop
+pnpm install
+pnpm run tauri          # dev mode
+pnpm run tauri:build    # production bundles (Linux, macOS, Windows)
 ```
 
-Detect via form upload:
+Or run just the web UI in a browser:
 
 ```bash
-curl -X POST http://127.0.0.1:8000/detect/form \
-  -d "text=Hello world, this is English" \
-  -d "top_k=3"
+cd packages/desktop
+pnpm install
+pnpm run dev            # http://localhost:3000
+pnpm run build          # static export → out/
 ```
 
-Batch detection via JSON:
+The app resolves the artifact directory from `LINGUAE_ARTIFACT_DIR` (default:
+`crates/linguae-train/artifacts/linguae`) and the inference device from
+`LINGUAE_DEVICE` (default: `cpu`). The `detect` command takes the text and an
+optional `top_k` and returns the predicted language, confidence, and
+alternatives.
+
+### Landing site
 
 ```bash
-curl -X POST http://127.0.0.1:8000/detect/batch \
-  -H "Content-Type: application/json" \
-  -d '{"texts":["Bonjour tout le monde","Hello world"],"top_k":2}'
+cd packages/landing
+pnpm install
+pnpm run dev            # dev server
+pnpm run build          # static export → out/ (deployed to GitHub Pages)
 ```
 
-Batch detection from an uploaded file:
-
-```bash
-curl -X POST http://127.0.0.1:8000/detect/file \
-  -F "file=@texts.txt"
-```
-
-### Configuration
-
-All settings are overridable via environment variables (see `packages/app/server/README.md`):
-
-| Variable                      | Default                                  | Description                |
-| ----------------------------- | ---------------------------------------- | -------------------------- |
-| `LINGUAE_SERVER_HOST`         | `0.0.0.0`                                | Bind host                  |
-| `LINGUAE_SERVER_PORT`         | `8000`                                   | Bind port                  |
-| `LINGUAE_ARTIFACT_DIR`        | `crates/linguae-train/artifacts/linguae` | Artifact directory         |
-| `LINGUAE_DEVICE`              | `cpu`                                    | Torch device               |
-| `LINGUAE_RATE_LIMIT`          | `true`                                   | Enable rate limiting       |
-| `LINGUAE_RATE_LIMIT_REQUESTS` | `60`                                     | Max requests per window    |
-| `LINGUAE_RATE_LIMIT_WINDOW`   | `60`                                     | Window size in seconds     |
-| `LINGUAE_CORS`                | `true`                                   | Enable CORS                |
-| `LINGUAE_CORS_ORIGINS`        | `*`                                      | Comma-separated origins    |
-| `LINGUAE_TIMEOUT`             | `30.0`                                   | Request timeout in seconds |
-
-### Middlewares
-
-- **Request ID** — `X-Request-ID` header injected and echoed on every response.
-- **Rate limiting** — sliding window keyed by client IP (default 60 req/60s).
-- **CORS** — configurable origins, methods, and headers.
-- **GZip compression** — responses above 500 bytes are compressed.
-- **Timeout** — `X-Response-Time-Seconds` header on every response.
+The site is served at <https://hieudoanm.github.io/linguae/>.
 
 ## Use Cases
 
@@ -239,24 +189,13 @@ The model is trained end-to-end on Tatoeba (short sentences) and WiLI-2018
 (long paragraphs). The following visualisations are produced in
 `crates/linguae-train/artifacts/images/`:
 
-![Network architecture](crates/linguae-train/artifacts/images/network_architecture.png)
+![Training curves](crates/linguae-train/artifacts/images/training_curves.svg)
 
-![Layer dimensions](crates/linguae-train/artifacts/images/layer_dimensions.png)
+![Confusion matrix](crates/linguae-train/artifacts/images/confusion_matrix.svg)
 
-![Training curves](crates/linguae-train/artifacts/images/training_curves.png)
+![Dataset quality](crates/linguae-train/artifacts/images/dataset_quality.svg)
 
-![Confusion matrix](crates/linguae-train/artifacts/images/confusion_matrix.png)
-
-![Prediction probabilities](crates/linguae-train/artifacts/images/prediction_probabilities.png)
-
-![Dataset quality](crates/linguae-train/artifacts/images/dataset_quality.png)
-
-![Accuracy by length](crates/linguae-train/artifacts/images/accuracy_by_length.png)
-
-The Rust trainer regenerates the dataset-quality, training-curve, confusion
-matrix, and accuracy-by-length figures as SVG. The architecture and layer
-diagrams above were produced by the legacy PyTorch pipeline and are retained for
-reference.
+![Accuracy by length](crates/linguae-train/artifacts/images/accuracy_by_length.svg)
 
 ## Project Status and Trust
 
@@ -264,7 +203,7 @@ reference.
 - **Dataset:** Tatoeba short sentences plus WiLI-2018 long paragraphs, combined into one label space (235,000 WiLI examples before filtering).
 - **Architecture:** Character-level CNN trained from scratch with Candle, exported as a small Rust CLI binary that runs inference with the same runtime.
 - **License:** [MIT License](LICENSE) — see the `LICENSE` file for full terms.
-- **Tech stack:** Rust 1.85+ (CLI, training, Candle, clap, plotters), Python 3.14.8 (HTTP server), PyTorch 2.15.0 (server inference only), safetensors, uv, ruff.
+- **Tech stack:** Rust 1.85+ (CLI, data pipeline, training; Candle, clap, plotters), Next.js + Tauri (desktop app), Next.js static export (landing site), pnpm + Turbo.
 - **Note on text length:** The model is trained on both short Tatoeba sentences and long WiLI paragraphs, and it truncates inputs to its first 256 characters. Very short texts can still produce low-confidence or incorrect predictions.
 
 ## Community and Contributions
