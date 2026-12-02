@@ -35,7 +35,7 @@ linguae/
 ```
 
 The JS side is managed with pnpm workspaces + Turbo (`pnpm-workspace.yaml`,
-`turbo.json`); the Rust side is a Cargo workspace rooted at `crates/Cargo.toml`
+`turbo.json`); the Rust side is a Cargo workspace rooted at the repository root (`Cargo.toml`)
 with members `linguae-core`, `linguae-cli` (package/bin name `linguae`),
 `linguae-data`, and `linguae-train`.
 

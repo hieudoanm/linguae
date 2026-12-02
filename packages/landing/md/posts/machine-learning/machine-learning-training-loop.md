@@ -22,7 +22,6 @@ Training is configured through `crates/linguae-train/src/config.rs`, with
 environment overrides:
 
 ```bash
-cd crates
 LINGUAE_EPOCHS=10 LINGUAE_LEARNING_RATE=1e-3 \
   cargo run --release -p linguae-train -- train
 ```

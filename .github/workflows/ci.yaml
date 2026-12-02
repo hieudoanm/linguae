@@ -20,9 +20,6 @@ jobs:
   cli-quality:
     name: CLI - Quality
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: crates
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -50,9 +47,6 @@ jobs:
     # PRs are covered by the `cli-quality` job.
     if: github.event_name != 'pull_request'
     needs: cli-quality
-    defaults:
-      run:
-        working-directory: crates
     strategy:
       fail-fast: false
       matrix:
@@ -88,7 +82,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: cli-linguae-${{ matrix.os }}
-          path: crates/cli-linguae-*
+          path: cli-linguae-*
           if-no-files-found: error
           retention-days: 7
 

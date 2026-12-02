@@ -104,14 +104,12 @@ linguae --json "Bonjour tout le monde, comment allez-vous ?"
 ### Install the CLI
 
 ```bash
-cd crates
 cargo build --release -p linguae
 ```
 
 ### Train the model (optional)
 
 ```bash
-cd crates
 cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word CSVs
 cargo run --release -p linguae-train -- train
 ```
@@ -122,7 +120,7 @@ SVG plots to `crates/linguae-train/artifacts/images`.
 ### Run
 
 ```bash
-crates/target/release/linguae "Bonjour tout le monde"
+target/release/linguae "Bonjour tout le monde"
 ```
 
 ## Desktop App and Website

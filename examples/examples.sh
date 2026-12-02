@@ -2,12 +2,12 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT/crates"
+cd "$ROOT"
 
 echo "Building CLI..."
 cargo build --release -p linguae
 
-BIN="$ROOT/crates/target/release/linguae"
+BIN="$ROOT/target/release/linguae"
 
 echo
 echo "Running against examples/examples.txt"

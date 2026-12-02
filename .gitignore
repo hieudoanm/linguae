@@ -1,4 +1,5 @@
 .turbo/
+/target/
 node_modules/
 zip/
 

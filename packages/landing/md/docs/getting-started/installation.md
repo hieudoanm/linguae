@@ -9,11 +9,10 @@
 ## Install the CLI
 
 ```bash
-cd crates
 cargo build --release -p linguae
 ```
 
-The binary lands at `crates/target/release/linguae`.
+The binary lands at `target/release/linguae`.
 
 ## From a release
 

@@ -1,8 +1,8 @@
 .PHONY: wili tatoeba words csv train convert verify clean
 
 CARGO ?= cargo
-CRATES_MANIFEST ?= ../Cargo.toml
-DATA_DIR ?= ../linguae-data/data
+CRATES_MANIFEST ?= ../../Cargo.toml
+DATA_DIR ?= ../../linguae-data/data
 LINGUAE_DATA ?= $(CARGO) run --quiet --release --manifest-path $(CRATES_MANIFEST) -p linguae-data -- --data-dir $(DATA_DIR)
 LINGUAE_TRAIN ?= $(CARGO) run --quiet --release --manifest-path $(CRATES_MANIFEST) -p linguae-train --
 

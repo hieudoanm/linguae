@@ -21,7 +21,7 @@ git clone https://github.com/hieudoanm/linguae.git
 cd linguae
 
 # Rust CLI
-cd crates && cargo build --release -p linguae
+cargo build --release -p linguae
 
 # Or the full stack
 pnpm install
@@ -33,7 +33,6 @@ Requires Rust 1.85+, Python 3.14.8 with `uv` (server), and Node/pnpm (web).
 ## Checks
 
 ```bash
-cd crates
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace

@@ -32,7 +32,6 @@ SVG plots, and exports the safetensors artifact. See
 ## Build
 
 ```bash
-cd crates
 cargo build --release -p linguae
 ./target/release/linguae "Bonjour tout le monde"
 ```
@@ -89,7 +88,6 @@ Run from `crates/` (the crate discovers `linguae-data/data` automatically, or
 set `LINGUAE_DATA_DIR` to override it):
 
 ```bash
-cd crates
 cargo run --release -p linguae-data -- wili
 cargo run --release -p linguae-data -- tatoeba
 cargo run --release -p linguae-data -- words
@@ -122,7 +120,6 @@ trains the CharCNN, evaluates it, writes SVG plots, and exports
 `model.safetensors` plus the metadata files:
 
 ```bash
-cd crates
 cargo run --release -p linguae-train -- train
 cargo run --release -p linguae-train -- verify --device cpu
 ```

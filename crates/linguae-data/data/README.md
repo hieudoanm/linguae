@@ -119,7 +119,6 @@ does not list Tatoeba-only labels.
 ## Regenerating Data
 
 ```bash
-cd crates
 cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word CSVs
 cargo run --release -p linguae-train -- train
 ```

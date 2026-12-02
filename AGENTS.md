@@ -23,14 +23,13 @@ pipeline, entry points), `docs/reference.md` (env vars, stack),
 
 ```bash
 # Data preparation
-cd crates && cargo run --release -p linguae-data -- all
+cargo run --release -p linguae-data -- all
 
 # Training and export
 cargo run --release -p linguae-train -- train
 cargo run --release -p linguae-train -- verify --device cpu
 
 # Rust workspace
-cd crates
 cargo test --workspace
 cargo build --release -p linguae
 ./target/release/linguae "Bonjour tout le monde"
