@@ -43,7 +43,7 @@ const BlogPage: FC = () => {
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Blog
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="text-base-content/60 mt-3 text-lg">
             Essays on language identification, the character-level CNN inside
             Linguae, and the machine-learning decisions behind it.
           </p>
