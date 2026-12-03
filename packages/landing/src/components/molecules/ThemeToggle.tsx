@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'linguae-theme';
-export const LIGHT_THEME = 'linguae';
+export const LIGHT_THEME = 'linguae-light';
 export const DARK_THEME = 'linguae-dark';
 
 const toggleTheme = () => {
