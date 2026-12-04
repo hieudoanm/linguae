@@ -3,9 +3,9 @@
 Local-first language identification: a character-level CNN trained from
 scratch with Candle, shipped as a Rust CLI (`linguae`) plus a Next.js + Tauri
 desktop app and a landing site. No pretrained models, external inference APIs,
-or other ML frameworks. Detailed docs: `docs/architecture.md` (monorepo,
+or other ML frameworks. Detailed docs: `docs/04-architecture.md` (monorepo,
 pipeline, entry points), `docs/reference.md` (env vars, stack),
-`docs/operations.md` (CI, code style).
+`docs/12-operations.md` (CI, code style).
 
 ## Structure
 
