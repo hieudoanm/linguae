@@ -1,50 +1,37 @@
-# HTTP server and web app
+# HTTP server
 
-`packages/app/server` exposes the same detector as a FastAPI API;
-`packages/app/web` is a Next.js web app on top of it.
+`linguae serve` starts a small HTTP/1.1 server that exposes the same detector as
+the CLI — no extra dependencies, the model is embedded in the binary.
 
 ## Run
 
 ```bash
-docker-compose up --build        # both services
-
-# or separately
-cd packages/app/server && uv sync && linguae-server   # :8000
-cd packages/app/web && npm install && npm run dev          # :3000
+linguae serve                          # http://127.0.0.1:8080
+linguae serve --addr 0.0.0.0:9000      # custom bind address
+linguae serve --token s3cret           # require Authorization: Bearer s3cret
 ```
 
-Interactive API docs: <http://127.0.0.1:8000/docs>
+The token can also come from `LINGUAE_SERVE_TOKEN`. Artifact selection uses the
+same rules as the CLI (`--artifact` / `LINGUAE_ARTIFACT_DIR`, then the embedded
+model).
 
 ## Endpoints
 
-| Method | Path            | Body | Description                  |
-| ------ | --------------- | ---- | ---------------------------- |
-| GET    | `/health`       | —    | Health check                 |
-| POST   | `/detect`       | JSON | Single text detection        |
-| POST   | `/detect/form`  | Form | Single text (form upload)    |
-| POST   | `/detect/batch` | JSON | Batch of texts               |
-| POST   | `/detect/file`  | File | Batch from a UTF-8 text file |
+| Method | Path          | Description                               |
+| ------ | ------------- | ----------------------------------------- |
+| POST   | `/api/detect` | Single text detection (`{"text": "..."}`) |
+| POST   | `/detect`     | Alias of `/api/detect`                    |
+| GET    | `/health`     | Liveness probe (`{"status":"ok"}`)        |
+| GET    | `/status`     | Uptime seconds + request count            |
+| GET    | `/info`       | Model/artifact metadata                   |
+| GET    | `/openapi`    | OpenAPI 3.0 spec for the API              |
 
 ```bash
-curl -X POST http://127.0.0.1:8000/detect \
+curl -X POST http://127.0.0.1:8080/api/detect \
   -H "Content-Type: application/json" \
-  -d '{"text":"Bonjour tout le monde","top_k":3}'
+  -d '{"text":"Bonjour tout le monde"}'
 # {"text":"...","language":"fra","confidence":0.99,"top_k":[...]}
 ```
 
-## Configuration
-
-Environment variables (see `packages/app/server/README.md`):
-
-| Variable               | Default                                  | Description                |
-| ---------------------- | ---------------------------------------- | -------------------------- |
-| `LINGUAE_SERVER_HOST`  | `0.0.0.0`                                | Bind host                  |
-| `LINGUAE_SERVER_PORT`  | `8000`                                   | Bind port                  |
-| `LINGUAE_ARTIFACT_DIR` | `crates/linguae-train/artifacts/linguae` | Artifact directory         |
-| `LINGUAE_DEVICE`       | `cpu`                                    | Torch device               |
-| `LINGUAE_RATE_LIMIT`   | `true`                                   | Enable rate limiting       |
-| `LINGUAE_CORS`         | `true`                                   | Enable CORS                |
-| `LINGUAE_TIMEOUT`      | `30.0`                                   | Request timeout in seconds |
-
-Built-in middlewares: request IDs (`X-Request-ID`), sliding-window rate limiting
-(60 req/60s per IP by default), CORS, and gzip compression.
+`GET /openapi` returns the full OpenAPI document; `top_k` alternatives per
+response are configured with `linguae serve --top-k N` (default 3).

@@ -3,7 +3,7 @@
 //! Tools delegate to the `linguae` binary's own CLI so MCP behaviour always
 //! matches the command line. Configure an MCP client with: `linguae mcp`
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::io::{BufRead, Write};
 use std::process::Command;
 
@@ -25,7 +25,7 @@ fn run_cli(args: &[String]) -> Value {
             return json!({
                 "content": [{"type": "text", "text": format!("cannot locate linguae binary: {err}")}],
                 "isError": true
-            })
+            });
         }
     };
     match Command::new(exe).args(args).output() {
@@ -98,7 +98,7 @@ fn tools_list() -> Value {
                         "file": {"type": "string", "description": "Classify each non-empty line of a UTF-8 file"},
                         "top_k": {"type": "integer", "description": "Number of alternatives in JSON output (1-20, default 3)"},
                         "device": {"type": "string", "description": "Inference device: cpu, cuda or metal"},
-                        "artifact": {"type": "string", "description": "Artifact directory (default: crates/linguae-train/artifacts/linguae)"}
+                        "artifact": {"type": "string", "description": "Artifact .pt file or directory (default: packages/pipelines/rust/artifacts/models/linguae.pt, then packages/pipelines/rust/artifacts/linguae)"}
                     },
                     "additionalProperties": false
                 }

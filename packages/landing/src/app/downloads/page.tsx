@@ -3,7 +3,6 @@ import type { FC } from 'react';
 
 import {
   PiAppleLogo,
-  PiPackage,
   PiBrain,
   PiLinuxLogo,
   PiTerminal,
@@ -15,7 +14,7 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download Linguae — local-first language identification — as a desktop app or CLI for macOS, Windows, and Linux.',
+    'Download Linguae — local-first language identification — as a CLI for macOS, Windows, and Linux.',
   alternates: { canonical: '/downloads/' },
 };
 
@@ -68,73 +67,6 @@ const CLI: DownloadCell[] = [
   },
 ];
 
-const DESKTOP: DownloadCell[] = [
-  {
-    name: 'macOS (Silicon)',
-    icon: PiAppleLogo,
-    desc: 'Apple Silicon Macs — M1 and later.',
-    assets: [
-      {
-        label: '.dmg',
-        href: `${RELEASES}/desktop-linguae-aarch64-apple-darwin.dmg`,
-      },
-      {
-        label: '.app.zip',
-        href: `${RELEASES}/desktop-linguae-aarch64-apple-darwin.app.zip`,
-      },
-    ],
-  },
-  {
-    name: 'macOS (Intel)',
-    icon: PiAppleLogo,
-    desc: 'Intel-based Macs.',
-    assets: [
-      {
-        label: '.dmg',
-        href: `${RELEASES}/desktop-linguae-x86_64-apple-darwin.dmg`,
-      },
-      {
-        label: '.app.zip',
-        href: `${RELEASES}/desktop-linguae-x86_64-apple-darwin.app.zip`,
-      },
-    ],
-  },
-  {
-    name: 'Linux',
-    icon: PiLinuxLogo,
-    desc: 'x86_64 GNU/Linux distributions.',
-    assets: [
-      {
-        label: '.deb',
-        href: `${RELEASES}/desktop-linguae-x86_64-unknown-linux-gnu.deb`,
-      },
-      {
-        label: '.rpm',
-        href: `${RELEASES}/desktop-linguae-x86_64-unknown-linux-gnu.rpm`,
-      },
-      {
-        label: '.AppImage',
-        href: `${RELEASES}/desktop-linguae-x86_64-unknown-linux-gnu.AppImage`,
-      },
-    ],
-  },
-  {
-    name: 'Windows',
-    icon: PiWindowsLogo,
-    desc: 'Windows 10/11, x86_64.',
-    assets: [
-      {
-        label: 'MSI',
-        href: `${RELEASES}/desktop-linguae-x86_64-pc-windows-msvc.msi`,
-      },
-      {
-        label: 'Setup (.exe)',
-        href: `${RELEASES}/desktop-linguae-x86_64-pc-windows-msvc-setup.exe`,
-      },
-    ],
-  },
-];
-
 const MODELS: DownloadCell[] = [
   {
     name: 'joblib (scikit-learn)',
@@ -154,41 +86,20 @@ const MODELS: DownloadCell[] = [
     desc: 'PyTorch checkpoint — config and state_dict.',
     assets: [{ label: 'PyTorch', href: `${RELEASES}/model-linguae.pt` }],
   },
-  {
-    name: 'CLI artifact',
-    icon: PiPackage,
-    desc: 'Full artifact bundle the linguae CLI loads at runtime.',
-    assets: [
-      { label: 'Artifact (.zip)', href: `${RELEASES}/cli-linguae-model.zip` },
-    ],
-  },
 ];
 
 const Downloads: FC = () => (
   <DownloadsTemplate
     title="Download Linguae"
-    tagline="Desktop app or command-line tool — language identification that runs entirely on your machine."
+    tagline="Command-line tool — language identification that runs entirely on your machine."
     releaseUrl={RELEASE_PAGE}
     sections={[
       { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
-      { icon: PiPackage, title: 'Desktop', cells: DESKTOP, dropdown: true },
       ...(MODELS.length > 0
         ? [{ icon: PiBrain, title: 'Models', cells: MODELS }]
         : []),
     ]}
     panels={[
-      {
-        icon: PiAppleLogo,
-        title: 'macOS: unsigned app workaround',
-        body: (
-          <>
-            The macOS builds are not signed or notarized, so Gatekeeper will
-            block the first launch. Either right-click the app and choose{' '}
-            <strong>Open</strong>, or remove the quarantine attribute:
-          </>
-        ),
-        command: 'xattr -dr com.apple.quarantine /Applications/Linguae.app',
-      },
       {
         icon: PiTerminal,
         title: 'Install script',

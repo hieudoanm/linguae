@@ -1,23 +1,27 @@
 # Linguae Rust Workspace
 
-Rust implementation of the `linguae` command, the data-preparation pipeline, and
-the training pipeline. The CLI loads the trained artifact in
-`crates/linguae-train/artifacts/linguae` and prints one prediction per input
+Rust implementation of the `linguae` command plus the training and
+data-preparation pipelines. The CLI loads the trained artifact — preferably
+the single-file `linguae.pt` bundle — and prints one prediction per input
 string.
 
 The workspace contains four crates:
 
 ```text
 crates/
-├── linguae-core/   # artifact loading, text preprocessing, CharCNN forward pass
-├── linguae-cli/    # `linguae` binary (clap)
-├── linguae-data/   # dataset conversion + word extraction (`linguae-data`)
-└── linguae-train/  # training, evaluation, plots, export (`linguae-train`)
+├── linguae-core/   # artifact loading (.pt + directory), text preprocessing, CharCNN forward pass
+└── linguae-cli/    # `linguae` binary (clap)
+
+packages/pipelines/
+├── data/           # `linguae-data` — dataset conversion + word extraction
+└── rust/           # `linguae-train` — training, evaluation, plots, export
 ```
 
-`linguae-core` reads the artifact directly (`config.json`, `vocabulary.json`,
-`labels.json`, `model.safetensors`) with [Candle](https://github.com/huggingface/candle),
-so the CLI does not need Python or PyTorch at runtime. Legacy `model.pt`
+`linguae-core` reads either the single-file `linguae.pt` PyTorch checkpoint
+(weights + config + vocabulary + labels in one archive) or an artifact
+directory (`config.json`, `vocabulary.json`, `labels.json`,
+`model.safetensors`) with [Candle](https://github.com/huggingface/candle), so
+the CLI does not need Python or PyTorch at runtime. Legacy `model.pt`
 artifacts are also accepted.
 
 `linguae-data` converts the raw WiLI-2018 split files and the Tatoeba TSV into
@@ -27,7 +31,7 @@ from WiLI for short-string detection.
 `linguae-train` ports the former Python trainer to Rust: it cleans and splits
 the sources, builds the vocabulary, trains the CharCNN, evaluates it, renders
 SVG plots, and exports the safetensors artifact. See
-[`linguae-train/README.md`](linguae-train/README.md).
+[`linguae-train/README.md`](../packages/pipelines/rust/README.md).
 
 ## Build
 
@@ -60,18 +64,19 @@ line so it pipes cleanly into `jq`.
 
 ## Options
 
-| Option                | Description                                                                            |
-| --------------------- | -------------------------------------------------------------------------------------- |
-| `TEXT`                | Text to classify. When omitted, stdin is read.                                         |
-| `--file, -f PATH`     | Classify each non-empty line of a UTF-8 file.                                          |
-| `--artifact, -a PATH` | Artifact directory. Defaults to `crates/linguae-train/artifacts/linguae`.              |
-| `--device TEXT`       | Inference device: `cpu` (default), `cuda`, or `metal` (`mps` is an alias for `metal`). |
-| `--top-k, -k INT`     | Number of alternatives included in JSON output (1–20, default 3).                      |
-| `--confidence, -c`    | Append the confidence score in plain-text output.                                      |
-| `--json`              | Emit JSON Lines with text, language, confidence and alternatives.                      |
-| `--version, -V`       | Print the CLI version.                                                                 |
+| Option                | Description                                                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TEXT`                | Text to classify. When omitted, stdin is read.                                                                                                           |
+| `--file, -f PATH`     | Classify each non-empty line of a UTF-8 file.                                                                                                            |
+| `--artifact, -a PATH` | Artifact file (`.pt`) or directory. Defaults to `packages/pipelines/rust/artifacts/models/linguae.pt`, then `packages/pipelines/rust/artifacts/linguae`. |
+| `--device TEXT`       | Inference device: `cpu` (default), `cuda`, or `metal` (`mps` is an alias for `metal`).                                                                   |
+| `--top-k, -k INT`     | Number of alternatives included in JSON output (1–20, default 3).                                                                                        |
+| `--confidence, -c`    | Append the confidence score in plain-text output.                                                                                                        |
+| `--json`              | Emit JSON Lines with text, language, confidence and alternatives.                                                                                        |
+| `--version, -V`       | Print the CLI version.                                                                                                                                   |
 
-The artifact directory can also be set with `LINGUAE_ARTIFACT_DIR`. The model
+The artifact can be set with `LINGUAE_ARTIFACT_DIR` — either a `.pt` file or a
+directory. The model
 performs **single-label classification per string**; it does not detect
 mixed-language spans.
 
@@ -84,8 +89,8 @@ cargo build --release -p linguae --features metal
 
 ## Data preparation
 
-Run from `crates/` (the crate discovers `linguae-data/data` automatically, or
-set `LINGUAE_DATA_DIR` to override it):
+Run from the repo root (the crate discovers `packages/pipelines/data/datasets`
+automatically, or set `LINGUAE_DATA_DIR` to override it):
 
 ```bash
 cargo run --release -p linguae-data -- wili
@@ -95,11 +100,11 @@ cargo run --release -p linguae-data -- words
 cargo run --release -p linguae-data -- all
 ```
 
-| Subcommand | Input                                                    | Output                                                              |
-| ---------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
-| `wili`     | `linguae-data/data/txt/wili-2018/{x,y}_{train,test}.txt` | `linguae-data/data/csv/wili-2018.csv` (`text,language`)             |
-| `tatoeba`  | `linguae-data/data/csv/tatoeba.tsv`                      | `linguae-data/data/csv/tatoeba.csv` (`id,language,text`)            |
-| `words`    | WiLI train + test splits                                 | `linguae-data/data/csv/wili-2018-words.csv` (`text,language,count`) |
+| Subcommand | Input                                                                   | Output                                                                             |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `wili`     | `packages/pipelines/data/datasets/txt/wili-2018/{x,y}_{train,test}.txt` | `packages/pipelines/data/datasets/csv/wili-2018.csv` (`text,language`)             |
+| `tatoeba`  | `packages/pipelines/data/datasets/csv/tatoeba.tsv`                      | `packages/pipelines/data/datasets/csv/tatoeba.csv` (`id,language,text`)            |
+| `words`    | WiLI train + test splits                                                | `packages/pipelines/data/datasets/csv/wili-2018-words.csv` (`text,language,count`) |
 
 `words` keeps up to 100,000 of the most frequent words per language, ordered by
 language, then descending frequency, then word. Pass `--max-words N` to change
@@ -146,13 +151,20 @@ each conversion, word extraction, error handling, and the CLI subcommands.
 
 The CLI searches for the artifact in this order:
 
-1. Explicit `--artifact PATH` or `LINGUAE_ARTIFACT_DIR`.
+1. Explicit `--artifact PATH` or `LINGUAE_ARTIFACT_DIR` (a `.pt` file or a
+   directory).
 2. The current directory and its parents:
-   `<root>/crates/linguae-train/artifacts/linguae`, then `<root>/artifacts/linguae`.
+   `<root>/packages/pipelines/rust/artifacts/models/linguae.pt` (preferred),
+   then `<root>/packages/pipelines/rust/artifacts/linguae`, then
+   `<root>/artifacts/linguae`.
 3. The executable's directory and its parents (up to four levels).
+4. The `linguae.pt` bundled into the binary (`crates/linguae-core/model/`),
+   materialized to the temp dir on first use — the CLI works with no
+   artifact file at all.
 
-The artifact must contain `config.json`, `vocabulary.json`, `labels.json`, and
-either `model.safetensors` (preferred) or a legacy `model.pt`.
+A `.pt` file is self-contained. A directory artifact must contain
+`config.json`, `vocabulary.json`, `labels.json`, and either
+`model.safetensors` (preferred) or a legacy `model.pt`.
 
 ## Note on text length
 

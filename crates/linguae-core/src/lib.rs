@@ -1,18 +1,21 @@
 //! Inference for the Linguae character-level language detector.
 //!
-//! The crate loads the exported artifact directory (`config.json`,
-//! `vocabulary.json`, `labels.json`, `model.safetensors`) and predicts exactly
-//! one language label per input string. Legacy `model.pt` artifacts are also
-//! supported. It does not detect mixed-language spans.
+//! The crate loads either the single-file `linguae.pt` PyTorch checkpoint or
+//! an exported artifact directory (`config.json`, `vocabulary.json`,
+//! `labels.json`, `model.safetensors`) and predicts exactly one language
+//! label per input string. Legacy `model.pt` artifacts are also supported.
+//! It does not detect mixed-language spans.
 
 pub mod artifact;
 pub mod config;
 pub mod error;
 pub mod model;
+pub mod pt;
 pub mod text;
 
 pub use artifact::{
-    candidates, parse_device, resolve, Artifact, DEFAULT_ARTIFACT, REQUIRED_FILES, WEIGHT_FILES,
+    Artifact, DEFAULT_ARTIFACT, DEFAULT_PT_ARTIFACT, REQUIRED_FILES, WEIGHT_FILES, candidates,
+    parse_device, resolve,
 };
 pub use config::Config;
 pub use error::{Error, Result};

@@ -3,7 +3,9 @@ use std::path::PathBuf;
 /// Errors raised while resolving or loading a Linguae artifact.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("could not find the Linguae artifact. Pass --artifact PATH or set LINGUAE_ARTIFACT_DIR. Expected files: config.json, vocabulary.json, labels.json, model.safetensors (or model.pt)")]
+    #[error(
+        "could not find the Linguae artifact. Pass --artifact PATH or set LINGUAE_ARTIFACT_DIR. Expected a linguae.pt file or a directory with config.json, vocabulary.json, labels.json, model.safetensors (or model.pt)"
+    )]
     ArtifactNotFound,
 
     #[error("artifact directory not found: {}", .0.display())]
@@ -29,10 +31,14 @@ pub enum Error {
     #[error("invalid artifact: {0}")]
     InvalidArtifact(String),
 
-    #[error("unsupported device {0:?}; supported values are cpu, cuda and metal (mps is an alias for metal)")]
+    #[error(
+        "unsupported device {0:?}; supported values are cpu, cuda and metal (mps is an alias for metal)"
+    )]
     UnsupportedDevice(String),
 
-    #[error("device {0:?} is not available in this build; rebuild with --features cuda or --features metal")]
+    #[error(
+        "device {0:?} is not available in this build; rebuild with --features cuda or --features metal"
+    )]
     DeviceUnavailable(String),
 
     #[error(transparent)]

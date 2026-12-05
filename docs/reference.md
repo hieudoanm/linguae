@@ -2,11 +2,12 @@
 
 ## Environment Variables
 
-- `LINGUAE_DATA_DIR`: Dataset directory (default: `crates/linguae-data/data`).
-- `LINGUAE_ARTIFACT_DIR`: Artifact directory (default: `crates/linguae-train/artifacts/linguae`); honoured by the CLI (`--artifact` env fallback) and the desktop app.
-- `LINGUAE_DEVICE`: Inference device for the desktop app (default: `cpu`); the CLI uses `--device` (`cpu`, `cuda`, or `metal`, `mps` alias).
+- `LINGUAE_DATA_DIR`: Dataset directory (default: `packages/pipelines/data/datasets`).
+- `LINGUAE_ARTIFACT_DIR`: Artifact directory (default: `packages/pipelines/rust/artifacts/linguae`); honoured by the CLI (`--artifact` env fallback).
+- `LINGUAE_DEVICE`: Inference device for the CLI `--device` flag (`cpu`, `cuda`, or `metal`, `mps` alias).
+- `LINGUAE_SERVE_TOKEN`: Bearer token required by `linguae serve` endpoints.
 - Training honours the same `LINGUAE_*` variables as the previous Python
-  trainer; see `crates/linguae-train/README.md` for the full list.
+  trainer; see `packages/pipelines/rust/README.md` for the full list.
 - The Rust CLI resolves artifacts relative to `--artifact`, `LINGUAE_ARTIFACT_DIR`, the current directory and its parents, or the executable and its parents.
 
 ## Tech Stack
@@ -14,8 +15,8 @@
 ### Runtime
 
 - **Rust** 1.85+ for the CLI, data pipeline, and training (`cargo`, Candle, clap, plotters)
-- **Node.js** 26.x + **pnpm** 12.x for the desktop app and landing site (Next.js 16, React 19, Tailwind CSS v4, Tauri 2)
-- **Python** + **uv** only for the model export script in `crates/linguae-train/export`
+- **Node.js** 26.x + **pnpm** 12.x for the landing site (Next.js 16, React 19, Tailwind CSS v4)
+- **Python** + **uv** only for the model export script in `packages/pipelines/rust/export`
 
 ### Core Dependencies
 

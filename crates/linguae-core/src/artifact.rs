@@ -9,8 +9,10 @@ use crate::config::Config;
 use crate::error::{Error, Result};
 use crate::model::CharCnn;
 
-/// Default artifact location, relative to a repository root.
-pub const DEFAULT_ARTIFACT: &str = "crates/linguae-train/artifacts/linguae";
+/// Default artifact locations, relative to a repository root. The single-file
+/// `linguae.pt` bundle is preferred; the directory artifact is the fallback.
+pub const DEFAULT_PT_ARTIFACT: &str = "packages/pipelines/rust/artifacts/models/linguae.pt";
+pub const DEFAULT_ARTIFACT: &str = "packages/pipelines/rust/artifacts/linguae";
 
 /// Files the Rust CLI needs. `model.safetensors` (or a legacy `model.pt`) is
 /// checked separately because either weight format is accepted.
@@ -35,9 +37,33 @@ pub struct Artifact {
 }
 
 impl Artifact {
+    /// Load a `.pt` bundle or an artifact directory (config.json,
+    /// vocabulary.json, labels.json, model.safetensors/model.pt).
+    pub fn load(path: impl AsRef<Path>, device: &str) -> Result<Self> {
+        let path = path.as_ref();
+        if path.is_file() {
+            return Self::load_pt(path, device);
+        }
+        Self::load_directory(path, device)
+    }
+
+    /// Load a single-file `linguae.pt` PyTorch checkpoint.
+    fn load_pt(path: &Path, device: &str) -> Result<Self> {
+        let device = parse_device(device)?;
+        let pt = crate::pt::load(path, &device)?;
+        let model = CharCnn::load(&pt.config, pt.var_builder)?;
+        Ok(Self {
+            directory: path.to_path_buf(),
+            config: pt.config,
+            vocabulary: pt.vocabulary,
+            labels: pt.labels,
+            device,
+            model,
+        })
+    }
+
     /// Load config, vocabulary, labels and weights from an artifact directory.
-    pub fn load(directory: impl AsRef<Path>, device: &str) -> Result<Self> {
-        let directory = directory.as_ref();
+    fn load_directory(directory: &Path, device: &str) -> Result<Self> {
         let config: Config = read_json(&directory.join("config.json"))?;
         config.validate()?;
 
@@ -181,6 +207,7 @@ pub fn candidates() -> Vec<PathBuf> {
 
     if let Ok(current_dir) = std::env::current_dir() {
         for root in current_dir.ancestors() {
+            add(root.join(DEFAULT_PT_ARTIFACT));
             add(root.join(DEFAULT_ARTIFACT));
             add(root.join("artifacts").join("linguae"));
         }
@@ -189,6 +216,7 @@ pub fn candidates() -> Vec<PathBuf> {
     if let Ok(executable) = std::env::current_exe() {
         if let Some(directory) = executable.parent() {
             for root in directory.ancestors().take(4) {
+                add(root.join(DEFAULT_PT_ARTIFACT));
                 add(root.join(DEFAULT_ARTIFACT));
                 add(root.join("artifacts").join("linguae"));
             }
@@ -198,29 +226,40 @@ pub fn candidates() -> Vec<PathBuf> {
     candidates
 }
 
-/// Resolve and validate the artifact directory.
+/// Resolve and validate the artifact: a `.pt` file or an artifact directory.
 pub fn resolve(explicit: Option<&Path>) -> Result<PathBuf> {
-    if let Some(directory) = explicit {
-        let directory = expand(directory);
-        validate_directory(&directory)?;
-        return Ok(directory);
+    if let Some(path) = explicit {
+        let path = expand(path);
+        validate_path(&path)?;
+        return Ok(path);
     }
 
     if let Some(environment) = std::env::var_os("LINGUAE_ARTIFACT_DIR") {
         if !environment.is_empty() {
-            let directory = expand(Path::new(&environment));
-            validate_directory(&directory)?;
-            return Ok(directory);
+            let path = expand(Path::new(&environment));
+            validate_path(&path)?;
+            return Ok(path);
         }
     }
 
     for candidate in candidates() {
+        if candidate.is_file() {
+            return Ok(candidate);
+        }
         if candidate.is_dir() && missing_files(&candidate).is_empty() {
             return Ok(candidate);
         }
     }
 
-    Err(Error::ArtifactNotFound)
+    // Fall back to the model bundled into the binary.
+    crate::pt::embedded_path()
+}
+
+fn validate_path(path: &Path) -> Result<()> {
+    if path.is_file() {
+        return Ok(());
+    }
+    validate_directory(path)
 }
 
 fn expand(path: &Path) -> PathBuf {

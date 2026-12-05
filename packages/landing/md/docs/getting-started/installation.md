@@ -27,7 +27,3 @@ The binary lands at `target/release/linguae`.
 - [macOS (Intel)](../guides/how-to-install-cli-macos-intel.md)
 - [Linux](../guides/how-to-install-cli-linux.md)
 - [Windows](../guides/how-to-install-cli-windows.md)
-- [macOS (Apple Silicon)](../guides/how-to-install-desktop-macos-silicon.md)
-- [macOS (Intel)](../guides/how-to-install-desktop-macos-intel.md)
-- [Linux](../guides/how-to-install-desktop-linux.md)
-- [Windows](../guides/how-to-install-desktop-windows.md)

@@ -1,27 +1,40 @@
 ## Linguae — latest build
 
-Fast, local-first language detection and text tooling: identify the
-language of text or files on CPU or GPU, plus a desktop app for
-interactive use. Ships a CLI (`linguae`) and an MCP server.
+![Linguae — local-first language detection](assets/branding/png/og.png)
+
+Linguae detects the language of text with a character-level CNN trained
+from scratch — no cloud, no pretrained weights, no network calls at
+inference. One Rust CLI with an embedded model: predict from the command
+line, serve an HTTP API, or expose detection to agents over MCP.
 
 ### Download
 
-CLI binaries:
+| Platform            | Asset                                    |
+| ------------------- | ---------------------------------------- |
+| Linux x86_64        | `cli-linguae-x86_64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-linguae-aarch64-apple-darwin`       |
+| macOS Intel         | `cli-linguae-x86_64-apple-darwin`        |
+| Windows x86_64      | `cli-linguae-x86_64-pc-windows-msvc.exe` |
 
-| Platform | Asset |
-| --- | --- |
-| Linux x86_64 | `linguae-x86_64-unknown-linux-gnu` |
-| macOS Apple Silicon | `linguae-aarch64-apple-darwin` |
-| Windows x86_64 | `linguae-x86_64-pc-windows-msvc.exe` |
+Model exports (`model-linguae.pt`, `.pkl`, `.joblib`) are in the assets
+below for use with the Python training pipeline.
 
-Desktop bundles for Linux (`.AppImage`/`.deb`/`.rpm`), macOS (`.dmg`)
-and Windows (`.msi`/`.exe`) are in the assets below.
+Or install from source:
+
+```sh
+./scripts/install.sh        # release binary → ~/.local/bin
+./scripts/install-local.sh  # always build from this checkout
+```
 
 ### Quick start
 
 ```sh
-echo "Bonjour le monde" | linguae detect
-linguae mcp
+echo "Bonjour le monde" | linguae          # → fra
+linguae serve                                # HTTP API on :8080
+curl -X POST localhost:8080/api/detect \
+  -H 'content-type: application/json' \
+  -d '{"text":"Hallo Welt"}'
+linguae mcp                                  # MCP server over stdio
 ```
 
 ### Documentation

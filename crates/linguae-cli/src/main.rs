@@ -2,6 +2,7 @@
 
 mod mcp;
 mod mcp_http;
+mod serve;
 
 use std::io::{IsTerminal, Read};
 use std::path::PathBuf;
@@ -26,7 +27,7 @@ struct Cli {
     #[arg(short = 'f', long = "file", value_name = "PATH")]
     input_file: Option<PathBuf>,
 
-    /// Artifact directory (default: crates/linguae-train/artifacts/linguae).
+    /// Artifact .pt file or directory (default: packages/pipelines/rust/artifacts/models/linguae.pt, then packages/pipelines/rust/artifacts/linguae).
     #[arg(
         short = 'a',
         long = "artifact",
@@ -78,7 +79,61 @@ fn mcp_flag_args(args: impl Iterator<Item = String>) -> (Option<String>, Option<
     (http, token)
 }
 
+/// Arguments for `linguae serve` — an HTTP detection API.
+#[derive(Debug, Parser)]
+struct ServeArgs {
+    /// Address to bind, e.g. 127.0.0.1:8080.
+    #[arg(long, default_value = "127.0.0.1:8080")]
+    addr: String,
+
+    /// Bearer token required on every request (or LINGUAE_SERVE_TOKEN).
+    #[arg(long)]
+    token: Option<String>,
+
+    /// Artifact .pt file or directory.
+    #[arg(
+        short = 'a',
+        long = "artifact",
+        value_name = "PATH",
+        env = "LINGUAE_ARTIFACT_DIR"
+    )]
+    artifact: Option<PathBuf>,
+
+    /// Device for inference: cpu, cuda or metal (mps is an alias for metal).
+    #[arg(long, default_value = "cpu", value_name = "TEXT")]
+    device: String,
+
+    /// Alternatives included in each response.
+    #[arg(
+        short = 'k',
+        long = "top-k",
+        default_value_t = 3,
+        value_parser = clap::value_parser!(u16).range(1..=20),
+        value_name = "INT"
+    )]
+    top_k: u16,
+}
+
 fn main() -> std::process::ExitCode {
+    if std::env::args().nth(1).as_deref() == Some("serve") {
+        let args: Vec<String> = std::iter::once("linguae".to_string())
+            .chain(std::env::args().skip(2))
+            .collect();
+        let cli = match ServeArgs::try_parse_from(args) {
+            Ok(cli) => cli,
+            Err(error) => {
+                eprintln!("serve: {error}");
+                return std::process::ExitCode::from(2);
+            }
+        };
+        return match run_serve(&cli) {
+            Ok(()) => std::process::ExitCode::SUCCESS,
+            Err(error) => {
+                eprintln!("serve: {error}");
+                std::process::ExitCode::FAILURE
+            }
+        };
+    }
     if std::env::args().nth(1).as_deref() == Some("mcp") {
         let (http, token) = mcp_flag_args(std::env::args().skip(2));
         let result = match http {
@@ -128,6 +183,18 @@ impl CliError {
     }
 }
 
+fn run_serve(cli: &ServeArgs) -> Result<(), String> {
+    let artifact_dir =
+        linguae_core::resolve(cli.artifact.as_deref()).map_err(|error| error.to_string())?;
+    let artifact = Artifact::load(&artifact_dir, &cli.device).map_err(|error| error.to_string())?;
+    let token = cli
+        .token
+        .clone()
+        .or_else(|| std::env::var("LINGUAE_SERVE_TOKEN").ok());
+    serve::run(&cli.addr, token, std::sync::Arc::new(artifact), cli.top_k)
+        .map_err(|error| error.to_string())
+}
+
 fn run(cli: &Cli) -> Result<(), CliError> {
     let (texts, is_batch) = gather_texts(cli)?;
     let artifact_dir = linguae_core::resolve(cli.artifact.as_deref())
@@ -140,9 +207,11 @@ fn run(cli: &Cli) -> Result<(), CliError> {
             .predict_batch(&texts, linguae_core::DEFAULT_BATCH_SIZE)
             .map_err(|error| CliError::runtime(error.to_string()))?
     } else {
-        vec![artifact
-            .predict_text(&texts[0], usize::from(cli.top_k))
-            .map_err(|error| CliError::runtime(error.to_string()))?]
+        vec![
+            artifact
+                .predict_text(&texts[0], usize::from(cli.top_k))
+                .map_err(|error| CliError::runtime(error.to_string()))?,
+        ]
     };
 
     for prediction in &predictions {

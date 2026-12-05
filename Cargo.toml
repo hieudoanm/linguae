@@ -1,7 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["crates/linguae-core", "crates/linguae-cli", "crates/linguae-data", "crates/linguae-train"]
-exclude = ["packages/desktop/src-tauri"]
+members = [
+    "crates/linguae-core",
+    "crates/linguae-cli",
+    "packages/pipelines/data",
+    "packages/pipelines/rust",
+]
 
 [workspace.package]
 version = "0.1.0"

@@ -4,7 +4,6 @@
 
 - **FR-1** Predict exactly one language per input string, locally.
 - **FR-2** CLI: standalone binary for scriptable detection.
-- **FR-3** Desktop app (Tauri) for interactive paste-and-detect.
 - **FR-4** Training pipeline: character-level CNN in Candle trained from
   scratch on Tatoeba (short), WiLI-2018 (long), and per-language WiLI
   word datasets under `data/`.

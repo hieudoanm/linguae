@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Topics: `language-detection`, `rust`, `candle`, `machine-learning`, `cli`, `tauri`
+Topics: `language-detection`, `rust`, `candle`, `machine-learning`, `cli`, `mcp`
 
 **Detect the language of text with a local character-level model — no cloud, no pretrained weights, no network calls.**
 
@@ -29,9 +29,7 @@ string. Everything runs on your own machine.
     - [Install the CLI](#install-the-cli)
     - [Train the model (optional)](#train-the-model-optional)
     - [Run](#run)
-  - [Desktop App and Website](#desktop-app-and-website)
-    - [Desktop app](#desktop-app)
-    - [Landing site](#landing-site)
+  - [Website](#website)
   - [Use Cases](#use-cases)
   - [Why This Project?](#why-this-project)
   - [Training Visualisations](#training-visualisations)
@@ -98,8 +96,8 @@ linguae --json "Bonjour tout le monde, comment allez-vous ?"
 ### Prerequisites
 
 - [Rust](https://www.rust-lang.org/) 1.85+ (CLI, data pipeline, training)
-- [Node.js](https://nodejs.org/) 26.x and [pnpm](https://pnpm.io/) 12.x (desktop app and landing site)
-- [Python](https://www.python.org/) + [uv](https://github.com/astral-sh/uv) (optional, only for the model export script in `crates/linguae-train/export`)
+- [Node.js](https://nodejs.org/) 26.x and [pnpm](https://pnpm.io/) 12.x (landing site)
+- [Python](https://www.python.org/) + [uv](https://github.com/astral-sh/uv) (optional, only for the model export script in `packages/pipelines/rust/export`)
 
 ### Install the CLI
 
@@ -114,8 +112,8 @@ cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word 
 cargo run --release -p linguae-train -- train
 ```
 
-The trainer writes the artifact to `crates/linguae-train/artifacts/linguae` and
-SVG plots to `crates/linguae-train/artifacts/images`.
+The trainer writes the artifact to `packages/pipelines/rust/artifacts/linguae` and
+SVG plots to `packages/pipelines/rust/artifacts/images`.
 
 ### Run
 
@@ -123,40 +121,10 @@ SVG plots to `crates/linguae-train/artifacts/images`.
 target/release/linguae "Bonjour tout le monde"
 ```
 
-## Desktop App and Website
+## Website
 
-`packages/desktop` is a desktop app built with Next.js and
-[Tauri](https://tauri.app/): the UI is a Next.js static export and a small Rust
-shell exposes `greet` and `detect` commands that run inference with
-`linguae-core` and the same artifact as the CLI. `packages/landing` is the
-project website (docs, blog, downloads) — a Next.js static export deployed to
-GitHub Pages.
-
-### Desktop app
-
-```bash
-cd packages/desktop
-pnpm install
-pnpm run tauri          # dev mode
-pnpm run tauri:build    # production bundles (Linux, macOS, Windows)
-```
-
-Or run just the web UI in a browser:
-
-```bash
-cd packages/desktop
-pnpm install
-pnpm run dev            # http://localhost:3000
-pnpm run build          # static export → out/
-```
-
-The app resolves the artifact directory from `LINGUAE_ARTIFACT_DIR` (default:
-`crates/linguae-train/artifacts/linguae`) and the inference device from
-`LINGUAE_DEVICE` (default: `cpu`). The `detect` command takes the text and an
-optional `top_k` and returns the predicted language, confidence, and
-alternatives.
-
-### Landing site
+`packages/landing` is the project website (docs, blog, downloads) — a Next.js
+static export deployed to GitHub Pages.
 
 ```bash
 cd packages/landing
@@ -185,15 +153,15 @@ The site is served at <https://hieudoanm.github.io/linguae/>.
 
 The model is trained end-to-end on Tatoeba (short sentences) and WiLI-2018
 (long paragraphs). The following visualisations are produced in
-`crates/linguae-train/artifacts/images/`:
+`packages/pipelines/rust/artifacts/images/`:
 
-![Training curves](crates/linguae-train/artifacts/images/training_curves.svg)
+![Training curves](packages/pipelines/rust/artifacts/images/training_curves.svg)
 
-![Confusion matrix](crates/linguae-train/artifacts/images/confusion_matrix.svg)
+![Confusion matrix](packages/pipelines/rust/artifacts/images/confusion_matrix.svg)
 
-![Dataset quality](crates/linguae-train/artifacts/images/dataset_quality.svg)
+![Dataset quality](packages/pipelines/rust/artifacts/images/dataset_quality.svg)
 
-![Accuracy by length](crates/linguae-train/artifacts/images/accuracy_by_length.svg)
+![Accuracy by length](packages/pipelines/rust/artifacts/images/accuracy_by_length.svg)
 
 ## Project Status and Trust
 
@@ -201,7 +169,7 @@ The model is trained end-to-end on Tatoeba (short sentences) and WiLI-2018
 - **Dataset:** Tatoeba short sentences plus WiLI-2018 long paragraphs, combined into one label space (235,000 WiLI examples before filtering).
 - **Architecture:** Character-level CNN trained from scratch with Candle, exported as a small Rust CLI binary that runs inference with the same runtime.
 - **License:** [MIT License](LICENSE) — see the `LICENSE` file for full terms.
-- **Tech stack:** Rust 1.85+ (CLI, data pipeline, training; Candle, clap, plotters), Next.js + Tauri (desktop app), Next.js static export (landing site), pnpm + Turbo.
+- **Tech stack:** Rust 1.85+ (CLI, data pipeline, training; Candle, clap, plotters), Next.js static export (landing site), pnpm + Turbo.
 - **Note on text length:** The model is trained on both short Tatoeba sentences and long WiLI paragraphs, and it truncates inputs to its first 256 characters. Very short texts can still produce low-confidence or incorrect predictions.
 
 ## Community and Contributions
@@ -211,7 +179,7 @@ Contributions, bug reports, and feature suggestions are welcome. See:
 - [AGENTS.md](AGENTS.md) — architecture, pipeline, dependencies, build/test commands
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution workflow and conventions
 - [crates/README.md](crates/README.md) — Rust CLI usage, artifact resolution, parity tests
-- [crates/linguae-train/README.md](crates/linguae-train/README.md) — training pipeline, configuration, and exports
+- [packages/pipelines/rust/README.md](packages/pipelines/rust/README.md) — training pipeline, configuration, and exports
 
 To report issues or propose changes, open an issue or pull request in this repository.
 

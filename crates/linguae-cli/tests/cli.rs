@@ -8,16 +8,16 @@ use predicates::prelude::*;
 const ENGLISH: &str = "Hello world, this is a longer English text to test language detection";
 const FRENCH: &str = "Bonjour tout le monde, comment allez-vous aujourd'hui dans ce beau monde";
 
-fn artifact_directory() -> PathBuf {
+fn artifact_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../linguae-train/artifacts/linguae")
+        .join("../linguae-core/model/linguae.pt")
         .canonicalize()
-        .expect("the repository artifact must exist")
+        .expect("the bundled .pt artifact must exist")
 }
 
 fn linguae() -> Command {
     let mut command = Command::cargo_bin("linguae").expect("binary is built");
-    command.env("LINGUAE_ARTIFACT_DIR", artifact_directory());
+    command.env("LINGUAE_ARTIFACT_DIR", artifact_path());
     command
 }
 

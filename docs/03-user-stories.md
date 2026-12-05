@@ -6,5 +6,3 @@
   calls. _Acceptance:_ inference path has no sockets.
 - **As a researcher**, I want to retrain the model from the bundled
   datasets. _Acceptance:_ training pipeline runs end-to-end locally.
-- **As a desktop user**, I want a paste box that shows the prediction.
-  _Acceptance:_ Tauri app detects on input.

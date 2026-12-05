@@ -1,19 +1,20 @@
 # AGENTS.md — linguae
 
 Local-first language identification: a character-level CNN trained from
-scratch with Candle, shipped as a Rust CLI (`linguae`) plus a Next.js + Tauri
-desktop app and a landing site. No pretrained models, external inference APIs,
+scratch with Candle, shipped as a Rust CLI (`linguae`) and a landing site. No pretrained models, external inference APIs,
 or other ML frameworks. Detailed docs: `docs/04-architecture.md` (monorepo,
 pipeline, entry points), `docs/reference.md` (env vars, stack),
 `docs/12-operations.md` (CI, code style).
 
 ## Structure
 
-- `crates/` — Cargo workspace: `linguae-core` (artifact loading,
-  preprocessing, CharCNN), `linguae-cli` (`linguae` binary), `linguae-data`
-  (dataset conversion + `data/`), `linguae-train` (training pipeline,
-  `artifacts/`, `export/`)
-- `packages/desktop/` — Next.js + Tauri app (`src/` UI, `src-tauri/` shell)
+- `crates/` — Cargo workspace: `linguae-core` (artifact loading — `.pt`
+  bundle or directory — preprocessing, CharCNN), `linguae-cli` (`linguae`
+  binary)
+- `packages/pipelines/` — pipeline implementations: `data/` (`linguae-data`
+  dataset conversion + corpora `data/`), `rust/` (`linguae-train` training
+  pipeline, `artifacts/`, `export/`), `python/` (`linguae-train-py`,
+  PyTorch port)
 - `packages/landing/` — docs/blog/downloads site → GitHub Pages
   (`basePath: "/linguae"`)
 - `scripts/` — `install.sh` / `install-local.sh` CLI installers
@@ -36,12 +37,6 @@ cargo build --release -p linguae
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 
-# Desktop app
-cd packages/desktop
-pnpm install && pnpm run typecheck && pnpm run lint && pnpm run test:run
-pnpm run tauri        # dev mode
-pnpm run tauri:build  # production bundles
-
 # Landing site
 cd packages/landing
 pnpm install && pnpm run typecheck && pnpm run lint && pnpm run build
@@ -49,7 +44,7 @@ pnpm install && pnpm run typecheck && pnpm run lint && pnpm run build
 
 ## Conventions
 
-- Rust 1.85+ for CLI/data/training; TypeScript/React for desktop + landing.
+- Rust 1.85+ for CLI/data/training; TypeScript/React for the landing site.
 - Keep files under ~200 lines; minimal, focused implementation.
 - `cargo fmt` + `cargo clippy -D warnings` (Rust); `prettier`/`eslint`
   (JS/TS).
