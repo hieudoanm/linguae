@@ -9,15 +9,13 @@ line, serve an HTTP API, or expose detection to agents over MCP.
 
 ### Download
 
-| Platform            | Asset                                    |
-| ------------------- | ---------------------------------------- |
-| Linux x86_64        | `cli-linguae-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `cli-linguae-aarch64-apple-darwin`       |
-| macOS Intel         | `cli-linguae-x86_64-apple-darwin`        |
-| Windows x86_64      | `cli-linguae-x86_64-pc-windows-msvc.exe` |
-
-Model exports (`model-linguae.pt`, `.pkl`, `.joblib`) are in the assets
-below for use with the Python training pipeline.
+| Platform            | Asset                                     |
+| ------------------- | ----------------------------------------- |
+| Linux x86_64        | `cli-linguae-x86_64-unknown-linux-gnu`    |
+| macOS Apple Silicon | `cli-linguae-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-linguae-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-linguae-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-linguae-aarch64-pc-windows-msvc.exe` |
 
 Or install from source:
 

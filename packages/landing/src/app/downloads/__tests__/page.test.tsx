@@ -21,7 +21,7 @@ describe('downloads page', () => {
 
   it('renders the expected sections', () => {
     expect(html).toContain('CLI</h2>');
-    expect(html).toContain('Models</h2>');
+    expect(html).not.toContain('Models</h2>');
     expect(html).not.toContain('Desktop</h2>');
   });
 
@@ -31,13 +31,13 @@ describe('downloads page', () => {
   });
 
   it('links every release asset', () => {
-    expect(html).toContain(`${RELEASES}/model-linguae.joblib`);
-    expect(html).toContain(`${RELEASES}/model-linguae.pkl`);
-    expect(html).toContain(`${RELEASES}/model-linguae.pt`);
     expect(html).toContain(`${RELEASES}/cli-linguae-aarch64-apple-darwin`);
     expect(html).toContain(`${RELEASES}/cli-linguae-x86_64-apple-darwin`);
     expect(html).toContain(
       `${RELEASES}/cli-linguae-x86_64-pc-windows-msvc.exe`
+    );
+    expect(html).toContain(
+      `${RELEASES}/cli-linguae-aarch64-pc-windows-msvc.exe`
     );
     expect(html).toContain(`${RELEASES}/cli-linguae-x86_64-unknown-linux-gnu`);
   });

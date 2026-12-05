@@ -55,6 +55,7 @@ jobs:
           - macos-latest
           - macos-15-intel
           - windows-latest
+          - windows-11-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -76,6 +77,7 @@ jobs:
             macos-latest) mv target/release/linguae cli-linguae-aarch64-apple-darwin ;;
             macos-15-intel) mv target/release/linguae cli-linguae-x86_64-apple-darwin ;;
             windows-latest) mv target/release/linguae.exe cli-linguae-x86_64-pc-windows-msvc.exe ;;
+            windows-11-arm) mv target/release/linguae.exe cli-linguae-aarch64-pc-windows-msvc.exe ;;
           esac
 
       - name: Upload CLI binary

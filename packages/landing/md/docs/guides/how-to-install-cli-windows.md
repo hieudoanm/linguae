@@ -11,15 +11,17 @@ run it from **Git Bash** or **WSL** — or download the binary manually.
 curl -fsSL https://github.com/hieudoanm/linguae/master/scripts/install.sh | bash
 ```
 
-The script detects Windows and downloads
-`cli-linguae-x86_64-pc-windows-msvc.exe`, installing it to
+The script detects Windows and downloads the matching binary —
+`cli-linguae-x86_64-pc-windows-msvc.exe` on x86_64 or
+`cli-linguae-aarch64-pc-windows-msvc.exe` on ARM64 — installing it to
 `~/.local/bin/linguae` (or the path you pass as `INSTALL_DIR`).
 
 ## Option 2: manual download
 
 1. Open the [downloads page](https://hieudoanm.github.io/linguae/downloads/) and
-   download **Windows** under **CLI** —
-   `cli-linguae-x86_64-pc-windows-msvc.exe`.
+   download **Windows** (x86_64) or **Windows (ARM)** under **CLI** —
+   `cli-linguae-x86_64-pc-windows-msvc.exe` or
+   `cli-linguae-aarch64-pc-windows-msvc.exe`.
 2. Rename it to `linguae.exe` and place it in a directory on your `PATH` (for
    example `%LOCALAPPDATA%\Programs\linguae\` or `C:\tools\`).
 3. Open a new terminal and verify:

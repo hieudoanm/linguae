@@ -14,7 +14,7 @@ INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 echo "Installing linguae..."
 
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
-ARCH="$(uname -m)"
+ARCH="$(uname -m | tr '[:upper:]' '[:lower:]')"
 case "$ARCH" in
     x86_64 | amd64) ARCH="x86_64" ;;
     arm64 | aarch64) ARCH="aarch64" ;;
@@ -23,7 +23,7 @@ esac
 case "$OS" in
     linux)  TRIPLE="${ARCH}-unknown-linux-gnu" ;;
     darwin) TRIPLE="${ARCH}-apple-darwin" ;;
-    *)      TRIPLE="x86_64-pc-windows-msvc" ;;
+    *)      TRIPLE="${ARCH}-pc-windows-msvc" ;;
 esac
 
 BINARY_URL="https://github.com/${REPO}/releases/latest/download/cli-linguae-${TRIPLE}"

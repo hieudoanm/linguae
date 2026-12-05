@@ -25,7 +25,7 @@ chmod +x cli-linguae-x86_64-unknown-linux-gnu
 mv cli-linguae-x86_64-unknown-linux-gnu ~/.local/bin/linguae
 ```
 
-3. Verify:
+1. Verify:
 
 ```sh
 linguae --version

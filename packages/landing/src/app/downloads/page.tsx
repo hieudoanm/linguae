@@ -3,7 +3,6 @@ import type { FC } from 'react';
 
 import {
   PiAppleLogo,
-  PiBrain,
   PiLinuxLogo,
   PiTerminal,
   PiWindowsLogo,
@@ -65,26 +64,16 @@ const CLI: DownloadCell[] = [
       },
     ],
   },
-];
-
-const MODELS: DownloadCell[] = [
   {
-    name: 'joblib (scikit-learn)',
-    icon: PiBrain,
-    desc: 'scikit-learn joblib export of the CharCNN weights.',
-    assets: [{ label: 'joblib', href: `${RELEASES}/model-linguae.joblib` }],
-  },
-  {
-    name: 'pkl (pickle)',
-    icon: PiBrain,
-    desc: 'Python pickle — config, numpy weights, vocab, labels.',
-    assets: [{ label: 'pickle', href: `${RELEASES}/model-linguae.pkl` }],
-  },
-  {
-    name: 'pt (PyTorch)',
-    icon: PiBrain,
-    desc: 'PyTorch checkpoint — config and state_dict.',
-    assets: [{ label: 'PyTorch', href: `${RELEASES}/model-linguae.pt` }],
+    name: 'Windows (ARM)',
+    icon: PiWindowsLogo,
+    desc: 'Windows 11 on ARM — Snapdragon and similar.',
+    assets: [
+      {
+        label: '.exe',
+        href: `${RELEASES}/cli-linguae-aarch64-pc-windows-msvc.exe`,
+      },
+    ],
   },
 ];
 
@@ -93,12 +82,7 @@ const Downloads: FC = () => (
     title="Download Linguae"
     tagline="Command-line tool — language identification that runs entirely on your machine."
     releaseUrl={RELEASE_PAGE}
-    sections={[
-      { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
-      ...(MODELS.length > 0
-        ? [{ icon: PiBrain, title: 'Models', cells: MODELS }]
-        : []),
-    ]}
+    sections={[{ icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true }]}
     panels={[
       {
         icon: PiTerminal,
