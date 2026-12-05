@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "linguae-train-py"
 version = "0.1.0"
 description = "Python training pipeline for the Linguae character-level language detector"
 readme = "README.md"
-requires-python = ">=3.15,<3.16"
+requires-python = "==3.15.2"
 license = { text = "MIT" }
 dependencies = [
     "torch==2.15.0",
