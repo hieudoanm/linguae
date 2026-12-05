@@ -6,7 +6,7 @@ use plotters::prelude::*;
 use crate::config::Config;
 use crate::error::{Error, Result};
 use crate::export::Evaluation;
-use crate::metrics::{LENGTH_BUCKETS, LengthBucketBySource};
+use crate::metrics::{LengthBucketBySource, LENGTH_BUCKETS};
 use crate::source::Record;
 use crate::train::EpochRecord;
 

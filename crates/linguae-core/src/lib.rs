@@ -14,8 +14,8 @@ pub mod pt;
 pub mod text;
 
 pub use artifact::{
-    Artifact, DEFAULT_ARTIFACT, DEFAULT_PT_ARTIFACT, REQUIRED_FILES, WEIGHT_FILES, candidates,
-    parse_device, resolve,
+    candidates, parse_device, resolve, Artifact, DEFAULT_ARTIFACT, DEFAULT_PT_ARTIFACT,
+    REQUIRED_FILES, WEIGHT_FILES,
 };
 pub use config::Config;
 pub use error::{Error, Result};

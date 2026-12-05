@@ -5,8 +5,8 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use linguae_data::{
-    DEFAULT_MAX_WORDS, Layout, TatoebaOptions, WiliOptions, WordOptions, convert_tatoeba,
-    convert_wili, extract_words,
+    convert_tatoeba, convert_wili, extract_words, Layout, TatoebaOptions, WiliOptions, WordOptions,
+    DEFAULT_MAX_WORDS,
 };
 
 #[derive(Debug, Parser)]

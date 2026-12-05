@@ -2,7 +2,7 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 
 use crate::error::{Error, Result};
-use crate::io::{FileSummary, write_csv_atomic};
+use crate::io::{write_csv_atomic, FileSummary};
 use crate::stats::{LengthHistogram, LengthStats};
 
 /// Inputs and output for the Tatoeba conversion.

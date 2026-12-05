@@ -5,7 +5,7 @@ mod common;
 use std::fs;
 
 use common::Fixture;
-use linguae_data::{Error, WordOptions, extract_words};
+use linguae_data::{extract_words, Error, WordOptions};
 
 fn read_rows(path: &std::path::Path) -> Vec<(String, String, u64)> {
     let mut reader = csv::ReaderBuilder::new()

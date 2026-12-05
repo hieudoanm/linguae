@@ -8,7 +8,7 @@ use candle_nn::{loss, ops};
 use log::{info, warn};
 
 use crate::config::Config;
-use crate::data::{EncodedSplit, prepare_batch};
+use crate::data::{prepare_batch, EncodedSplit};
 use crate::error::{Error, Result};
 use crate::metrics::TestPrediction;
 use crate::model::CharCnn;

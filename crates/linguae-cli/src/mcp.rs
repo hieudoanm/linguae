@@ -3,7 +3,7 @@
 //! Tools delegate to the `linguae` binary's own CLI so MCP behaviour always
 //! matches the command line. Configure an MCP client with: `linguae mcp`
 
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use std::process::Command;
 

@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use crate::error::{Error, Result};
-use crate::io::{FileSummary, read_lines, write_csv_atomic};
+use crate::io::{read_lines, write_csv_atomic, FileSummary};
 use crate::stats::{LengthHistogram, LengthStats};
 
 /// Inputs and output for the WiLI-2018 conversion.

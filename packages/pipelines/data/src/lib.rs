@@ -13,9 +13,9 @@ pub mod wili;
 pub mod words;
 
 pub use error::{Error, Result};
-pub use io::{FileSummary, file_sha256};
-pub use paths::{Layout, expand_tilde, find_data_root};
+pub use io::{file_sha256, FileSummary};
+pub use paths::{expand_tilde, find_data_root, Layout};
 pub use stats::{LengthHistogram, LengthStats};
-pub use tatoeba::{TatoebaOptions, TatoebaReport, convert as convert_tatoeba};
-pub use wili::{WiliOptions, WiliReport, convert as convert_wili};
-pub use words::{DEFAULT_MAX_WORDS, WordOptions, WordReport, extract as extract_words, tokenize};
+pub use tatoeba::{convert as convert_tatoeba, TatoebaOptions, TatoebaReport};
+pub use wili::{convert as convert_wili, WiliOptions, WiliReport};
+pub use words::{extract as extract_words, tokenize, WordOptions, WordReport, DEFAULT_MAX_WORDS};

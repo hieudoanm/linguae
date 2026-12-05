@@ -2,7 +2,7 @@ use std::path::Path;
 
 use candle_core::{DType, Device, Module, Result as CandleResult, Tensor, Var};
 use candle_nn::{
-    Conv1d, Conv1dConfig, Embedding, Linear, VarBuilder, VarMap, conv1d, embedding, linear,
+    conv1d, embedding, linear, Conv1d, Conv1dConfig, Embedding, Linear, VarBuilder, VarMap,
 };
 
 use crate::rng::Rng;

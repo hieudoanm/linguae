@@ -6,13 +6,13 @@ use log::{info, warn};
 
 use linguae_train::config::Config;
 use linguae_train::data::EncodedSplit;
-use linguae_train::dataset::{Split, clean_records, dataset_stats, split_records};
+use linguae_train::dataset::{clean_records, dataset_stats, split_records, Split};
 use linguae_train::error::{Error, Result};
 use linguae_train::export::{
-    ArtifactReport, evaluate, prepare_artifact_dir, write_artifact, write_label_mapping,
+    evaluate, prepare_artifact_dir, write_artifact, write_label_mapping, ArtifactReport,
 };
 use linguae_train::model::{CharCnn, ModelConfig};
-use linguae_train::source::{Record, load_sources};
+use linguae_train::source::{load_sources, Record};
 use linguae_train::train::{predict, predict_probabilities, select_device, train};
 use linguae_train::vocab::Vocabulary;
 

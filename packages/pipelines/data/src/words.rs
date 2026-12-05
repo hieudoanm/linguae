@@ -5,7 +5,7 @@ use unicode_normalization::UnicodeNormalization;
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::error::{Error, Result};
-use crate::io::{FileSummary, read_lines, write_csv_atomic};
+use crate::io::{read_lines, write_csv_atomic, FileSummary};
 use crate::stats::{LengthHistogram, LengthStats};
 
 /// Default cap on the number of words written per language.

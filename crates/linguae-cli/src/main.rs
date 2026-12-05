@@ -207,11 +207,9 @@ fn run(cli: &Cli) -> Result<(), CliError> {
             .predict_batch(&texts, linguae_core::DEFAULT_BATCH_SIZE)
             .map_err(|error| CliError::runtime(error.to_string()))?
     } else {
-        vec![
-            artifact
-                .predict_text(&texts[0], usize::from(cli.top_k))
-                .map_err(|error| CliError::runtime(error.to_string()))?,
-        ]
+        vec![artifact
+            .predict_text(&texts[0], usize::from(cli.top_k))
+            .map_err(|error| CliError::runtime(error.to_string()))?]
     };
 
     for prediction in &predictions {

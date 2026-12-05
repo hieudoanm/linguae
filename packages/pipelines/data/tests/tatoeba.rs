@@ -5,7 +5,7 @@ mod common;
 use std::fs;
 
 use common::Fixture;
-use linguae_data::{Error, TatoebaOptions, convert_tatoeba};
+use linguae_data::{convert_tatoeba, Error, TatoebaOptions};
 
 fn read_csv(path: &std::path::Path) -> Vec<Vec<String>> {
     let mut reader = csv::ReaderBuilder::new()

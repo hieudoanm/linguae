@@ -5,21 +5,21 @@ use std::path::{Path, PathBuf};
 
 use chrono::{SecondsFormat, Utc};
 use log::info;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
 use crate::config::Config;
 use crate::dataset::{DatasetStats, SplitDetails};
 use crate::error::{Error, Result};
 use crate::metrics::{
-    ClassificationMetrics, ConfidenceSummary, ConfusionMatrix, LengthBucket, LengthBucketBySource,
-    PerLanguageMetrics, TestPrediction, classification_by_length, classification_metrics,
-    confidence_summary, confusion_matrix, length_summary, length_summary_by_source,
+    classification_by_length, classification_metrics, confidence_summary, confusion_matrix,
+    length_summary, length_summary_by_source, ClassificationMetrics, ConfidenceSummary,
+    ConfusionMatrix, LengthBucket, LengthBucketBySource, PerLanguageMetrics, TestPrediction,
 };
 use crate::model::{CharCnn, ModelConfig};
 use crate::source::{Record, ValidationReport};
 use crate::train::{EpochRecord, TrainResult};
-use crate::vocab::{PAD_ID, UNK_ID, Vocabulary};
+use crate::vocab::{Vocabulary, PAD_ID, UNK_ID};
 
 /// Evaluation outputs derived from the held-out test split.
 pub struct Evaluation {
