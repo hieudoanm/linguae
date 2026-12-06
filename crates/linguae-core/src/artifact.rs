@@ -11,8 +11,8 @@ use crate::model::CharCnn;
 
 /// Default artifact locations, relative to a repository root. The single-file
 /// `linguae.pt` bundle is preferred; the directory artifact is the fallback.
-pub const DEFAULT_PT_ARTIFACT: &str = "packages/pipelines/rust/artifacts/models/linguae.pt";
-pub const DEFAULT_ARTIFACT: &str = "packages/pipelines/rust/artifacts/linguae";
+pub const DEFAULT_PT_ARTIFACT: &str = "packages/pipelines/rust/written/artifacts/models/linguae.pt";
+pub const DEFAULT_ARTIFACT: &str = "packages/pipelines/rust/written/artifacts/linguae";
 
 /// Files the Rust CLI needs. `model.safetensors` (or a legacy `model.pt`) is
 /// checked separately because either weight format is accepted.

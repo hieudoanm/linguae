@@ -11,10 +11,13 @@ pipeline, entry points), `docs/reference.md` (env vars, stack),
 - `crates/` — Cargo workspace: `linguae-core` (artifact loading — `.pt`
   bundle or directory — preprocessing, CharCNN), `linguae-cli` (`linguae`
   binary)
-- `packages/pipelines/` — pipeline implementations: `data/` (`linguae-data`
-  dataset conversion + corpora `data/`), `rust/` (`linguae-train` training
-  pipeline, `artifacts/`, `export/`), `python/` (`linguae-train-py`,
-  PyTorch port)
+- `packages/pipelines/` — pipeline implementations grouped by domain and
+  language: `data/written/` (`linguae-data` dataset conversion + corpora
+  `datasets/`), `rust/written/` (`linguae-train` training pipeline,
+  `artifacts/`, `export/`), `python/written/` (`linguae-train-py`, PyTorch
+  port); `data/sign/` (ASL JPGs), `python/sign/` (`signers-pipeline`,
+  uv), `rust/sign/` (`signers-rs`) — the ASL pipelines migrated from the
+  `signers` repo
 - `packages/landing/` — docs/blog/downloads site → GitHub Pages
   (`basePath: "/linguae"`)
 - `scripts/` — `install.sh` / `install-local.sh` CLI installers

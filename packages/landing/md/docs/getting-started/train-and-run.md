@@ -9,8 +9,9 @@ cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word 
 cargo run --release -p linguae-train -- train
 ```
 
-The trainer writes the artifact to `packages/pipelines/rust/artifacts/linguae`
-and SVG plots to `packages/pipelines/rust/artifacts/images`.
+The trainer writes the artifact to
+`packages/pipelines/rust/written/artifacts/linguae` and SVG plots to
+`packages/pipelines/rust/written/artifacts/images`.
 
 ## Predict
 

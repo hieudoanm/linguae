@@ -27,7 +27,7 @@ struct Cli {
     #[arg(short = 'f', long = "file", value_name = "PATH")]
     input_file: Option<PathBuf>,
 
-    /// Artifact .pt file or directory (default: packages/pipelines/rust/artifacts/models/linguae.pt, then packages/pipelines/rust/artifacts/linguae).
+    /// Artifact .pt file or directory (default: packages/pipelines/rust/written/artifacts/models/linguae.pt, then packages/pipelines/rust/written/artifacts/linguae).
     #[arg(
         short = 'a',
         long = "artifact",

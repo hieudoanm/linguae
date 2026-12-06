@@ -16,7 +16,7 @@ CI workflow runs on push/PR to master:
 
 1. **cli-quality**: `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`
 2. **cli-build**: `cargo build --release -p linguae` on Linux/macOS (arm64 + Intel)/Windows (skipped on PRs; binaries uploaded for the release job)
-3. **model-build**: `uv run python export_models.py` in `packages/pipelines/rust/export` → model exports artifact
+3. **model-build**: `uv run python export_models.py` in `packages/pipelines/rust/written/export` → model exports artifact
 4. **landing-build / landing-deploy**: landing typecheck, lint, `next build` → `out/`; deployed to GitHub Pages on master
 
 On push to master, the release job downloads the CLI binaries and model

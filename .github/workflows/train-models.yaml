@@ -1,0 +1,58 @@
+name: Train Models
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - packages/pipelines/python/sign/**
+      - packages/pipelines/data/sign/**
+      - .github/workflows/train-models.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sign:
+    name: Sign - Train & Export
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: packages/pipelines/python/sign
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies
+        run: uv sync --extra dev
+
+      - name: Train (bundled landmarks.csv from data/sign)
+        run: uv run signers train --csv landmarks.csv --output sign_model.pkl
+
+      - name: Export ONNX
+        run: uv run signers convert --model sign_model.pkl --output sign.onnx
+
+      - name: Stage artifacts
+        run: |
+          cp sign_model.pkl sign.pt
+          ls -lh sign.pt sign.onnx
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sign-models
+          path: |
+            packages/pipelines/python/sign/sign.pt
+            packages/pipelines/python/sign/sign.onnx
+          retention-days: 30

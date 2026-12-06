@@ -13,8 +13,8 @@ tags: ['machine-learning', 'rust', 'safetensors', 'artifact', 'deployment']
 
 Training produces more than weights. `linguae-train` exports a self-contained
 **artifact** — a `linguae.pt` bundle or an artifact directory under
-`packages/pipelines/rust/artifacts/` — that is the single unit the CLI, its HTTP
-server, and its MCP server consume.
+`packages/pipelines/rust/written/artifacts/` — that is the single unit the CLI,
+its HTTP server, and its MCP server consume.
 
 ## Contents
 

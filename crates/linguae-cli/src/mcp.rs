@@ -98,7 +98,7 @@ fn tools_list() -> Value {
                         "file": {"type": "string", "description": "Classify each non-empty line of a UTF-8 file"},
                         "top_k": {"type": "integer", "description": "Number of alternatives in JSON output (1-20, default 3)"},
                         "device": {"type": "string", "description": "Inference device: cpu, cuda or metal"},
-                        "artifact": {"type": "string", "description": "Artifact .pt file or directory (default: packages/pipelines/rust/artifacts/models/linguae.pt, then packages/pipelines/rust/artifacts/linguae)"}
+                        "artifact": {"type": "string", "description": "Artifact .pt file or directory (default: packages/pipelines/rust/written/artifacts/models/linguae.pt, then packages/pipelines/rust/written/artifacts/linguae)"}
                     },
                     "additionalProperties": false
                 }

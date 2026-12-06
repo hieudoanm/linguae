@@ -3,8 +3,9 @@ resolver = "2"
 members = [
     "crates/linguae-core",
     "crates/linguae-cli",
-    "packages/pipelines/data",
-    "packages/pipelines/rust",
+    "packages/pipelines/data/written",
+    "packages/pipelines/rust/written",
+    "packages/pipelines/rust/sign",
 ]
 
 [workspace.package]

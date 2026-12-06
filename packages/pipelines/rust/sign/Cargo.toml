@@ -1,0 +1,23 @@
+[package]
+name = "signers-pipeline"
+version = "0.1.0"
+edition = "2024"
+description = "ASL recognition pipeline in Rust — features, train (smartcore RF), infer"
+license = "MIT"
+
+[lib]
+name = "signers_pipeline"
+path = "src/lib.rs"
+
+[[bin]]
+name = "signers-rs"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+smartcore = { version = "=0.8.0", features = ["serde"] }
+rand = "=0.10.4"
+
+[dev-dependencies]
+tempfile = "=3.27.0"

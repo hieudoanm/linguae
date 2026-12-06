@@ -97,7 +97,7 @@ linguae --json "Bonjour tout le monde, comment allez-vous ?"
 
 - [Rust](https://www.rust-lang.org/) 1.85+ (CLI, data pipeline, training)
 - [Node.js](https://nodejs.org/) 26.x and [pnpm](https://pnpm.io/) 12.x (landing site)
-- [Python](https://www.python.org/) + [uv](https://github.com/astral-sh/uv) (optional, only for the model export script in `packages/pipelines/rust/export`)
+- [Python](https://www.python.org/) + [uv](https://github.com/astral-sh/uv) (optional, only for the model export script in `packages/pipelines/rust/written/export`)
 
 ### Install the CLI
 
@@ -112,8 +112,8 @@ cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word 
 cargo run --release -p linguae-train -- train
 ```
 
-The trainer writes the artifact to `packages/pipelines/rust/artifacts/linguae` and
-SVG plots to `packages/pipelines/rust/artifacts/images`.
+The trainer writes the artifact to `packages/pipelines/rust/written/artifacts/linguae` and
+SVG plots to `packages/pipelines/rust/written/artifacts/images`.
 
 ### Run
 
@@ -153,15 +153,15 @@ The site is served at <https://hieudoanm.github.io/linguae/>.
 
 The model is trained end-to-end on Tatoeba (short sentences) and WiLI-2018
 (long paragraphs). The following visualisations are produced in
-`packages/pipelines/rust/artifacts/images/`:
+`packages/pipelines/rust/written/artifacts/images/`:
 
-![Training curves](packages/pipelines/rust/artifacts/images/training_curves.svg)
+![Training curves](packages/pipelines/rust/written/artifacts/images/training_curves.svg)
 
-![Confusion matrix](packages/pipelines/rust/artifacts/images/confusion_matrix.svg)
+![Confusion matrix](packages/pipelines/rust/written/artifacts/images/confusion_matrix.svg)
 
-![Dataset quality](packages/pipelines/rust/artifacts/images/dataset_quality.svg)
+![Dataset quality](packages/pipelines/rust/written/artifacts/images/dataset_quality.svg)
 
-![Accuracy by length](packages/pipelines/rust/artifacts/images/accuracy_by_length.svg)
+![Accuracy by length](packages/pipelines/rust/written/artifacts/images/accuracy_by_length.svg)
 
 ## Project Status and Trust
 
@@ -179,7 +179,7 @@ Contributions, bug reports, and feature suggestions are welcome. See:
 - [AGENTS.md](AGENTS.md) — architecture, pipeline, dependencies, build/test commands
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contribution workflow and conventions
 - [crates/README.md](crates/README.md) — Rust CLI usage, artifact resolution, parity tests
-- [packages/pipelines/rust/README.md](packages/pipelines/rust/README.md) — training pipeline, configuration, and exports
+- [packages/pipelines/rust/written/README.md](packages/pipelines/rust/written/README.md) — training pipeline, configuration, and exports
 
 To report issues or propose changes, open an issue or pull request in this repository.
 

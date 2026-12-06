@@ -2,12 +2,12 @@
 
 ## Environment Variables
 
-- `LINGUAE_DATA_DIR`: Dataset directory (default: `packages/pipelines/data/datasets`).
-- `LINGUAE_ARTIFACT_DIR`: Artifact directory (default: `packages/pipelines/rust/artifacts/linguae`); honoured by the CLI (`--artifact` env fallback).
+- `LINGUAE_DATA_DIR`: Dataset directory (default: `packages/pipelines/data/written/datasets`).
+- `LINGUAE_ARTIFACT_DIR`: Artifact directory (default: `packages/pipelines/rust/written/artifacts/linguae`); honoured by the CLI (`--artifact` env fallback).
 - `LINGUAE_DEVICE`: Inference device for the CLI `--device` flag (`cpu`, `cuda`, or `metal`, `mps` alias).
 - `LINGUAE_SERVE_TOKEN`: Bearer token required by `linguae serve` endpoints.
 - Training honours the same `LINGUAE_*` variables as the previous Python
-  trainer; see `packages/pipelines/rust/README.md` for the full list.
+  trainer; see `packages/pipelines/rust/written/README.md` for the full list.
 - The Rust CLI resolves artifacts relative to `--artifact`, `LINGUAE_ARTIFACT_DIR`, the current directory and its parents, or the executable and its parents.
 
 ## Tech Stack
@@ -16,7 +16,7 @@
 
 - **Rust** 1.85+ for the CLI, data pipeline, and training (`cargo`, Candle, clap, plotters)
 - **Node.js** 26.x + **pnpm** 12.x for the landing site (Next.js 16, React 19, Tailwind CSS v4)
-- **Python** + **uv** only for the model export script in `packages/pipelines/rust/export`
+- **Python** + **uv** only for the model export script in `packages/pipelines/rust/written/export`
 
 ### Core Dependencies
 
