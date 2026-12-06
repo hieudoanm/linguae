@@ -1,13 +1,6 @@
 name: Train Models
 
 on:
-  push:
-    branches:
-      - master
-    paths:
-      - packages/pipelines/python/sign/**
-      - packages/pipelines/data/sign/us/**
-      - .github/workflows/train-models.yaml
   workflow_dispatch:
     inputs:
       dataset:
