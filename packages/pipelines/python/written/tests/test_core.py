@@ -1,5 +1,6 @@
 """Unit tests ported from the Rust crate's #[cfg(test)] modules."""
 
+import itertools
 import math
 
 import pytest
@@ -7,8 +8,8 @@ import pytest
 from linguae_train.config import Config
 from linguae_train.dataset import _round_half_even, length_stats, percentile
 from linguae_train.metrics import (
-    confusion_matrix,
     classification_metrics,
+    confusion_matrix,
     length_bucket,
 )
 from linguae_train.rng import Rng
@@ -30,7 +31,7 @@ def test_choose_indices_returns_sorted_unique_values():
     rng = Rng(7)
     chosen = rng.choose_indices(10, 4)
     assert len(chosen) == 4
-    assert all(a < b for a, b in zip(chosen, chosen[1:]))
+    assert all(a < b for a, b in itertools.pairwise(chosen))
     assert all(index < 10 for index in chosen)
 
 

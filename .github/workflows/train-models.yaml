@@ -9,6 +9,19 @@ on:
       - packages/pipelines/data/sign/us/**
       - .github/workflows/train-models.yaml
   workflow_dispatch:
+    inputs:
+      dataset:
+        description: 'Dataset under packages/pipelines/data/sign (e.g. us)'
+        default: 'us'
+      n-estimators:
+        description: 'RandomForest trees'
+        default: '200'
+      test-size:
+        description: 'Validation split fraction'
+        default: '0.2'
+      seed:
+        description: 'Random seed'
+        default: '42'
 
 permissions:
   contents: read
@@ -37,11 +50,19 @@ jobs:
       - name: Sync dependencies
         run: uv sync --extra dev
 
-      - name: Extract landmarks from images (data/sign/us)
-        run: uv run signers extract --dataset ../../data/sign/us --output landmarks.csv
+      - name: Extract landmarks from images
+        env:
+          SIGN_DATASET: ${{ inputs.dataset || 'us' }}
+        run: |
+          [[ "$SIGN_DATASET" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "invalid dataset: $SIGN_DATASET"; exit 1; }
+          uv run signers extract --dataset "../../data/sign/$SIGN_DATASET" --output landmarks.csv
 
       - name: Train
-        run: uv run signers train --csv landmarks.csv --output sign_model.pkl
+        run: >
+          uv run signers train --csv landmarks.csv --output sign_model.pkl
+          --n-estimators "${{ inputs.n-estimators || '200' }}"
+          --test-size "${{ inputs.test-size || '0.2' }}"
+          --seed "${{ inputs.seed || '42' }}"
 
       - name: Export ONNX
         run: uv run signers convert --model sign_model.pkl --output sign.onnx
