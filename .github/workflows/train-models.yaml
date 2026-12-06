@@ -50,6 +50,9 @@ jobs:
       - name: Sync dependencies
         run: uv sync --extra dev
 
+      - name: Install MediaPipe system libraries
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libglib2.0-0
+
       - name: Extract landmarks from images
         env:
           SIGN_DATASET: ${{ inputs.dataset || 'us' }}
