@@ -12,7 +12,7 @@ four stages — `extract` (dataset JPGs → MediaPipe landmarks →
 
 - `src/signers_pipeline/` — one module per stage plus shared code:
   - `cli.py` / `__main__.py` — argparse entry point (`signers` script).
-  - `extract.py` — MediaPipe HandLandmarker over `../../data/sign/<LABEL>/*.jpg`.
+  - `extract.py` — MediaPipe HandLandmarker over `../../data/sign/us/<LABEL>/*.jpg`.
   - `features.py` — the shared 126-dim transform (wrist-relative coords +
     bone vectors); must produce vectors identical to `features.rs`.
   - `train.py` — stratified split + RandomForest (`--seed`, `--test-size`,
@@ -23,9 +23,9 @@ four stages — `extract` (dataset JPGs → MediaPipe landmarks →
     `schema.py` (126 features, label-last CSV), `dataset.py` (CSV loading).
 - `tests/` — contract tests for labels/schema/features/dataset (no
   MediaPipe or image fixtures required).
-- `../../data/sign/` (`packages/pipelines/data/sign/`) — the ASL alphabet
+- `../../data/sign/us/` (`packages/pipelines/data/sign/us/`) — the ASL alphabet
   JPGs. **Not** inside this package; `extract --dataset` defaults to
-  `../../data/sign`.
+  `../../data/sign/us`.
 - `landmarks.csv`, `models/hand_landmarker.task`, `models/sign_model.pkl` —
   bundled, tracked artifacts. Generated outputs under `models/` (e.g.
   `sign_model.onnx`) are gitignored.

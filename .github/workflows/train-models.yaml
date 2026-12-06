@@ -6,7 +6,7 @@ on:
       - master
     paths:
       - packages/pipelines/python/sign/**
-      - packages/pipelines/data/sign/**
+      - packages/pipelines/data/sign/us/**
       - .github/workflows/train-models.yaml
   workflow_dispatch:
 
@@ -37,7 +37,10 @@ jobs:
       - name: Sync dependencies
         run: uv sync --extra dev
 
-      - name: Train (bundled landmarks.csv from data/sign)
+      - name: Extract landmarks from images (data/sign/us)
+        run: uv run signers extract --dataset ../../data/sign/us --output landmarks.csv
+
+      - name: Train
         run: uv run signers train --csv landmarks.csv --output sign_model.pkl
 
       - name: Export ONNX

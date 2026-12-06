@@ -38,7 +38,7 @@ linguae/
 │   │   ├── rust/sign/           # `signers-rs` — ASL features/train/infer
 │   │   ├── python/written/      # `linguae-train-py` PyTorch port
 │   │   ├── python/sign/         # `signers-pipeline` — ASL extract/train/test/convert
-│   │   └── data/sign/           # ASL alphabet JPGs (<LABEL>/*.jpg)
+│   │   └── data/sign/us/           # ASL alphabet JPGs (<LABEL>/*.jpg)
 │   └── landing/                # Project website: docs, blog, downloads
 │                               # (Next.js static export → out/, GitHub Pages)
 ├── scripts/                    # install.sh / install-local.sh (CLI installers)

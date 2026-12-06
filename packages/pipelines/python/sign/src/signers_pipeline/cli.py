@@ -14,7 +14,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="stage", required=True)
 
     p = sub.add_parser("extract", help="dataset images → landmarks.csv")
-    p.add_argument("--dataset", default="../../data/sign", help="image dir (LABEL/*.jpg)")
+    p.add_argument("--dataset", default="../../data/sign/us", help="image dir (LABEL/*.jpg)")
     p.add_argument("--output", default="landmarks.csv", help="output CSV path")
     p.add_argument(
         "--landmarker",

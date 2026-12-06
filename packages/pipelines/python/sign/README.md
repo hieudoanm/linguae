@@ -5,7 +5,7 @@ The four-stage ASL recognition pipeline, ported from
 
 ```bash
 uv sync --extra dev
-uv run signers extract --output landmarks.csv   # --dataset defaults to ../../data/sign
+uv run signers extract --output landmarks.csv   # --dataset defaults to ../../data/sign/us
 uv run signers train   --csv landmarks.csv --output models/sign_model.pkl
 uv run signers test    --model models/sign_model.pkl
 uv run signers convert --model models/sign_model.pkl --output models/sign_model.onnx
@@ -13,12 +13,12 @@ uv run signers convert --model models/sign_model.pkl --output models/sign_model.
 
 ## Stages
 
-| Stage     | Module        | What it does                                                         |
-| --------- | ------------- | -------------------------------------------------------------------- |
-| `extract` | `extract.py`  | `../../data/sign/<LABEL>/*.jpg` → MediaPipe Hands → `landmarks.csv`  |
-| `train`   | `train.py`    | `landmarks.csv` → stratified split → RandomForest → `sign_model.pkl` |
-| `test`    | `realtime.py` | webcam → MediaPipe → `extract_features` → live letter overlay        |
-| `convert` | `convert.py`  | `sign_model.pkl` → skl2onnx (opset 12) → `model.onnx`                |
+| Stage     | Module        | What it does                                                           |
+| --------- | ------------- | ---------------------------------------------------------------------- |
+| `extract` | `extract.py`  | `../../data/sign/us/<LABEL>/*.jpg` → MediaPipe Hands → `landmarks.csv` |
+| `train`   | `train.py`    | `landmarks.csv` → stratified split → RandomForest → `sign_model.pkl`   |
+| `test`    | `realtime.py` | webcam → MediaPipe → `extract_features` → live letter overlay          |
+| `convert` | `convert.py`  | `sign_model.pkl` → skl2onnx (opset 12) → `model.onnx`                  |
 
 `features.py` holds the shared transform — mirror X, wrist-normalise by
 the wrist→middle-MCP distance, append 21 bone vectors — used identically
@@ -27,7 +27,7 @@ by `extract`, `test`, and any future stage. It depends only on
 
 ## Bundled data
 
-- `../../data/sign/` (`packages/pipelines/data/sign/`) — the ASL alphabet JPGs
+- `../../data/sign/us/` (`packages/pipelines/data/sign/us/`) — the ASL alphabet JPGs
   (`<LABEL>/*.jpg`), migrated from the original repo.
 - `landmarks.csv` — the extracted 126-feature dataset (2,390 rows).
 - `models/sign_model.pkl` — the trained RandomForest migrated from the
