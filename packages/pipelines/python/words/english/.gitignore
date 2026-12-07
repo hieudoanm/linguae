@@ -1,0 +1,5 @@
+*.docslite
+*.docslite.*
+*.jsonl
+out/
+*.docslite.zip
