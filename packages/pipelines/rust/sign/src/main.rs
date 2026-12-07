@@ -16,7 +16,7 @@ use std::process::ExitCode;
 
 use signers_pipeline::data::schema::{FEATURE_COUNT, N_LANDMARKS};
 use signers_pipeline::features::extract_features;
-use signers_pipeline::model::{train, ModelFile};
+use signers_pipeline::model::{ModelFile, train};
 
 const RAW_FEATURES: usize = N_LANDMARKS * 3; // 63 raw landmark floats
 

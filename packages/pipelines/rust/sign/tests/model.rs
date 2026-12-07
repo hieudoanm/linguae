@@ -2,7 +2,7 @@
 //! data where the label is encoded in feature 0.
 
 use signers_pipeline::data::schema::FEATURE_COUNT;
-use signers_pipeline::model::{train, ModelFile};
+use signers_pipeline::model::{ModelFile, train};
 
 fn synthetic_samples(n_per_class: usize) -> Vec<(Vec<f32>, String)> {
     let classes = ["A", "B", "C"];
