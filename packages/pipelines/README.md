@@ -8,14 +8,15 @@ self-contained uv projects.
 
 ## Contents
 
-| Directory                            | Stack                       | What it does                                                                                                         |
-| ------------------------------------ | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| [`data/written/`](data/written/)     | Rust (`cargo`)              | `linguae-data` — dataset conversion + corpora under `datasets/`                                                      |
-| [`rust/written/`](rust/written/)     | Rust (`cargo`)              | `linguae-train` — CharCNN training, metrics, plots, safetensors artifact export, `verify` parity checks              |
-| [`python/written/`](python/written/) | Python ≥3.10 · PyTorch · uv | Port of `rust/written` — same `LINGUAE_*` env vars, same `linguae.language-detector/2` artifact schema               |
-| [`data/sign/us/`](data/sign/us/)     | —                           | ASL alphabet JPGs (`<LABEL>/*.jpg`) consumed by `extract`                                                            |
-| [`python/sign/`](python/sign/)       | Python · uv                 | `signers-pipeline` — `signers` CLI: extract/train/test/convert (MediaPipe → landmarks.csv → RandomForest pkl → ONNX) |
-| [`rust/sign/`](rust/sign/)           | Rust (`cargo`)              | `signers-rs` — Rust twin covering `features`/`train`/`infer` → portable `model.json`                                 |
+| Directory                                    | Stack                       | What it does                                                                                                         |
+| -------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [`data/written/`](data/written/)             | Rust (`cargo`)              | `linguae-data` — dataset conversion + corpora under `datasets/`                                                      |
+| [`rust/written/`](rust/written/)             | Rust (`cargo`)              | `linguae-train` — CharCNN training, metrics, plots, safetensors artifact export, `verify` parity checks              |
+| [`python/written/`](python/written/)         | Python ≥3.10 · PyTorch · uv | Port of `rust/written` — same `LINGUAE_*` env vars, same `linguae.language-detector/2` artifact schema               |
+| [`data/sign/us/`](data/sign/us/)             | —                           | ASL alphabet JPGs (`<LABEL>/*.jpg`) consumed by `extract`                                                            |
+| [`data/words/english/`](data/words/english/) | Python · uv                 | `words-pipeline` — fetch every WordsAPI word payload into a single `words.docslite`                                  |
+| [`python/sign/`](python/sign/)               | Python · uv                 | `signers-pipeline` — `signers` CLI: extract/train/test/convert (MediaPipe → landmarks.csv → RandomForest pkl → ONNX) |
+| [`rust/sign/`](rust/sign/)                   | Rust (`cargo`)              | `signers-rs` — Rust twin covering `features`/`train`/`infer` → portable `model.json`                                 |
 
 ## Relationship to `crates/`
 

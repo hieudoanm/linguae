@@ -1,0 +1,15 @@
+[project]
+name = "words-pipeline"
+version = "0.1.0"
+description = "Fetch every WordsAPI word into a single docslite database"
+requires-python = "==3.15.2"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
