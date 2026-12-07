@@ -8,3 +8,6 @@ zip/
 
 # Tracers
 .tracers-cache
+
+# tracers
+.tracers/cache/
