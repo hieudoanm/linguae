@@ -1,10 +1,13 @@
-.PHONY: wili tatoeba words csv train convert verify clean
+.PHONY: fetch wili tatoeba words csv train convert verify clean
 
 CARGO ?= cargo
 CRATES_MANIFEST ?= ../../../../Cargo.toml
 DATA_DIR ?= ../../data/written/datasets
 LINGUAE_DATA ?= $(CARGO) run --quiet --release --manifest-path $(CRATES_MANIFEST) -p linguae-data -- --data-dir $(DATA_DIR)
 LINGUAE_TRAIN ?= $(CARGO) run --quiet --release --manifest-path $(CRATES_MANIFEST) -p linguae-train --
+
+fetch:
+	../../data/written/fetch.sh $(DATA_DIR)
 
 wili:
 	$(LINGUAE_DATA) wili

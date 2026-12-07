@@ -1,4 +1,4 @@
-.PHONY: sync wili tatoeba words csv train convert verify lint test clean
+.PHONY: sync fetch wili tatoeba words csv train convert verify lint test clean
 
 UV ?= uv
 CARGO ?= cargo
@@ -9,6 +9,9 @@ TRAIN ?= $(UV) run --extra dev linguae-train-py
 
 sync:
 	$(UV) sync --extra dev
+
+fetch:
+	$(ROOT)/packages/pipelines/data/written/fetch.sh $(DATA_DIR)
 
 wili:
 	$(LINGUAE_DATA) wili

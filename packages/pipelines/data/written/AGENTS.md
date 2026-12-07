@@ -7,6 +7,7 @@ normalized training data under `datasets/`. Library + `linguae-data` binary;
 ## Commands
 
 ```bash
+./fetch.sh                      # download raw WiLI-2018 + Tatoeba into datasets/
 cargo run --release -p linguae-data -- wili
 cargo run --release -p linguae-data -- tatoeba
 cargo run --release -p linguae-data -- words
