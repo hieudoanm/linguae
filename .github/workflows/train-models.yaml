@@ -81,7 +81,8 @@ jobs:
           path: |
             packages/pipelines/python/sign/sign.pt
             packages/pipelines/python/sign/sign.onnx
-          retention-days: 30
+          retention-days: 7
+          overwrite: true
 
   words:
     name: Words - WordsAPI to docslite
@@ -122,14 +123,16 @@ jobs:
         with:
           name: english-words.docslite
           path: packages/pipelines/data/words/english/words.docslite
-          retention-days: 30
+          retention-days: 7
+          overwrite: true
 
       - name: Upload JSONL artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: english-words.jsonl
           path: packages/pipelines/data/words/english/words.jsonl
-          retention-days: 30
+          retention-days: 7
+          overwrite: true
 
   written:
     name: Written - Datasets & Train
@@ -167,4 +170,5 @@ jobs:
         with:
           name: written-models
           path: packages/pipelines/python/written/models
-          retention-days: 30
+          retention-days: 7
+          overwrite: true
