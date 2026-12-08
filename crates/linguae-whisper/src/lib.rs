@@ -8,7 +8,7 @@ use whisper_rs::{
 
 unsafe extern "C" fn silence_log(
     _level: whisper_rs_sys::ggml_log_level,
-    _text: *const i8,
+    _text: *const std::ffi::c_char,
     _user_data: *mut c_void,
 ) {
 }
