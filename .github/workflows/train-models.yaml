@@ -104,13 +104,7 @@ jobs:
         run: uv sync
 
       - name: Install docslite CLI
-        run: |
-          mkdir -p "$RUNNER_TEMP/bin"
-          curl -fsSL -o "$RUNNER_TEMP/bin/docslite" \
-            https://github.com/hieudoanm/docslite/releases/latest/download/cli-docslite-x86_64-unknown-linux-gnu
-          chmod +x "$RUNNER_TEMP/bin/docslite"
-          "$RUNNER_TEMP/bin/docslite" --version
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+        uses: hieudoanm/docslite@master
 
       - name: Fetch words into words.docslite
         run: >
