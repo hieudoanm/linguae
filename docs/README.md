@@ -25,6 +25,10 @@ Delivery roadmap
 | 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages                        |
 | 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback        |
 
+Also: [`reference.md`](reference.md) (env vars, stack) and
+[`transcribe.md`](transcribe.md) (`linguae transcribe` — local
+whisper.cpp transcription).
+
 ---
 
 ## 1. Product vision
@@ -101,4 +105,4 @@ See [`CONTRIBUTING.md`](../CONTRIBUTING.md) and [`AGENTS.md`](../AGENTS.md).
 
 ## 14. License
 
-See [LICENSE](../LICENSE) (MIT).
+See [LICENSE](../LICENSE) (GPL-3.0-only).

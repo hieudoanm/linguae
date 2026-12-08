@@ -103,7 +103,26 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
 
+      # whisper.cpp/ggml has no MSVC backend for Windows ARM64 — its CMake
+      # demands clang ("MSVC is not supported for ARM, use clang"). Build the
+      # C/C++ deps with clang-cl under Ninja; Rust stays msvc.
+      - name: Install LLVM and Ninja (Windows ARM)
+        if: matrix.os == 'windows-11-arm'
+        run: choco install llvm ninja -y --no-progress
+
       - name: Build CLI binary
+        if: matrix.os != 'windows-11-arm'
+        run: cargo build --release -p linguae
+
+      - name: Build CLI binary (clang-cl)
+        if: matrix.os == 'windows-11-arm'
+        env:
+          CMAKE_GENERATOR: Ninja
+          CC_aarch64-pc-windows-msvc: clang-cl
+          CXX_aarch64-pc-windows-msvc: clang-cl
+          CC_aarch64_pc_windows_msvc: clang-cl
+          CXX_aarch64_pc_windows_msvc: clang-cl
+          LIBCLANG_PATH: C:\Program Files\LLVM\bin
         run: cargo build --release -p linguae
 
       - name: Rename binary for release

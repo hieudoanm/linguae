@@ -1,6 +1,6 @@
 # linguae
 
-[![CI](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml?branch=master) [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 
 Topics: `language-detection`, `rust`, `candle`, `machine-learning`, `cli`, `mcp`
 
@@ -168,7 +168,7 @@ The model is trained end-to-end on Tatoeba (short sentences) and WiLI-2018
 - **Maturity:** Software demonstration (not intended for production safety-critical use).
 - **Dataset:** Tatoeba short sentences plus WiLI-2018 long paragraphs, combined into one label space (235,000 WiLI examples before filtering).
 - **Architecture:** Character-level CNN trained from scratch with Candle, exported as a small Rust CLI binary that runs inference with the same runtime.
-- **License:** [MIT License](LICENSE) — see the `LICENSE` file for full terms.
+- **License:** [GPL-3.0 License](LICENSE) — see the `LICENSE` file for full terms.
 - **Tech stack:** Rust 1.85+ (CLI, data pipeline, training; Candle, clap, plotters), Next.js static export (landing site), pnpm + Turbo.
 - **Note on text length:** The model is trained on both short Tatoeba sentences and long WiLI paragraphs, and it truncates inputs to its first 256 characters. Very short texts can still produce low-confidence or incorrect predictions.
 
@@ -189,4 +189,4 @@ To report issues or propose changes, open an issue or pull request in this repos
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [GNU GPL v3.0](LICENSE).

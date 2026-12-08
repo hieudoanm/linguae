@@ -80,7 +80,7 @@ const CLI: DownloadCell[] = [
 const Downloads: FC = () => (
   <DownloadsTemplate
     title="Download Linguae"
-    tagline="Command-line tool — language identification that runs entirely on your machine."
+    tagline="Command-line tool — language identification and transcription that run entirely on your machine."
     releaseUrl={RELEASE_PAGE}
     sections={[{ icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true }]}
     panels={[

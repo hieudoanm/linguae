@@ -3,6 +3,7 @@
 mod mcp;
 mod mcp_http;
 mod serve;
+mod transcribe;
 
 use std::io::{IsTerminal, Read};
 use std::path::PathBuf;
@@ -115,6 +116,10 @@ struct ServeArgs {
 }
 
 fn main() -> std::process::ExitCode {
+    let argv: Vec<String> = std::env::args().collect();
+    if argv.get(1).map(String::as_str) == Some("transcribe") {
+        return std::process::ExitCode::from(transcribe::run(&argv) as u8);
+    }
     if std::env::args().nth(1).as_deref() == Some("serve") {
         let args: Vec<String> = std::iter::once("linguae".to_string())
             .chain(std::env::args().skip(2))

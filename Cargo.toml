@@ -3,16 +3,19 @@ resolver = "2"
 members = [
     "crates/linguae-core",
     "crates/linguae-cli",
+    "crates/linguae-ffmpeg",
+    "crates/linguae-models",
+    "crates/linguae-whisper",
     "packages/pipelines/data/written",
     "packages/pipelines/rust/written",
     "packages/pipelines/rust/sign",
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.0.1"
 edition = "2021"
 rust-version = "1.85"
-license = "MIT"
+license = "GPL-3.0-only"
 repository = "https://github.com/hieudoanm/linguae"
 
 [workspace.dependencies]

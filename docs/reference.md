@@ -6,6 +6,7 @@
 - `LINGUAE_ARTIFACT_DIR`: Artifact directory (default: `packages/pipelines/rust/written/artifacts/linguae`); honoured by the CLI (`--artifact` env fallback).
 - `LINGUAE_DEVICE`: Inference device for the CLI `--device` flag (`cpu`, `cuda`, or `metal`, `mps` alias).
 - `LINGUAE_SERVE_TOKEN`: Bearer token required by `linguae serve` endpoints.
+- `LINGUAE_MODEL_DIR`: Directory holding whisper `.bin` model files for `linguae transcribe` (default: `~/.cache/linguae/models`; yt-dlp binary installs to `~/.cache/linguae/dlp`).
 - Training honours the same `LINGUAE_*` variables as the previous Python
   trainer; see `packages/pipelines/rust/written/README.md` for the full list.
 - The Rust CLI resolves artifacts relative to `--artifact`, `LINGUAE_ARTIFACT_DIR`, the current directory and its parents, or the executable and its parents.

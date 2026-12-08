@@ -1,0 +1,7 @@
+[package]
+name = "linguae-ffmpeg"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "ffmpeg"

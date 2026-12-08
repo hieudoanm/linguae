@@ -10,7 +10,10 @@ pipeline, entry points), `docs/reference.md` (env vars, stack),
 
 - `crates/` — Cargo workspace: `linguae-core` (artifact loading — `.pt`
   bundle or directory — preprocessing, CharCNN), `linguae-cli` (`linguae`
-  binary)
+  binary: detection, `serve` HTTP API, `mcp`/`mcp_http` servers, and the
+  `transcribe` subcommand), `linguae-ffmpeg`/`linguae-models`/`linguae-whisper`
+  (transcription libs — ffmpeg wrappers, whisper model cache, whisper.cpp
+  bindings; merged from the former `transcribers` repo)
 - `packages/pipelines/` — pipeline implementations grouped by domain and
   language: `data/written/` (`linguae-data` dataset conversion + corpora
   `datasets/`), `rust/written/` (`linguae-train` training pipeline,
@@ -37,6 +40,7 @@ cargo run --release -p linguae-train -- verify --device cpu
 cargo test --workspace
 cargo build --release -p linguae
 ./target/release/linguae "Bonjour tout le monde"
+./target/release/linguae transcribe --file media.mp4 --detect
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 
@@ -51,8 +55,11 @@ pnpm install && pnpm run typecheck && pnpm run lint && pnpm run build
 - Keep files under ~200 lines; minimal, focused implementation.
 - `cargo fmt` + `cargo clippy -D warnings` (Rust); `prettier`/`eslint`
   (JS/TS).
-- Env vars: `LINGUAE_DATA_DIR`, `LINGUAE_ARTIFACT_DIR`, `LINGUAE_DEVICE`
-  (full list in `docs/reference.md`).
+- Env vars: `LINGUAE_DATA_DIR`, `LINGUAE_ARTIFACT_DIR`, `LINGUAE_DEVICE`,
+  `LINGUAE_MODEL_DIR` (whisper models; full list in `docs/reference.md`).
+- `linguae transcribe` docs: `docs/transcribe.md`. Transcription is
+  GPL-compatible only via the `yt-dlp` crate — the workspace is
+  GPL-3.0-only; do not add copyleft-incompatible deps.
 
 ## Validation
 

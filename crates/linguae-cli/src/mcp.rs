@@ -18,6 +18,15 @@ fn arg(params: &Value, key: &str) -> Option<String> {
         .filter(|s| !s.is_empty())
 }
 
+fn num(params: &Value, key: &str) -> Option<String> {
+    params.get(key).and_then(|v| {
+        v.as_u64()
+            .map(|n| n.to_string())
+            .or_else(|| v.as_i64().map(|n| n.to_string()))
+            .or_else(|| v.as_f64().map(|n| n.to_string()))
+    })
+}
+
 fn run_cli(args: &[String]) -> Value {
     let exe = match std::env::current_exe() {
         Ok(exe) => exe,
@@ -75,6 +84,47 @@ fn build_args(name: &str, params: &Value) -> Option<Vec<String>> {
             args.push("--json".to_string());
             Some(args)
         }
+        "transcribe" => {
+            let input = arg(params, "input")?;
+            let flag = if input.starts_with("http://") || input.starts_with("https://") {
+                "--url"
+            } else {
+                "--file"
+            };
+            let mut args = vec!["transcribe".to_string(), flag.to_string(), input];
+            if let Some(v) = arg(params, "model") {
+                args.extend(["--model".to_string(), v]);
+            }
+            if let Some(v) = arg(params, "language") {
+                args.extend(["--language".to_string(), v]);
+            }
+            if let Some(v) = arg(params, "format") {
+                args.extend(["--format".to_string(), v]);
+            }
+            if let Some(v) = arg(params, "output") {
+                args.extend(["--output".to_string(), v]);
+            }
+            if let Some(v) = num(params, "threads") {
+                args.extend(["--threads".to_string(), v]);
+            }
+            if let Some(v) = num(params, "start") {
+                args.extend(["--start".to_string(), v]);
+            }
+            if let Some(v) = num(params, "duration") {
+                args.extend(["--duration".to_string(), v]);
+            }
+            if let Some(v) = arg(params, "prompt") {
+                args.extend(["--prompt".to_string(), v]);
+            }
+            if params.get("translate").and_then(Value::as_bool) == Some(true) {
+                args.push("--translate".to_string());
+            }
+            if params.get("detect").and_then(Value::as_bool) == Some(true) {
+                args.push("--detect".to_string());
+            }
+            Some(args)
+        }
+        "list_models" => Some(vec!["transcribe".to_string(), "--list-models".to_string()]),
         _ => None,
     }
 }
@@ -100,6 +150,49 @@ fn tools_list() -> Value {
                         "device": {"type": "string", "description": "Inference device: cpu, cuda or metal"},
                         "artifact": {"type": "string", "description": "Artifact .pt file or directory (default: packages/pipelines/rust/written/artifacts/models/linguae.pt, then packages/pipelines/rust/written/artifacts/linguae)"}
                     },
+                    "additionalProperties": false
+                }
+            },
+            {
+                "name": "transcribe",
+                "description": "Transcribe a video or audio file to text (txt, srt, vtt or json) using local whisper.cpp",
+                "annotations": {
+                    "readOnlyHint": false,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true
+                },
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "input": {"type": "string", "description": "Path to the video or audio file, or an http(s) URL (YouTube, Instagram, ...)"},
+                        "model": {"type": "string", "description": "Model name (tiny, base, small, medium, large, base.en, ...) or path to a .bin file. Default: base.en"},
+                        "language": {"type": "string", "description": "Spoken language code or 'auto'. Default: auto"},
+                        "format": {"type": "string", "description": "Output format: txt, srt, vtt, json. Default: srt"},
+                        "output": {"type": "string", "description": "Write output to PATH instead of stdout"},
+                        "threads": {"type": "integer", "description": "Decoder threads. Default: auto"},
+                        "start": {"type": "number", "description": "Start transcription at SEC seconds into the media"},
+                        "duration": {"type": "number", "description": "Transcribe at most SEC seconds"},
+                        "prompt": {"type": "string", "description": "Initial prompt to bias recognition"},
+                        "translate": {"type": "boolean", "description": "Translate speech to English"},
+                        "detect": {"type": "boolean", "description": "Detect the transcript language with the linguae model (stderr)"}
+                    },
+                    "required": ["input"],
+                    "additionalProperties": false
+                }
+            },
+            {
+                "name": "list_models",
+                "description": "List known whisper model names",
+                "annotations": {
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                },
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
                     "additionalProperties": false
                 }
             }
@@ -239,9 +332,11 @@ mod tests {
     fn tools_list_exposes_detect_language_with_annotations() {
         let list = tools_list();
         let tools = list["tools"].as_array().expect("tools array");
-        assert_eq!(tools.len(), 1);
+        assert_eq!(tools.len(), 3);
+        assert_eq!(tools[0]["name"], "detect_language");
+        assert_eq!(tools[1]["name"], "transcribe");
+        assert_eq!(tools[2]["name"], "list_models");
         let tool = &tools[0];
-        assert_eq!(tool["name"], "detect_language");
         let annotations = &tool["annotations"];
         for hint in [
             "readOnlyHint",

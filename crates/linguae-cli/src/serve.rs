@@ -136,6 +136,12 @@ fn handle_connection(
             let body = &buf[header_end..end];
             handle_detect(stream, artifact, top_k, body)
         }
+        ("POST", "/api/transcribe") | ("POST", "/transcribe") => {
+            drain_body(stream, &mut buf, header_end, content_length)?;
+            let end = (header_end + content_length).min(buf.len());
+            let body = &buf[header_end..end];
+            handle_transcribe(stream, artifact, body)
+        }
         _ => {
             drain_body(stream, &mut buf, header_end, content_length)?;
             respond(stream, 404, br#"{"error":"not found"}"#)
@@ -211,6 +217,41 @@ fn openapi_body() -> String {
                     }
                 }
             },
+            "/api/transcribe": {
+                "post": {
+                    "summary": "Transcribe a local media file or URL to text",
+                    "requestBody": {
+                        "required": true,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["input"],
+                                    "properties": {
+                                        "input": {"type": "string", "description": "Local media path or http(s) URL."},
+                                        "model": {"type": "string", "description": "Whisper model name or .bin path. Default: base.en"},
+                                        "language": {"type": "string", "description": "Spoken language code or 'auto'. Default: auto"},
+                                        "format": {"type": "string", "description": "Output format: txt, srt, vtt, json. Default: srt"},
+                                        "threads": {"type": "integer"},
+                                        "start": {"type": "number", "description": "Start offset in seconds."},
+                                        "duration": {"type": "number", "description": "Maximum duration in seconds."},
+                                        "prompt": {"type": "string"},
+                                        "translate": {"type": "boolean"},
+                                        "detect": {"type": "boolean", "description": "Also run language detection on the transcript."}
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "responses": {
+                        "200": {"description": "Rendered transcript ({\"text\": ...}, plus language/confidence when detect=true)"},
+                        "400": {"description": "Invalid JSON body or missing input"},
+                        "401": {"description": "Missing or invalid bearer token"},
+                        "413": {"description": "Request body too large"},
+                        "500": {"description": "Transcription failed"}
+                    }
+                }
+            },
             "/health": {
                 "get": {
                     "summary": "Liveness probe",
@@ -279,6 +320,127 @@ fn handle_detect(
             500,
             format!("{{\"error\":{}}}", json_string(&error.to_string())).as_bytes(),
         ),
+    }
+}
+
+/// `POST /api/transcribe` body: `{"input": "<path-or-url>", ...}` with the
+/// same optional fields as `linguae transcribe` (model, language, format,
+/// threads, start, duration, prompt, translate, detect). Responds with
+/// `{"text": <rendered transcript>}` plus `language`/`confidence` when
+/// `detect` is true.
+#[derive(Debug, Deserialize)]
+struct TranscribeRequest {
+    input: String,
+    #[serde(default = "default_transcribe_model")]
+    model: String,
+    #[serde(default = "default_transcribe_language")]
+    language: String,
+    #[serde(default)]
+    format: Option<String>,
+    #[serde(default)]
+    threads: Option<usize>,
+    #[serde(default)]
+    start: Option<f64>,
+    #[serde(default)]
+    duration: Option<f64>,
+    #[serde(default)]
+    prompt: Option<String>,
+    #[serde(default)]
+    translate: bool,
+    #[serde(default)]
+    detect: bool,
+}
+
+fn default_transcribe_model() -> String {
+    "base.en".to_string()
+}
+
+fn default_transcribe_language() -> String {
+    "auto".to_string()
+}
+
+fn handle_transcribe(
+    stream: &mut std::net::TcpStream,
+    artifact: &Artifact,
+    body: &[u8],
+) -> std::io::Result<()> {
+    let request: TranscribeRequest = match serde_json::from_slice::<TranscribeRequest>(body) {
+        Ok(request) if !request.input.trim().is_empty() => request,
+        _ => {
+            return respond(
+                stream,
+                400,
+                br#"{"error":"expected JSON body {\"input\": \"<path-or-url>\"}"}"#,
+            );
+        }
+    };
+    let format = match request.format.as_deref() {
+        Some(f) => match whisper::Format::parse(f) {
+            Ok(format) => format,
+            Err(error) => {
+                return respond(
+                    stream,
+                    400,
+                    format!("{{\"error\":{}}}", json_string(&error)).as_bytes(),
+                );
+            }
+        },
+        None => whisper::Format::Srt,
+    };
+    let job = crate::transcribe::Job {
+        model: request.model,
+        language: request.language,
+        format,
+        threads: request
+            .threads
+            .unwrap_or_else(crate::transcribe::default_threads),
+        start: request.start,
+        duration: request.duration,
+        prompt: request.prompt,
+        translate: request.translate,
+    };
+    let work =
+        std::env::temp_dir().join(format!("linguae-serve-transcribe-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&work);
+    if let Err(error) = std::fs::create_dir_all(&work) {
+        return respond(
+            stream,
+            500,
+            format!("{{\"error\":{}}}", json_string(&error.to_string())).as_bytes(),
+        );
+    }
+    let input = request.input.trim().to_string();
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let media = if crate::transcribe::is_url(&input) {
+            crate::transcribe::download_media(&input, &work).map(|p| p.to_path_buf())
+        } else {
+            let path = std::path::PathBuf::from(&input);
+            if path.exists() {
+                Ok(path)
+            } else {
+                Err(format!("input file not found: {input}"))
+            }
+        }?;
+        crate::transcribe::transcribe_text(&media, &work, &job)
+    }));
+    let _ = std::fs::remove_dir_all(&work);
+    match result {
+        Ok(Ok(out)) => {
+            let mut payload = json!({"text": out.rendered});
+            if request.detect && !out.plain.trim().is_empty() {
+                if let Ok(prediction) = artifact.predict_text(&out.plain, 1) {
+                    payload["language"] = json!(prediction.language);
+                    payload["confidence"] = json!(prediction.confidence);
+                }
+            }
+            respond(stream, 200, payload.to_string().as_bytes())
+        }
+        Ok(Err(error)) => respond(
+            stream,
+            500,
+            format!("{{\"error\":{}}}", json_string(&error)).as_bytes(),
+        ),
+        Err(_) => respond(stream, 500, br#"{"error":"transcription panicked"}"#),
     }
 }
 

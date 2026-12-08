@@ -12,6 +12,7 @@ import {
   PiFileArrowUp,
   PiLock,
   PiLightning,
+  PiWaveform,
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
@@ -55,6 +56,11 @@ const FEATURES: Feature[] = [
     icon: PiRobot,
     title: 'MCP server',
     body: 'linguae mcp gives agents language detection as a tool — pipe text in, get an ISO 639-3 code and confidence scores back.',
+  },
+  {
+    icon: PiWaveform,
+    title: 'Local transcription',
+    body: 'linguae transcribe turns video and audio files — or URLs via yt-dlp — into txt, srt, vtt or json transcripts with in-process whisper.cpp. --detect identifies the transcript language.',
   },
 ];
 
