@@ -8,4 +8,4 @@ allowBuilds:
   unrs-resolver: false
 
 overrides:
-  'minimatch@^3': '11.0.10'
+  'minimatch@^3': '11.0.11'
