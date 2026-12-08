@@ -132,6 +132,10 @@ jobs:
           CXX_aarch64-pc-windows-msvc: clang-cl
           CC_aarch64_pc_windows_msvc: clang-cl
           CXX_aarch64_pc_windows_msvc: clang-cl
+          # clang-cl defaults C++ exceptions off (unlike cl); whisper.cpp's
+          # gguf.cpp uses try/catch. Passed through by whisper-rs-sys's
+          # CMAKE_* env forwarding.
+          CMAKE_CXX_FLAGS: '/utf-8 -nologo -MD -Brepro -W0 /EHsc'
         run: cargo build --release -p linguae
 
       - name: Rename binary for release
