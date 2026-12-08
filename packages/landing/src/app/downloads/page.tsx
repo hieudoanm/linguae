@@ -51,6 +51,10 @@ const CLI: DownloadCell[] = [
         label: 'x86_64',
         href: `${RELEASES}/cli-linguae-x86_64-unknown-linux-gnu`,
       },
+      {
+        label: 'ARM64',
+        href: `${RELEASES}/cli-linguae-aarch64-unknown-linux-gnu`,
+      },
     ],
   },
   {

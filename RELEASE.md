@@ -12,6 +12,7 @@ line, serve an HTTP API, or expose detection to agents over MCP.
 | Platform            | Asset                                     |
 | ------------------- | ----------------------------------------- |
 | Linux x86_64        | `cli-linguae-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-linguae-aarch64-unknown-linux-gnu`   |
 | macOS Apple Silicon | `cli-linguae-aarch64-apple-darwin`        |
 | macOS Intel         | `cli-linguae-x86_64-apple-darwin`         |
 | Windows x86_64      | `cli-linguae-x86_64-pc-windows-msvc.exe`  |
