@@ -1,5 +1,4 @@
-voice-tts-models.zip
-voice-tts-models/
+*.zip
 checkpoints/
 exports/
 outputs/
