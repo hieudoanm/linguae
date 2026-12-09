@@ -46,7 +46,7 @@ def main() -> int:
     ex.add_argument("--parquet", type=Path, default=None, help="parquet file (default: downloaded Jarvis train split)")
     ex.add_argument("--dir", type=Path, default=None, help="output dir (default: dataset dir)")
 
-    parser.set_defaults(command="download")
+    parser.set_defaults(command="download", repo=REPO_ID, out=DATASETS_DIR, token=None)
     args = parser.parse_args()
 
     if args.command == "export":
