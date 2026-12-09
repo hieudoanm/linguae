@@ -1,0 +1,19 @@
+paths:
+  source_dir: ../../data/voice/datasets/jarvis-voice-samples
+  xtts_dir: ../../data/voice/datasets/jarvis-xtts
+
+model:
+  # zero-shot base model; fine-tuned checkpoints can be passed to
+  # `synthesize --model` instead
+  name: tts_models/multilingual/multi-dataset/xtts_v2
+  language: en
+
+finetune:
+  base_model: tts_models/multilingual/multi-dataset/xtts_v2
+  output_dir: checkpoints/xtts
+  epochs: 5
+  batch_size: 4
+  grad_accumulation_steps: 4
+  lr: 5.0e-6
+  num_loader_workers: 2
+  eval_fraction: 0.01

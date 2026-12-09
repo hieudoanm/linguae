@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-xtts"
+version = "0.1.0"
+description = "XTTS-v2 voice cloning for the Jarvis dataset (coqui TTS, CPU)"
+readme = "README.md"
+# coqui TTS 0.22 requires Python <3.12
+requires-python = "==3.11.*"
+license = { text = "MIT" }
+dependencies = [
+    "TTS==0.22.0",
+    "soundfile==0.13.1",
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "pyyaml==6.0.2",
+    "transformers==4.46.3",
+    "torch==2.5.1",
+    "torchaudio==2.5.1",
+]
+
+[project.scripts]
+voice-xtts = "voice_xtts.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

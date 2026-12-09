@@ -6,7 +6,7 @@ on:
       job:
         description: 'Which job to run'
         type: choice
-        options: [all, sign, words, written, voice]
+        options: [all, sign, words, written, voice, voice-xtts]
         default: 'all'
       dataset:
         description: 'Dataset under packages/pipelines/data/sign (e.g. us)'
@@ -29,6 +29,9 @@ on:
       voice-steps:
         description: 'Voice TTS training steps (CPU)'
         default: '500'
+      voice-xtts-finetune:
+        description: 'XTTS fine-tune epochs (0 = zero-shot only)'
+        default: '0'
 
 permissions:
   contents: read
@@ -231,5 +234,63 @@ jobs:
             packages/pipelines/python/voice/checkpoints
             packages/pipelines/python/voice/exports
             packages/pipelines/python/voice/outputs/eval
+          retention-days: 7
+          overwrite: true
+
+  voice-xtts:
+    name: Voice XTTS - Jarvis clone (CPU)
+    if: ${{ inputs.job == 'all' || inputs.job == 'voice-xtts' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Download + export Jarvis dataset
+        working-directory: packages/pipelines/data/voice
+        run: |
+          uv sync
+          uv run voice-fetch download
+          uv run voice-fetch export
+
+      - name: Prepare XTTS dataset + reference
+        working-directory: packages/pipelines/python/voice-xtts
+        run: |
+          uv sync
+          uv run voice-xtts prepare
+          uv run voice-xtts reference
+
+      - name: Cache XTTS model
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/tts
+          key: xtts-v2-${{ hashFiles('packages/pipelines/python/voice-xtts/configs/default.yaml') }}
+
+      - name: Fine-tune (optional)
+        if: ${{ inputs.voice-xtts-finetune != '0' }}
+        working-directory: packages/pipelines/python/voice-xtts
+        env:
+          EPOCHS: ${{ inputs.voice-xtts-finetune }}
+        run: uv run voice-xtts finetune --epochs "$EPOCHS"
+
+      - name: Synthesize sample (zero-shot clone)
+        working-directory: packages/pipelines/python/voice-xtts
+        run: >
+          uv run voice-xtts synthesize
+          --text "At your service, sir. All systems are operating within normal parameters."
+          --output outputs/sample.wav
+
+      - name: Upload XTTS artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: voice-xtts-models
+          path: |
+            packages/pipelines/python/voice-xtts/outputs
+            packages/pipelines/python/voice-xtts/checkpoints
           retention-days: 7
           overwrite: true
