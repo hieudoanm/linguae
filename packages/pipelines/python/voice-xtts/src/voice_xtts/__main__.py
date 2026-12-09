@@ -159,6 +159,23 @@ def cmd_finetune(args: argparse.Namespace) -> int:
     return subprocess.call(cmd, env=env)
 
 
+def _synth_to_file(
+    tts, text: str, ref: Path, language: str, speed: float, out: Path
+) -> None:
+    # TTS.api.tss_to_file captures `speed` and never forwards it (it's gated
+    # to discontinued Coqui Studio models); the synthesizer passes kwargs
+    # through to XTTS inference, which maps speed -> length_scale.
+    wav = tts.synthesizer.tts(
+        text=text,
+        speaker_name=None,
+        speaker_wav=str(ref),
+        language_name=language,
+        split_sentences=True,
+        speed=speed,
+    )
+    tts.synthesizer.save_wav(wav=wav, path=str(out))
+
+
 def cmd_synthesize(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
     tts_dir = Path(cfg["paths"]["xtts_dir"])
@@ -171,15 +188,83 @@ def cmd_synthesize(args: argparse.Namespace) -> int:
         return 1
     model_name = args.model or cfg["model"]["name"]
     tts = _load_tts(model_name)
+    speed = args.speed if args.speed is not None else cfg["model"].get("speed", 1.0)
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    tts.tts_to_file(
-        args.text,
-        speaker_wav=str(ref),
-        language=cfg["model"]["language"],
-        file_path=str(out),
-    )
+    _synth_to_file(tts, args.text, ref, cfg["model"]["language"], speed, out)
     print(f"wrote {out}")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    """Keep the XTTS model loaded and serve synthesis over HTTP.
+
+    POST /synthesize {"text": ...} -> {"file": "<name>.wav"} written under
+    --out-dir; GET /health -> {"ok": true}. Serial server: coqui TTS is not
+    thread-safe and synthesis dominates latency anyway.
+    """
+    import time
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    cfg = load_config(args.config)
+    tts_dir = Path(cfg["paths"]["xtts_dir"])
+    ref = Path(args.reference) if args.reference else tts_dir / "reference.wav"
+    if not ref.exists():
+        print(
+            f"error: reference audio missing: {ref} (run `voice-xtts reference`)",
+            file=sys.stderr,
+        )
+        return 1
+    model_name = args.model or cfg["model"]["name"]
+    language = cfg["model"]["language"]
+    default_speed = (
+        args.speed if args.speed is not None else cfg["model"].get("speed", 1.0)
+    )
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"loading {model_name} ...", file=sys.stderr)
+    tts = _load_tts(model_name)
+    print("model loaded", file=sys.stderr)
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def _json(self, code: int, payload: dict) -> None:
+            body = json.dumps(payload).encode()
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path == "/health":
+                self._json(200, {"ok": True})
+            else:
+                self._json(404, {"error": "not found"})
+
+        def do_POST(self):
+            if self.path != "/synthesize":
+                self._json(404, {"error": "not found"})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                payload = json.loads(self.rfile.read(length))
+                text = str(payload.get("text", "")).strip()
+                speed = float(payload.get("speed", default_speed))
+            except Exception:  # noqa: BLE001 - malformed request body
+                text, speed = "", default_speed
+            if not text:
+                self._json(400, {"error": "empty text"})
+                return
+            name = f"{time.time_ns()}.wav"
+            _synth_to_file(tts, text, ref, language, speed, out_dir / name)
+            self._json(200, {"file": name})
+
+    print(f"voice-xtts serving on http://127.0.0.1:{args.port}", file=sys.stderr)
+    HTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
     return 0
 
 
@@ -225,7 +310,20 @@ def main() -> int:
     p.add_argument("--output", required=True)
     p.add_argument("--reference", default=None)
     p.add_argument("--model", default=None, help="override model name/path")
+    p.add_argument(
+        "--speed", type=float, default=None, help="speech rate (default: config)"
+    )
     p.set_defaults(fn=cmd_synthesize)
+
+    p = sub.add_parser(
+        "serve", help="persistent synth HTTP server (model stays loaded)"
+    )
+    p.add_argument("--port", type=int, default=8378)
+    p.add_argument("--out-dir", default="outputs/serve")
+    p.add_argument("--reference", default=None)
+    p.add_argument("--model", default=None, help="override model name/path")
+    p.add_argument("--speed", type=float, default=None, help="default speech rate")
+    p.set_defaults(fn=cmd_serve)
 
     args = parser.parse_args()
     try:

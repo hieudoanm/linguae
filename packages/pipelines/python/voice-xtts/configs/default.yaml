@@ -7,6 +7,9 @@ model:
   # `synthesize --model` instead
   name: tts_models/multilingual/multi-dataset/xtts_v2
   language: en
+  # speech rate; >1 is faster (also shortens synthesis time). override with
+  # `synthesize --speed` or per-request `"speed"` on the serve endpoint
+  speed: 1.2
 
 finetune:
   base_model: tts_models/multilingual/multi-dataset/xtts_v2

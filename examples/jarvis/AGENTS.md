@@ -1,7 +1,8 @@
 # AGENTS.md — examples/jarvis
 
 Local JARVIS voice demo: browser chat UI → free STT (Web Speech API) →
-LLM brain → local `voice-tts` synthesis → spoken reply.
+LLM brain → XTTS-v2 voice clone → spoken reply (voice-tts baseline
+fallback).
 
 ## Structure
 
@@ -13,19 +14,25 @@ LLM brain → local `voice-tts` synthesis → spoken reply.
     `OPENROUTER_API_KEY` (free tiers), JARVIS system prompt, rolling
     10-message history; falls back to `_canned_reply` pattern matching
     when no key is set — the demo must always work offline.
-  - TTS: shells out to `packages/pipelines/python/voice/.venv/bin/voice-tts`
-    with `checkpoints/best.pt` (`VOICE_TTS_CHECKPOINT` overrides).
+  - TTS: spawns `packages/pipelines/python/voice-xtts/.venv/bin/voice-xtts
+serve --port $VOICE_XTTS_PORT --out-dir outputs/server-audio` at
+    startup (requires `datasets/jarvis-xtts/reference.wav`); POSTs
+    `/synthesize` per reply. Falls back to `voice-tts synthesize` with
+    `checkpoints/best.pt` (`VOICE_TTS_CHECKPOINT` overrides) when XTTS
+    is missing or errors.
 - `phrases.txt` / `examples.sh` — batch synthesis of Jarvis lines
-  (`--no-play` to skip `afplay`).
-- `voice-tts-models.zip` — trained artifact (CI `voice-tts-models`
-  workflow artifact); extract in place for `checkpoints/`, `exports/`,
-  `outputs/eval/`.
+  (`--no-play` to skip `afplay`); prefers XTTS serve, falls back to
+  voice-tts.
+- `voice-tts-models.zip` / `voice-xtts-models.zip` — trained artifacts
+  (CI workflow artifacts); extract in place.
 
 ## Commands
 
 ```bash
 cd examples/jarvis
-unzip voice-tts-models.zip        # once
+unzip voice-tts-models.zip        # once (fallback TTS)
+# XTTS setup (one-time): see README — voice-fetch export, voice-xtts
+# prepare + reference
 python3 server.py --port 8377     # open http://localhost:8377
 ./examples.sh                     # speak phrases.txt via afplay
 ```
@@ -33,15 +40,17 @@ python3 server.py --port 8377     # open http://localhost:8377
 ## Conventions
 
 - Stdlib only for `server.py` — do not add web frameworks or pip deps;
-  the voice-tts venv is the only Python environment involved.
+  the voice-xtts/voice-tts venvs are the only Python environments.
 - Keep responses short (LLM `max_tokens` ~120, persona says ≤2 sentences)
-  — synthesis time scales with text length.
-- Audio is synthesized per request to `outputs/server-audio/`; files are
-  gitignored. Clean periodically.
-- Never commit the model zip, checkpoints, or generated WAVs.
+  — XTTS synthesis is ~RTF 1.7 on CPU, so long replies are slow.
+- `voice-xtts serve` writes WAVs straight into `outputs/server-audio/`
+  with timestamped names; files are gitignored. Clean periodically.
+- XTTS-v2 weights are CPML non-commercial — keep this demo non-commercial.
+- Never commit the model zips, checkpoints, reference clips, or WAVs.
 
 ## Validation
 
 `python3 server.py` then `curl -X POST localhost:8377/api/chat
 -H 'content-type: application/json' -d '{"text":"status report"}'` must
 return JSON with `reply` and an `audio` path that serves `audio/wav`.
+First request after startup may take minutes while XTTS loads.

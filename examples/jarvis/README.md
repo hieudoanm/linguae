@@ -1,19 +1,26 @@
 # Jarvis voice demo
 
 Talk to a local JARVIS: your voice (or typed text) → free LLM → Jarvis-voice
-reply spoken by the `voice-tts` model.
+reply spoken by the XTTS-v2 voice clone (falls back to the `voice-tts`
+baseline when XTTS is not set up).
 
 ## Setup
 
 ```bash
 cd examples/jarvis
-unzip voice-tts-models.zip        # trained model artifact (or: gh run download)
+# XTTS voice clone (preferred): prepare the dataset + pick a reference clip
+cd ../../packages/pipelines/data/voice && make download export
+cd ../../../packages/pipelines/python/voice-xtts
+uv sync && uv run voice-xtts prepare && uv run voice-xtts reference
+cd ../../../examples/jarvis
+
 python3 server.py --port 8377
 ```
 
 Open <http://localhost:8377>, press **MIC** (browser speech recognition) or
-type and hit Enter. Replies are synthesized with `checkpoints/best.pt` and
-played automatically.
+type and hit Enter. On startup the server spawns `voice-xtts serve`
+(`VOICE_XTTS_PORT`, default 8378), which keeps the ~2 GB XTTS model loaded —
+first start takes a few minutes, replies take a few seconds each.
 
 ## LLM brain (optional)
 
@@ -37,12 +44,15 @@ Provider order: Groq (`llama-3.1-8b-instant`) → OpenRouter
 ./examples.sh --no-play  # only write WAVs to outputs/audio/
 ```
 
-Edit `phrases.txt` for custom lines; `VOICE_TTS_CHECKPOINT=/path/to.pt`
-selects a different checkpoint.
+Uses XTTS when `reference.wav` exists, else the `voice-tts` checkpoint
+(`VOICE_TTS_CHECKPOINT=/path/to.pt` overrides). Edit `phrases.txt` for
+custom lines.
 
 ## Notes
 
-- `voice-tts-models.zip` and all generated audio are gitignored — fetch the
-  artifact from the `voice-tts-models` CI workflow run.
-- The baseline TTS model is CPU-trained and robotic; it proves the pipeline,
-  not voice-clone quality.
+- `voice-tts-models.zip` / `voice-xtts-models.zip` and all generated audio
+  are gitignored — fetch artifacts from the `voice` / `voice-xtts` CI
+  workflow runs.
+- **XTTS-v2 weights are CPML (non-commercial)** — demo/personal use only.
+- The `voice-tts` baseline is CPU-trained and robotic; XTTS zero-shot
+  cloning is the quality path.

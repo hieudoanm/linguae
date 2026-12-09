@@ -3,7 +3,9 @@
 
 Browser page -> Web Speech API (free STT) or typed text -> LLM brain
 (GROQ_API_KEY / OPENROUTER_API_KEY, JARVIS persona; canned fallback) ->
-local voice-tts checkpoint -> WAV playback.
+XTTS-v2 voice clone (voice-xtts serve, spawned automatically) -> WAV
+playback. Falls back to the local voice-tts MicroTTS checkpoint if XTTS
+is unavailable.
 
     python3 server.py [--port 8377]
 """
@@ -22,6 +24,9 @@ from pathlib import Path
 DIR = Path(__file__).resolve().parent
 ROOT = DIR.parent.parent
 VOICE_TTS = ROOT / "packages/pipelines/python/voice/.venv/bin/voice-tts"
+VOICE_XTTS = ROOT / "packages/pipelines/python/voice-xtts/.venv/bin/voice-xtts"
+XTTS_DATA = ROOT / "packages/pipelines/data/voice/datasets/jarvis-xtts"
+XTTS_PORT = int(__import__("os").environ.get("VOICE_XTTS_PORT", "8378"))
 CKPT = Path(env_ckpt) if (env_ckpt := __import__("os").environ.get("VOICE_TTS_CHECKPOINT")) else DIR / "checkpoints/best.pt"
 AUDIO_DIR = DIR / "outputs/server-audio"
 # OpenAI-compatible chat endpoints. Free tiers: GROQ_API_KEY (console.groq.com),
@@ -134,7 +139,56 @@ def jarvis_reply(text: str, history: list[dict]) -> str:
     return _canned_reply(text)
 
 
+XTTS_PROC: subprocess.Popen | None = None
+
+
+def start_xtts() -> bool:
+    """Spawn `voice-xtts serve` (model stays loaded) if the clone is set up."""
+    global XTTS_PROC
+    if not (VOICE_XTTS.exists() and (XTTS_DATA / "reference.wav").exists()):
+        return False
+    XTTS_PROC = subprocess.Popen(
+        [
+            str(VOICE_XTTS),
+            "serve",
+            "--port",
+            str(XTTS_PORT),
+            "--out-dir",
+            str(AUDIO_DIR),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    import time
+    import urllib.error
+
+    for _ in range(300):  # model load can take a while on CPU
+        if XTTS_PROC.poll() is not None:
+            return False
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{XTTS_PORT}/health", timeout=2) as r:
+                if json.loads(r.read()).get("ok"):
+                    return True
+        except (urllib.error.URLError, OSError, json.JSONDecodeError):
+            time.sleep(1)
+    return False
+
+
 def synthesize(text: str) -> str | None:
+    import urllib.error
+
+    if XTTS_PROC is not None and XTTS_PROC.poll() is None:
+        try:
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{XTTS_PORT}/synthesize",
+                data=json.dumps({"text": text}).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=180) as r:
+                name = json.loads(r.read())["file"]
+            return f"/api/audio/{name}"
+        except Exception:
+            pass  # fall through to MicroTTS
     if not VOICE_TTS.exists():
         return None
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
@@ -203,9 +257,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8377)
     args = parser.parse_args()
-    if not CKPT.exists():
-        print(f"warning: checkpoint not found: {CKPT}", file=sys.stderr)
+    xtts_ok = start_xtts()
     print(f"JARVIS listening on http://localhost:{args.port}")
+    print(f"TTS: {'XTTS-v2 clone' if xtts_ok else 'voice-tts fallback (or unavailable)'}")
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
     return 0
 
