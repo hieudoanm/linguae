@@ -6,7 +6,7 @@ use crate::error::Result;
 
 /// Load an artifact with the inference crate and print sample predictions.
 pub fn verify_artifact(directory: &Path, device: &str, texts: &[String]) -> Result<()> {
-    let artifact = linguae_core::Artifact::load(directory, device)?;
+    let artifact = voice_core::Artifact::load(directory, device)?;
     info!(
         "loaded artifact {} ({} labels, vocabulary {}, device {device})",
         directory.display(),

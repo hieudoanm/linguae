@@ -5,17 +5,17 @@ import math
 
 import pytest
 
-from linguae_train.config import Config
-from linguae_train.dataset import _round_half_even, length_stats, percentile
-from linguae_train.metrics import (
+from voice_train.config import Config
+from voice_train.dataset import _round_half_even, length_stats, percentile
+from voice_train.metrics import (
     classification_metrics,
     confusion_matrix,
     length_bucket,
 )
-from linguae_train.rng import Rng
-from linguae_train.source import alias_label
-from linguae_train.text import encode_text, normalize_text
-from linguae_train.vocab import PAD_ID, UNK_ID, Vocabulary
+from voice_train.rng import Rng
+from voice_train.source import alias_label
+from voice_train.text import encode_text, normalize_text
+from voice_train.vocab import PAD_ID, UNK_ID, Vocabulary
 
 
 def test_shuffle_is_deterministic():
@@ -120,7 +120,7 @@ def _minimal_config() -> Config:
     """A valid Config built directly (no env/discovery)."""
     from pathlib import Path
 
-    from linguae_train.config import SourceConfig
+    from voice_train.config import SourceConfig
 
     return Config(
         sources=[

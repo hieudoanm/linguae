@@ -1,4 +1,4 @@
-# linguae — Product Specification
+# voice — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -26,7 +26,7 @@ Delivery roadmap
 | 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback        |
 
 Also: [`reference.md`](reference.md) (env vars, stack) and
-[`transcribe.md`](transcribe.md) (`linguae transcribe` — local
+[`transcribe.md`](transcribe.md) (`voice transcribe` — local
 whisper.cpp transcription).
 
 ---
@@ -42,7 +42,7 @@ no network calls.
 
 | Persona    | Primary need                 | Desired outcome                    |
 | ---------- | ---------------------------- | ---------------------------------- |
-| Developer  | Detect text language offline | `linguae` CLI / `linguae serve`    |
+| Developer  | Detect text language offline | `voice` CLI / `voice serve`        |
 | Researcher | Train/inspect the model      | Training pipeline + visualisations |
 
 ## 3. Scope and priorities
@@ -59,7 +59,7 @@ See [`01-requirements.md`](01-requirements.md).
 
 ### Journey A — Detect a language
 
-1. `linguae "Bonjour le monde"` → predicted language.
+1. `voice "Bonjour le monde"` → predicted language.
 
 ### Journey B — Train the model
 
@@ -69,7 +69,7 @@ See [`01-requirements.md`](01-requirements.md).
 
 | Surface            | Purpose                                 |
 | ------------------ | --------------------------------------- |
-| `linguae` CLI      | Standalone prediction binary            |
+| `voice` CLI        | Standalone prediction binary            |
 | `packages/landing` | Next.js static site → GitHub Pages      |
 | Training pipeline  | Candle-based CNN training from scratch  |
 | `data/`            | Datasets (Tatoeba, WiLI-2018, per-lang) |

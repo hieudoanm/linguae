@@ -1,24 +1,24 @@
-# linguae
+# OpenVoice
 
-[![CI](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/linguae/actions/workflows/ci.yaml?branch=master) [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/open.voice/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.voice/actions/workflows/ci.yaml?branch=master) [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 
-Topics: `language-detection`, `rust`, `candle`, `machine-learning`, `cli`, `mcp`
+Topics: `language-detection`, `voice`, `dictation`, `speech-to-text`, `rust`, `candle`, `machine-learning`, `cli`, `mcp`
 
 **Detect the language of text with a local character-level model — no cloud, no pretrained weights, no network calls.**
 
-Linguae is a local-first language identification project. It trains a
+OpenVoice is a local-first language identification project. It trains a
 character-level CNN from scratch with Candle on the Tatoeba (short sentences),
 WiLI-2018 (long paragraphs), and per-language WiLI word datasets and ships a
 standalone command-line tool that predicts exactly one language per input
 string. Everything runs on your own machine.
 
-**Live demo:** <https://hieudoanm.github.io/linguae/>
+**Live demo:** <https://hieudoanm.github.io/open.voice/>
 
-![linguae demo](assets/demo/gif/demo.gif)
+![voice demo](assets/demo/gif/demo.gif)
 
 ## Table of Contents
 
-- [linguae](#linguae)
+- [voice](#voice)
   - [Table of Contents](#table-of-contents)
   - [The Problem](#the-problem)
   - [The Solution](#the-solution)
@@ -38,7 +38,7 @@ string. Everything runs on your own machine.
   - [Call to Action](#call-to-action)
   - [License](#license)
 
-![Linguae — detect the language of text locally](assets/branding/png/og.png)
+![OpenVoice — detect the language of text locally](assets/branding/png/og.png)
 
 ## The Problem
 
@@ -49,14 +49,14 @@ backports that are hard to inspect or shrink.
 
 ## The Solution
 
-Linguae trains a small character-level CNN from scratch with
+OpenVoice trains a small character-level CNN from scratch with
 [Candle](https://github.com/huggingface/candle) and ships a small Rust CLI
 binary that runs inference with the same runtime. The model performs
 **single-label classification per string**; it does not detect mixed-language
 spans.
 
 - **Local-first & private** — Inference runs entirely on your machine. Your text never leaves your environment.
-- **From text to language in one command** — `linguae "Bonjour tout le monde"` prints `fra`.
+- **From text to language in one command** — `voice "Bonjour tout le monde"` prints `fra`.
 - **Honest, task-aware model** — One language label per string, with optional confidence scores and top-k alternatives.
 - **Reproducible by design** — Fixed random seed, pinned dependency versions, and a deterministic train/val/test split that groups exact duplicate texts within a single split.
 - **No pretrained models** — The character-level CNN is trained from scratch on the Tatoeba, WiLI-2018, and WiLI word datasets.
@@ -73,21 +73,21 @@ spans.
 
 ## See It in Action
 
-![Linguae demo](assets/demo/demo.png)
+![OpenVoice demo](assets/demo/demo.png)
 
 Or run the commands directly:
 
 ```bash
-linguae "Bonjour tout le monde, comment allez-vous aujourd'hui dans ce beau monde"
+voice "Bonjour tout le monde, comment allez-vous aujourd'hui dans ce beau monde"
 # fra
 
-linguae --confidence "Hello world, this is a longer English text to test language detection"
+voice --confidence "Hello world, this is a longer English text to test language detection"
 # eng	0.6114
 
-printf 'Привет, мир, это более длинный русский текст' | linguae
+printf 'Привет, мир, это более длинный русский текст' | voice
 # rus
 
-linguae --json "Bonjour tout le monde, comment allez-vous ?"
+voice --json "Bonjour tout le monde, comment allez-vous ?"
 # {"text": "Bonjour tout le monde, comment allez-vous ?", "language": "fra", "confidence": 0.826987, ...}
 ```
 
@@ -102,23 +102,23 @@ linguae --json "Bonjour tout le monde, comment allez-vous ?"
 ### Install the CLI
 
 ```bash
-cargo build --release -p linguae
+cargo build --release -p voice
 ```
 
 ### Train the model (optional)
 
 ```bash
-cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word CSVs
-cargo run --release -p linguae-train -- train
+cargo run --release -p voice-data -- all   # build the WiLI, Tatoeba and word CSVs
+cargo run --release -p voice-train -- train
 ```
 
-The trainer writes the artifact to `packages/pipelines/rust/written/artifacts/linguae` and
+The trainer writes the artifact to `packages/pipelines/rust/written/artifacts/voice` and
 SVG plots to `packages/pipelines/rust/written/artifacts/images`.
 
 ### Run
 
 ```bash
-target/release/linguae "Bonjour tout le monde"
+target/release/voice "Bonjour tout le monde"
 ```
 
 ## Website
@@ -133,7 +133,7 @@ pnpm run dev            # dev server
 pnpm run build          # static export → out/ (deployed to GitHub Pages)
 ```
 
-The site is served at <https://hieudoanm.github.io/linguae/>.
+The site is served at <https://hieudoanm.github.io/open.voice/>.
 
 ## Use Cases
 
@@ -185,7 +185,7 @@ To report issues or propose changes, open an issue or pull request in this repos
 
 ## Call to Action
 
-**[Get Started](#get-started)** — Run `linguae` locally in seconds and classify your first string.
+**[Get Started](#get-started)** — Run `voice` locally in seconds and classify your first string.
 
 ## License
 

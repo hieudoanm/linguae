@@ -4,7 +4,7 @@ description:
   'Char-trigram scoring separates common words from nonsense — until florm
   outscores defenestration. Rare vs fake is the fundamental ambiguity of
   statistical word models.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 19
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -174,6 +174,6 @@ This is the same wall every purely statistical spell-checker hits:
   in the mental dictionary. Letter statistics alone can never solve this; you
   need the lexicon.
 
-The useful takeaway for `linguae`-style pipelines: char n-gram scores are
+The useful takeaway for `voice`-style pipelines: char n-gram scores are
 excellent **features** (they power the language-ID and fake-word signals in
 production), but treat them as evidence, not verdicts.

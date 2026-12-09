@@ -9,10 +9,10 @@
 ## Install the CLI
 
 ```bash
-cargo build --release -p linguae
+cargo build --release -p voice
 ```
 
-The binary lands at `target/release/linguae`.
+The binary lands at `target/release/voice`.
 
 ## From a release
 

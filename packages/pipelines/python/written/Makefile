@@ -4,8 +4,8 @@ UV ?= uv
 CARGO ?= cargo
 ROOT ?= ../../../..
 DATA_DIR ?= $(ROOT)/packages/pipelines/data/written/datasets
-LINGUAE_DATA ?= $(CARGO) run --quiet --release --manifest-path $(ROOT)/Cargo.toml -p linguae-data -- --data-dir $(DATA_DIR)
-TRAIN ?= $(UV) run --extra dev linguae-train-py
+VOICE_DATA ?= $(CARGO) run --quiet --release --manifest-path $(ROOT)/Cargo.toml -p voice-data -- --data-dir $(DATA_DIR)
+TRAIN ?= $(UV) run --extra dev voice-train-py
 
 sync:
 	$(UV) sync --extra dev
@@ -14,18 +14,18 @@ fetch:
 	$(ROOT)/packages/pipelines/data/written/fetch.sh $(DATA_DIR)
 
 wili:
-	$(LINGUAE_DATA) wili
+	$(VOICE_DATA) wili
 
 tatoeba:
-	$(LINGUAE_DATA) tatoeba
+	$(VOICE_DATA) tatoeba
 
 words:
-	$(LINGUAE_DATA) words
+	$(VOICE_DATA) words
 
 csv: wili tatoeba words
 
 train:
-	LINGUAE_DATA_DIR=$(DATA_DIR) $(TRAIN) train
+	VOICE_DATA_DIR=$(DATA_DIR) $(TRAIN) train
 
 convert:
 	$(TRAIN) convert --source $(SOURCE) --destination $(DESTINATION) --overwrite

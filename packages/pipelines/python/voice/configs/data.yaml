@@ -1,0 +1,9 @@
+audio:
+  sample_rate: 16000
+
+data:
+  parquet: ../../data/voice/datasets/jarvis-voice-samples/data/train-00000-of-00001.parquet
+  val_fraction: 0.05
+  min_duration: 0.4
+  max_duration: 15.0
+  max_samples: null

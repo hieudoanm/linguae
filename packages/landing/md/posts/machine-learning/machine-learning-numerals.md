@@ -4,7 +4,7 @@ description:
   'June 18th becomes 18 de junio, 18. Juni, 18 juin — ordinals mark differently
   per language. A tiny rule-based renderer plus corpus-wide digit-vs-word
   statistics.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 29
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -665,7 +665,7 @@ The renderer shows the _systematic_ part of number localization:
 The honest takeaway: number normalization is a solved problem _per language_ —
 CLDR and ICU ship the full rules — but it's unsolved _across_ languages without
 a lookup table, because the variation is conventional, not rule-governed. `18.`
-means "eighteenth" in German and is just punctuation elsewhere. For `linguae`,
+means "eighteenth" in German and is just punctuation elsewhere. For `voice`,
 this is a reminder that surface statistics (digits, punctuation) carry language
 signal that pure alphabetic models deliberately discard — our `tokenize` filters
 strip digits entirely, which is why these notebooks keep having to reach for the

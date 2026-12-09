@@ -1,13 +1,13 @@
-# Contributing to linguae
+# Contributing to voice
 
-Thanks for contributing to linguae, a local-first language-identification
+Thanks for contributing to voice, a local-first language-identification
 tool: a character-level CNN trained from scratch (Candle/Rust) plus a CLI, an
 HTTP server, and a Next.js web app.
 
 ## Repository layout
 
-- `crates/` — Rust workspace: `linguae` CLI, `linguae-data` (datasets),
-  `linguae-train` (training), plus shared crates.
+- `crates/` — Rust workspace: `voice` CLI, `voice-data` (datasets),
+  `voice-train` (training), plus shared crates.
 - `packages/app/server` — FastAPI HTTP server (Python, `uv`).
 - `packages/app` — Next.js web app.
 - `docker-compose.yaml` — runs server + web together.
@@ -17,11 +17,11 @@ See [AGENTS.md](AGENTS.md) for the full architecture and conventions.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/linguae.git
-cd linguae
+git clone https://github.com/hieudoanm/open.voice.git
+cd voice
 
 # Rust CLI
-cargo build --release -p linguae
+cargo build --release -p voice
 
 # Or the full stack
 pnpm install

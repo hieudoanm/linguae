@@ -3,7 +3,7 @@ title: 'Typo correction as a noisy channel'
 description:
   'QWERTY-adjacency-weighted edit distance with transposition discounts — the
   channel half of the noisy-channel spell-checker, in pure Rust.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 22
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

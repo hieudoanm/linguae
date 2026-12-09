@@ -7,7 +7,7 @@ describe('blog', () => {
     expect(posts.length).toBeGreaterThanOrEqual(6);
     const orders = posts.map((p) => p.order).filter((o) => o !== undefined);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
-    expect(posts[0]?.slug).toBe('machine-learning-linguae');
+    expect(posts[0]?.slug).toBe('machine-learning-voice');
   });
 
   it('parses frontmatter, tags, and renders html', () => {
@@ -21,7 +21,7 @@ describe('blog', () => {
   });
 
   it('renders internal links with the production basePath', () => {
-    const post = getPost('machine-learning-linguae');
+    const post = getPost('machine-learning-voice');
     expect(post?.html).toContain('/blog/machine-learning-char-cnn/');
   });
 

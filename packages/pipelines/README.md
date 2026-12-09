@@ -1,6 +1,6 @@
 # pipelines
 
-Alternative data/training pipelines grouped by domain (`written` = Linguae
+Alternative data/training pipelines grouped by domain (`written` = Voice
 written-language ID, `sign` = ASL sign recognition, migrated from the
 `signers` repo) and language. Rust crates that are Cargo workspace members
 (`data/*`, `rust/*`) build with the workspace; the Python projects are
@@ -10,23 +10,25 @@ self-contained uv projects.
 
 | Directory                                    | Stack                       | What it does                                                                                                         |
 | -------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| [`data/written/`](data/written/)             | Rust (`cargo`)              | `linguae-data` — dataset conversion + corpora under `datasets/`                                                      |
-| [`rust/written/`](rust/written/)             | Rust (`cargo`)              | `linguae-train` — CharCNN training, metrics, plots, safetensors artifact export, `verify` parity checks              |
-| [`python/written/`](python/written/)         | Python ≥3.10 · PyTorch · uv | Port of `rust/written` — same `LINGUAE_*` env vars, same `linguae.language-detector/2` artifact schema               |
+| [`data/written/`](data/written/)             | Rust (`cargo`)              | `voice-data` — dataset conversion + corpora under `datasets/`                                                        |
+| [`rust/written/`](rust/written/)             | Rust (`cargo`)              | `voice-train` — CharCNN training, metrics, plots, safetensors artifact export, `verify` parity checks                |
+| [`python/written/`](python/written/)         | Python ≥3.10 · PyTorch · uv | Port of `rust/written` — same `VOICE_*` env vars, same `voice.language-detector/2` artifact schema                   |
 | [`data/sign/us/`](data/sign/us/)             | —                           | ASL alphabet JPGs (`<LABEL>/*.jpg`) consumed by `extract`                                                            |
 | [`data/words/english/`](data/words/english/) | Python · uv                 | `words-pipeline` — fetch every WordsAPI word payload into a single `words.docslite`                                  |
 | [`python/sign/`](python/sign/)               | Python · uv                 | `signers-pipeline` — `signers` CLI: extract/train/test/convert (MediaPipe → landmarks.csv → RandomForest pkl → ONNX) |
 | [`rust/sign/`](rust/sign/)                   | Rust (`cargo`)              | `signers-rs` — Rust twin covering `features`/`train`/`infer` → portable `model.json`                                 |
+| [`data/voice/`](data/voice/)                 | Python · uv                 | `voice-fetch` — download HF voice datasets (Jarvis samples) into `datasets/`                                         |
+| [`python/voice/`](python/voice/)             | Python · uv · PyTorch       | `voice-tts` — CPU-first TTS baseline: parquet → mel → MicroTTS → Griffin-Lim WAV                                     |
 
 ## Relationship to `crates/`
 
 - `packages/pipelines/data/written` remains the canonical dataset builder (`cargo run -p
-linguae-data -- all`) — the Python pipeline consumes the same corpora under
+voice-data -- all`) — the Python pipeline consumes the same corpora under
   `packages/pipelines/data/written/datasets` and delegates to it via `make csv`.
 - `packages/pipelines/rust/written` remains the canonical trainer. The Python port mirrors
-  it module-for-module: same `LINGUAE_*` env vars, same deterministic SplitMix64
-  splits, same `linguae.language-detector/2` artifact schema, so artifacts from
-  either pipeline load in `linguae-core` / the `linguae` CLI.
+  it module-for-module: same `VOICE_*` env vars, same deterministic SplitMix64
+  splits, same `voice.language-detector/2` artifact schema, so artifacts from
+  either pipeline load in `voice-core` / the `voice` CLI.
 - Artifacts are **not** interchangeable at the byte level (different framework
   RNGs for dropout/init), but the contract is identical.
 
@@ -44,7 +46,7 @@ Python-only. See each package's `README.md`/`AGENTS.md`.
 ```bash
 cd packages/pipelines/python/written
 uv sync
-make csv train verify    # build data (via linguae-data), train, verify
+make csv train verify    # build data (via voice-data), train, verify
 
 cd ../sign
 uv sync --extra dev

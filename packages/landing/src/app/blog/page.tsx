@@ -6,11 +6,11 @@ import { getPosts } from '@/lib/blog';
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Essays on language identification, character-level CNNs, Candle training in Rust, and the data behind Linguae.',
+    'Essays on language identification, character-level CNNs, Candle training in Rust, and the data behind OpenVoice.',
   alternates: { canonical: '/blog/' },
 };
 
-const SITE_URL = 'https://hieudoanm.github.io/linguae';
+const SITE_URL = 'https://hieudoanm.github.io/open.voice';
 
 const BlogPage: FC = () => {
   const posts = getPosts();
@@ -18,7 +18,7 @@ const BlogPage: FC = () => {
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Linguae Blog',
+    name: 'OpenVoice Blog',
     description:
       'Essays on language identification, character-level CNNs, and machine learning in Rust.',
     url: `${SITE_URL}/blog/`,
@@ -28,7 +28,7 @@ const BlogPage: FC = () => {
       description: post.description,
       url: `${SITE_URL}/blog/${post.slug}/`,
       datePublished: post.date,
-      author: { '@type': 'Person', name: post.author || 'Linguae Team' },
+      author: { '@type': 'Person', name: post.author || 'OpenVoice Team' },
     })),
   };
 
@@ -45,7 +45,7 @@ const BlogPage: FC = () => {
           </h1>
           <p className="text-base-content/60 mt-3 text-lg">
             Essays on language identification, the character-level CNN inside
-            Linguae, and the machine-learning decisions behind it.
+            OpenVoice, and the machine-learning decisions behind it.
           </p>
           <p className="text-base-content/50 mt-2 text-sm">
             {posts.length} {posts.length === 1 ? 'post' : 'posts'} ·{' '}

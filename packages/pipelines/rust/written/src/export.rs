@@ -5,21 +5,21 @@ use std::path::{Path, PathBuf};
 
 use chrono::{SecondsFormat, Utc};
 use log::info;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::config::Config;
 use crate::dataset::{DatasetStats, SplitDetails};
 use crate::error::{Error, Result};
 use crate::metrics::{
-    classification_by_length, classification_metrics, confidence_summary, confusion_matrix,
-    length_summary, length_summary_by_source, ClassificationMetrics, ConfidenceSummary,
-    ConfusionMatrix, LengthBucket, LengthBucketBySource, PerLanguageMetrics, TestPrediction,
+    ClassificationMetrics, ConfidenceSummary, ConfusionMatrix, LengthBucket, LengthBucketBySource,
+    PerLanguageMetrics, TestPrediction, classification_by_length, classification_metrics,
+    confidence_summary, confusion_matrix, length_summary, length_summary_by_source,
 };
 use crate::model::{CharCnn, ModelConfig};
 use crate::source::{Record, ValidationReport};
 use crate::train::{EpochRecord, TrainResult};
-use crate::vocab::{Vocabulary, PAD_ID, UNK_ID};
+use crate::vocab::{PAD_ID, UNK_ID, Vocabulary};
 
 /// Evaluation outputs derived from the held-out test split.
 pub struct Evaluation {
@@ -304,7 +304,7 @@ pub fn write_artifact(report: &ArtifactReport<'_>) -> Result<()> {
         "schema_version": 1,
         "model_type": "character_cnn",
         "framework": "candle",
-        "artifact_schema": "linguae.language-detector/2",
+        "artifact_schema": "voice.language-detector/2",
         "embedding_dim": model_config.embedding_dim,
         "num_filters": model_config.num_filters,
         "kernel_sizes": model_config.kernel_sizes,
@@ -405,7 +405,7 @@ pub fn write_artifact(report: &ArtifactReport<'_>) -> Result<()> {
 
     let manifest = json!({
         "schema_version": 2,
-        "artifact_schema": "linguae.language-detector/2",
+        "artifact_schema": "voice.language-detector/2",
         "model_version": report.config.model_version,
         "created_at": created_at,
         "datasets": datasets,
@@ -438,7 +438,7 @@ pub fn write_artifact(report: &ArtifactReport<'_>) -> Result<()> {
             "max_rows_per_language": report.config.max_rows_per_language,
         },
         "environment": {
-            "linguae_train": env!("CARGO_PKG_VERSION"),
+            "voice_train": env!("CARGO_PKG_VERSION"),
             "candle": "0.11.1",
             "platform": std::env::consts::OS,
         },

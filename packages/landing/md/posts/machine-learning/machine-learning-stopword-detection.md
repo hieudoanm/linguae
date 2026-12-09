@@ -2,7 +2,7 @@
 title: 'Stopwords: finding them by frequency alone'
 description:
   'Document frequency and Zipf's law on 430 Tatoeba+parallel sentences — how function words reveal themselves without any dictionary, in pure Rust.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 14
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -520,9 +520,8 @@ only needs to show the head is steep.
 **Document frequency finds them without a dictionary.** Words in ≥30% of a
 language's sentences are almost all function words — `ich`/`das` (de), `je`
 (fr), `no` (es), `i` (en) — and they're _different words per language_. That's
-the point: stopwords are language-specific, which is why `linguae` can't strip
-an English list before detecting language — the stopwords _are_ part of the
-signal.
+the point: stopwords are language-specific, which is why `voice` can't strip an
+English list before detecting language — the stopwords _are_ part of the signal.
 
 **Coverage is the payoff.** Just 50 high-document-frequency words cover ~35% of
 all 2,300 tokens. Delete them and you're left with content words — exactly what

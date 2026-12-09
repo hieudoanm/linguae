@@ -7,12 +7,12 @@
 # Resumable: existing outputs are skipped, partial downloads use curl -C -.
 #
 # Usage:
-#   ./fetch.sh [datasets-dir]     # default: ./datasets or $LINGUAE_DATA_DIR
+#   ./fetch.sh [datasets-dir]     # default: ./datasets or $VOICE_DATA_DIR
 #
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DATA_DIR="${1:-${LINGUAE_DATA_DIR:-$HERE/datasets}}"
+DATA_DIR="${1:-${VOICE_DATA_DIR:-$HERE/datasets}}"
 
 WILI_ZIP="https://zenodo.org/api/records/841984/files/wili-2018.zip/content"
 WILI_MD5="3dc5bd41587811ad6b0d04ae2f235f84"

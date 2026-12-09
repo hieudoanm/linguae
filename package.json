@@ -1,8 +1,8 @@
 {
-  "name": "@linguae/workspace",
+  "name": "@voice/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Monorepo for Linguae",
+  "description": "Monorepo for OpenVoice",
   "license": "GPL-3.0-only",
   "author": {
     "name": "hieudoanm",
@@ -34,6 +34,6 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write",
-    "!(vendor)/**/*.rs": "sh scripts/fmt-rs.sh"
+    "!(vendor)/**/*.rs": "rustfmt --edition 2024"
   }
 }

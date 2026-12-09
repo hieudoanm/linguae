@@ -1,9 +1,9 @@
 ---
 title: 'The Candle Training Loop'
 description:
-  'How linguae-train builds batches, computes cross-entropy with Candle tensors,
+  'How voice-train builds batches, computes cross-entropy with Candle tensors,
   and optimizes the CharCNN with AdamW — all in Rust, on CPU.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 3
 tags: ['machine-learning', 'rust', 'candle', 'training', 'deep-learning']
@@ -11,19 +11,19 @@ tags: ['machine-learning', 'rust', 'candle', 'training', 'deep-learning']
 
 # The Candle Training Loop
 
-`linguae-train` is a single Rust binary that owns the whole training pipeline:
+`voice-train` is a single Rust binary that owns the whole training pipeline:
 load CSVs → normalize → split → batch → forward/backward → export. The model
 itself is Candle — Hugging Face's pure-Rust ML framework — so there is no
 Python, no PyTorch, and no GPU requirement anywhere in the loop.
 
 ## Configuration
 
-Training is configured through `crates/linguae-train/src/config.rs`, with
+Training is configured through `crates/voice-train/src/config.rs`, with
 environment overrides:
 
 ```bash
-LINGUAE_EPOCHS=10 LINGUAE_LEARNING_RATE=1e-3 \
-  cargo run --release -p linguae-train -- train
+VOICE_EPOCHS=10 VOICE_LEARNING_RATE=1e-3 \
+  cargo run --release -p voice-train -- train
 ```
 
 The defaults are deliberately boring: **10 epochs, AdamW, learning rate 1e-3,
@@ -52,7 +52,7 @@ reconstructed without rerunning anything.
 The whole model is small: ~13k-vocab embedding at 32 dims, three 128-filter conv
 branches, one linear head. That is a few million parameters — small enough that
 a laptop CPU trains it in hours, not days. The practical consequence: **anyone
-can retrain Linguae's model**, which is the point of the project.
+can retrain OpenVoice's model**, which is the point of the project.
 Reproducibility beats leaderboard scores.
 
 ## Regularization that matters here

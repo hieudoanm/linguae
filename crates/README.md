@@ -1,61 +1,61 @@
-# Linguae Rust Workspace
+# OpenVoice Rust Workspace
 
-Rust implementation of the `linguae` command plus the training and
+Rust implementation of the `voice` command plus the training and
 data-preparation pipelines. The CLI loads the trained artifact — preferably
-the single-file `linguae.pt` bundle — and prints one prediction per input
+the single-file `voice.pt` bundle — and prints one prediction per input
 string.
 
 The workspace contains four crates:
 
 ```text
 crates/
-├── linguae-core/   # artifact loading (.pt + directory), text preprocessing, CharCNN forward pass
-└── linguae-cli/    # `linguae` binary (clap)
+├── voice-core/   # artifact loading (.pt + directory), text preprocessing, CharCNN forward pass
+└── voice-cli/    # `voice` binary (clap)
 
 packages/pipelines/
-├── data/           # `linguae-data` — dataset conversion + word extraction
-└── rust/           # `linguae-train` — training, evaluation, plots, export
+├── data/           # `voice-data` — dataset conversion + word extraction
+└── rust/           # `voice-train` — training, evaluation, plots, export
 ```
 
-`linguae-core` reads either the single-file `linguae.pt` PyTorch checkpoint
+`voice-core` reads either the single-file `voice.pt` PyTorch checkpoint
 (weights + config + vocabulary + labels in one archive) or an artifact
 directory (`config.json`, `vocabulary.json`, `labels.json`,
 `model.safetensors`) with [Candle](https://github.com/huggingface/candle), so
 the CLI does not need Python or PyTorch at runtime. Legacy `model.pt`
 artifacts are also accepted.
 
-`linguae-data` converts the raw WiLI-2018 split files and the Tatoeba TSV into
+`voice-data` converts the raw WiLI-2018 split files and the Tatoeba TSV into
 the CSVs consumed by training, and extracts the most frequent words per language
 from WiLI for short-string detection.
 
-`linguae-train` ports the former Python trainer to Rust: it cleans and splits
+`voice-train` ports the former Python trainer to Rust: it cleans and splits
 the sources, builds the vocabulary, trains the CharCNN, evaluates it, renders
 SVG plots, and exports the safetensors artifact. See
-[`linguae-train/README.md`](../packages/pipelines/rust/written/README.md).
+[`voice-train/README.md`](../packages/pipelines/rust/written/README.md).
 
 ## Build
 
 ```bash
-cargo build --release -p linguae
-./target/release/linguae "Bonjour tout le monde"
+cargo build --release -p voice
+./target/release/voice "Bonjour tout le monde"
 ```
 
 ## Usage
 
 ```bash
-linguae "Bonjour tout le monde, comment allez-vous aujourd'hui dans ce beau monde"
+voice "Bonjour tout le monde, comment allez-vous aujourd'hui dans ce beau monde"
 # fra
 
-linguae --confidence "Hello world, this is a longer English text to test language detection"
+voice --confidence "Hello world, this is a longer English text to test language detection"
 # eng	0.6114
 
-printf 'Привет, мир, это более длинный русский текст' | linguae
+printf 'Привет, мир, это более длинный русский текст' | voice
 # rus
 
-linguae --file sentences.txt
+voice --file sentences.txt
 # one language code per non-empty line
 
-linguae --json "Bonjour tout le monde, comment allez-vous ?"
+voice --json "Bonjour tout le monde, comment allez-vous ?"
 # {"text":"...","language":"fra","confidence":0.826987,"top_k":[...]}
 ```
 
@@ -64,18 +64,18 @@ line so it pipes cleanly into `jq`.
 
 ## Options
 
-| Option                | Description                                                                                                                                                              |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `TEXT`                | Text to classify. When omitted, stdin is read.                                                                                                                           |
-| `--file, -f PATH`     | Classify each non-empty line of a UTF-8 file.                                                                                                                            |
-| `--artifact, -a PATH` | Artifact file (`.pt`) or directory. Defaults to `packages/pipelines/rust/written/artifacts/models/linguae.pt`, then `packages/pipelines/rust/written/artifacts/linguae`. |
-| `--device TEXT`       | Inference device: `cpu` (default), `cuda`, or `metal` (`mps` is an alias for `metal`).                                                                                   |
-| `--top-k, -k INT`     | Number of alternatives included in JSON output (1–20, default 3).                                                                                                        |
-| `--confidence, -c`    | Append the confidence score in plain-text output.                                                                                                                        |
-| `--json`              | Emit JSON Lines with text, language, confidence and alternatives.                                                                                                        |
-| `--version, -V`       | Print the CLI version.                                                                                                                                                   |
+| Option                | Description                                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TEXT`                | Text to classify. When omitted, stdin is read.                                                                                                                       |
+| `--file, -f PATH`     | Classify each non-empty line of a UTF-8 file.                                                                                                                        |
+| `--artifact, -a PATH` | Artifact file (`.pt`) or directory. Defaults to `packages/pipelines/rust/written/artifacts/models/voice.pt`, then `packages/pipelines/rust/written/artifacts/voice`. |
+| `--device TEXT`       | Inference device: `cpu` (default), `cuda`, or `metal` (`mps` is an alias for `metal`).                                                                               |
+| `--top-k, -k INT`     | Number of alternatives included in JSON output (1–20, default 3).                                                                                                    |
+| `--confidence, -c`    | Append the confidence score in plain-text output.                                                                                                                    |
+| `--json`              | Emit JSON Lines with text, language, confidence and alternatives.                                                                                                    |
+| `--version, -V`       | Print the CLI version.                                                                                                                                               |
 
-The artifact can be set with `LINGUAE_ARTIFACT_DIR` — either a `.pt` file or a
+The artifact can be set with `VOICE_ARTIFACT_DIR` — either a `.pt` file or a
 directory. The model
 performs **single-label classification per string**; it does not detect
 mixed-language spans.
@@ -83,21 +83,21 @@ mixed-language spans.
 `cuda` and `metal` require building with the matching feature:
 
 ```bash
-cargo build --release -p linguae --features cuda
-cargo build --release -p linguae --features metal
+cargo build --release -p voice --features cuda
+cargo build --release -p voice --features metal
 ```
 
 ## Data preparation
 
 Run from the repo root (the crate discovers `packages/pipelines/data/written/datasets`
-automatically, or set `LINGUAE_DATA_DIR` to override it):
+automatically, or set `VOICE_DATA_DIR` to override it):
 
 ```bash
-cargo run --release -p linguae-data -- wili
-cargo run --release -p linguae-data -- tatoeba
-cargo run --release -p linguae-data -- words
+cargo run --release -p voice-data -- wili
+cargo run --release -p voice-data -- tatoeba
+cargo run --release -p voice-data -- words
 # or all three in order
-cargo run --release -p linguae-data -- all
+cargo run --release -p voice-data -- all
 ```
 
 | Subcommand | Input                                                                           | Output                                                                                     |
@@ -113,25 +113,25 @@ Tokens are NFC-normalised, lowercased Unicode words; numbers, punctuation, and
 tokens longer than 64 characters are dropped, and scripts without spaces (for
 example Chinese and Japanese) are split into characters.
 
-Every subcommand honours `LINGUAE_DATA_DIR`, `LINGUAE_WILI_DIR`,
-`LINGUAE_WILI_CSV`, `LINGUAE_TATOEBA_TSV`, `LINGUAE_TATOEBA_CSV`, and
-`LINGUAE_WILI_WORDS_CSV`. Outputs are written atomically, and the reported
+Every subcommand honours `VOICE_DATA_DIR`, `VOICE_WILI_DIR`,
+`VOICE_WILI_CSV`, `VOICE_TATOEBA_TSV`, `VOICE_TATOEBA_CSV`, and
+`VOICE_WILI_WORDS_CSV`. Outputs are written atomically, and the reported
 SHA-256 covers the completed file.
 
 ## Training
 
-`linguae-train` ports the Python trainer to Rust. It reads the prepared CSVs,
+`voice-train` ports the Python trainer to Rust. It reads the prepared CSVs,
 trains the CharCNN, evaluates it, writes SVG plots, and exports
 `model.safetensors` plus the metadata files:
 
 ```bash
-cargo run --release -p linguae-train -- train
-cargo run --release -p linguae-train -- verify --device cpu
+cargo run --release -p voice-train -- train
+cargo run --release -p voice-train -- verify --device cpu
 ```
 
 `train` is the default subcommand; `convert` migrates a legacy `model.pt`
 artifact and `verify` loads an artifact and prints sample predictions. See
-[`linguae-train/README.md`](linguae-train/README.md) for all options and
+[`voice-train/README.md`](voice-train/README.md) for all options and
 environment variables.
 
 ## Test
@@ -140,25 +140,25 @@ environment variables.
 cargo test --workspace
 ```
 
-`linguae-core/tests/parity.rs` compares the Rust forward pass against golden
+`voice-core/tests/parity.rs` compares the Rust forward pass against golden
 predictions generated by the Python artifact (`tests/fixtures/golden.json`).
 Labels must match exactly and confidence/top-k scores must agree within `1e-5`.
 
-`linguae-data/tests/` builds temporary WiLI-2018 and Tatoeba fixtures and covers
+`voice-data/tests/` builds temporary WiLI-2018 and Tatoeba fixtures and covers
 each conversion, word extraction, error handling, and the CLI subcommands.
 
 ## Artifact resolution
 
 The CLI searches for the artifact in this order:
 
-1. Explicit `--artifact PATH` or `LINGUAE_ARTIFACT_DIR` (a `.pt` file or a
+1. Explicit `--artifact PATH` or `VOICE_ARTIFACT_DIR` (a `.pt` file or a
    directory).
 2. The current directory and its parents:
-   `<root>/packages/pipelines/rust/written/artifacts/models/linguae.pt` (preferred),
-   then `<root>/packages/pipelines/rust/written/artifacts/linguae`, then
-   `<root>/artifacts/linguae`.
+   `<root>/packages/pipelines/rust/written/artifacts/models/voice.pt` (preferred),
+   then `<root>/packages/pipelines/rust/written/artifacts/voice`, then
+   `<root>/artifacts/voice`.
 3. The executable's directory and its parents (up to four levels).
-4. The `linguae.pt` bundled into the binary (`crates/linguae-core/model/`),
+4. The `voice.pt` bundled into the binary (`crates/voice-core/model/`),
    materialized to the temp dir on first use — the CLI works with no
    artifact file at all.
 

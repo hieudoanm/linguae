@@ -102,7 +102,7 @@ pub fn load_sources(
 
     if loaded_sources == 0 {
         return Err(Error::Dataset(
-            "no dataset sources found; run linguae-data first or set LINGUAE_DATA_DIR".into(),
+            "no dataset sources found; run voice-data first or set VOICE_DATA_DIR".into(),
         ));
     }
 
@@ -220,7 +220,7 @@ fn validate_and_normalise(
         let raw_text = row.text;
         let raw_language = row.language;
         let language = alias_label(raw_language.trim().replace("\\N", "").trim()).to_string();
-        let text = linguae_core::text::normalize_text(&raw_text);
+        let text = voice_core::text::normalize_text(&raw_text);
 
         let reason = if raw_text.trim().is_empty() {
             Some("empty text after strip")

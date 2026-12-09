@@ -13,11 +13,11 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download Linguae — local-first language identification — as a CLI for macOS, Windows, and Linux.',
+    'Download OpenVoice — local-first language identification — as a CLI for macOS, Windows, and Linux.',
   alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/linguae';
+const GITHUB = 'https://github.com/hieudoanm/open.voice';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
 const INSTALL_SH = `curl -fsSL ${GITHUB}/raw/master/scripts/install.sh`;
@@ -30,7 +30,7 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'Apple Silicon',
-        href: `${RELEASES}/cli-linguae-aarch64-apple-darwin`,
+        href: `${RELEASES}/cli-voice-aarch64-apple-darwin`,
       },
     ],
   },
@@ -39,7 +39,7 @@ const CLI: DownloadCell[] = [
     icon: PiAppleLogo,
     desc: 'Intel-based Macs.',
     assets: [
-      { label: 'Intel', href: `${RELEASES}/cli-linguae-x86_64-apple-darwin` },
+      { label: 'Intel', href: `${RELEASES}/cli-voice-x86_64-apple-darwin` },
     ],
   },
   {
@@ -49,11 +49,11 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'x86_64',
-        href: `${RELEASES}/cli-linguae-x86_64-unknown-linux-gnu`,
+        href: `${RELEASES}/cli-voice-x86_64-unknown-linux-gnu`,
       },
       {
         label: 'ARM64',
-        href: `${RELEASES}/cli-linguae-aarch64-unknown-linux-gnu`,
+        href: `${RELEASES}/cli-voice-aarch64-unknown-linux-gnu`,
       },
     ],
   },
@@ -64,7 +64,7 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: '.exe',
-        href: `${RELEASES}/cli-linguae-x86_64-pc-windows-msvc.exe`,
+        href: `${RELEASES}/cli-voice-x86_64-pc-windows-msvc.exe`,
       },
     ],
   },
@@ -75,7 +75,7 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: '.exe',
-        href: `${RELEASES}/cli-linguae-aarch64-pc-windows-msvc.exe`,
+        href: `${RELEASES}/cli-voice-aarch64-pc-windows-msvc.exe`,
       },
     ],
   },
@@ -83,7 +83,7 @@ const CLI: DownloadCell[] = [
 
 const Downloads: FC = () => (
   <DownloadsTemplate
-    title="Download Linguae"
+    title="Download OpenVoice"
     tagline="Command-line tool — language identification and transcription that run entirely on your machine."
     releaseUrl={RELEASE_PAGE}
     sections={[{ icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true }]}

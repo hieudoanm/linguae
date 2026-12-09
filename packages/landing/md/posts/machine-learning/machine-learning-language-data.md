@@ -1,10 +1,10 @@
 ---
 title: 'Curating Language Data'
 description:
-  'How linguae-data turns Tatoeba, WiLI-2018, and word lists into a clean
+  'How voice-data turns Tatoeba, WiLI-2018, and word lists into a clean
   329-class corpus — normalization, deduplication, conflict removal, and
   subsampling.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 4
 tags: ['machine-learning', 'data-science', 'datasets', 'rust', 'nlp']
@@ -13,8 +13,8 @@ tags: ['machine-learning', 'data-science', 'datasets', 'rust', 'nlp']
 # Curating Language Data
 
 A language-identification model is only as good as its corpus, and the corpus is
-where most of the engineering lives. `linguae-data` ingests three sources and
-`linguae-train`'s dataset stage turns them into a clean, leak-free,
+where most of the engineering lives. `voice-data` ingests three sources and
+`voice-train`'s dataset stage turns them into a clean, leak-free,
 class-balanced-enough training set.
 
 ## The three sources

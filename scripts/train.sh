@@ -7,9 +7,10 @@ set -euo pipefail
 # sign.pt + sign.onnx as run artifacts.
 # The dataset lives under packages/pipelines/data/sign/<dataset>.
 
-REPO="hieudoanm/linguae"
+REPO="hieudoanm/open.voice"
 WORKFLOW="train-models.yaml"
 
+JOB="all"
 DATASET="us"
 N_ESTIMATORS="200"
 TEST_SIZE="0.2"
@@ -31,6 +32,7 @@ Usage: train.sh [options]
 Dispatch the Train Models workflow on GitHub Actions.
 
 Options:
+  --job NAME          which job: all|sign|words|written|voice (default: all)
   --dataset NAME      image dataset under packages/pipelines/data/sign (default: us)
   --n-estimators N    RandomForest trees (default: 200)
   --test-size F       validation split fraction (default: 0.2)
@@ -45,6 +47,7 @@ EOF
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --job)           JOB="$2"; shift 2 ;;
     --dataset)       DATASET="$2"; shift 2 ;;
     --n-estimators)  N_ESTIMATORS="$2"; shift 2 ;;
     --test-size)     TEST_SIZE="$2"; shift 2 ;;
@@ -59,14 +62,16 @@ done
 command -v gh >/dev/null 2>&1 || die "gh CLI not found — https://cli.github.com"
 gh auth status >/dev/null 2>&1 || die "gh not authenticated — run: gh auth login"
 
+[[ "$JOB" =~ ^(all|sign|words|written|voice)$ ]] || die "--job must be one of: all sign words written voice"
 [[ "$DATASET" =~ ^[a-zA-Z0-9_-]+$ ]] || die "--dataset must be a simple directory name"
 
 log "dispatching $WORKFLOW on $REPO@$BRANCH"
-log "  dataset=$DATASET n-estimators=$N_ESTIMATORS test-size=$TEST_SIZE seed=$SEED"
+log "  job=$JOB dataset=$DATASET n-estimators=$N_ESTIMATORS test-size=$TEST_SIZE seed=$SEED"
 
 gh workflow run "$WORKFLOW" \
   --repo "$REPO" \
   --ref "$BRANCH" \
+  -f "job=$JOB" \
   -f "dataset=$DATASET" \
   -f "n-estimators=$N_ESTIMATORS" \
   -f "test-size=$TEST_SIZE" \

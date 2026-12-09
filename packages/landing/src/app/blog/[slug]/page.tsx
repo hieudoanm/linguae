@@ -21,20 +21,20 @@ export const generateMetadata = async ({
     title: post.title,
     description:
       post.description ||
-      `Read ${post.title} on the Linguae blog — language identification and machine learning in Rust.`,
+      `Read ${post.title} on the OpenVoice blog — language identification and machine learning in Rust.`,
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
       type: 'article',
       title: post.title,
       description: post.description,
       publishedTime: post.date,
-      authors: [post.author || 'Linguae Team'],
+      authors: [post.author || 'OpenVoice Team'],
       tags: post.tags,
     },
   };
 };
 
-const SITE_URL = 'https://hieudoanm.github.io/linguae';
+const SITE_URL = 'https://hieudoanm.github.io/open.voice';
 
 const BlogPostPage: FC<{ params: Promise<{ slug: string }> }> = async ({
   params,
@@ -54,10 +54,10 @@ const BlogPostPage: FC<{ params: Promise<{ slug: string }> }> = async ({
     '@type': 'Article',
     headline: post.title,
     description: post.description,
-    author: { '@type': 'Person', name: post.author || 'Linguae Team' },
+    author: { '@type': 'Person', name: post.author || 'OpenVoice Team' },
     datePublished: post.date,
     dateModified: post.date,
-    publisher: { '@type': 'Organization', name: 'Linguae' },
+    publisher: { '@type': 'Organization', name: 'OpenVoice' },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/blog/${post.slug}/`,

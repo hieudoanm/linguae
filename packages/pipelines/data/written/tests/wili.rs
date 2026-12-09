@@ -5,7 +5,7 @@ mod common;
 use std::fs;
 
 use common::Fixture;
-use linguae_data::{convert_wili, Error, WiliOptions};
+use voice_data::{Error, WiliOptions, convert_wili};
 
 #[test]
 fn converts_splits_in_order_and_reports_statistics() {

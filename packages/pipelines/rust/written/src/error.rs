@@ -47,7 +47,7 @@ pub enum Error {
     Plot(String),
 
     #[error(transparent)]
-    Core(#[from] linguae_core::Error),
+    Core(#[from] voice_core::Error),
 
     #[error(transparent)]
     Candle(#[from] candle_core::Error),

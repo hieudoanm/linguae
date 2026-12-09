@@ -4,7 +4,7 @@ description:
   'Count character trigrams per language, score held-out text by perplexity, and
   sample generations — a minimal LM that shows why small data gives bad text but
   useful probabilities.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 10
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -354,7 +354,8 @@ means the model is as surprised as if it faced `P` equally likely choices at
 every step. Lower is better; a uniform model over ~400 characters scores ~400.
 Our tiny models land far below that because character transitions are highly
 predictable (`q`→`u`, kana→kana, Arabic letter shapes), but far above a real LM
-— Linguae's char-CNN effectively learns a much richer conditional distribution.
+— OpenVoice's char-CNN effectively learns a much richer conditional
+distribution.
 
 The samples show the flip side: with only ~80 sentences the model memorised
 fragments (`fin` will produce plausible-looking letter salad, `jpn` short kana

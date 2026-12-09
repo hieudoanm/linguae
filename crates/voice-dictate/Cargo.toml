@@ -1,0 +1,18 @@
+[package]
+name = "voice-dictate"
+description = "Local dictation: microphone capture, whisper transcription, and SQLite history/dictionary/settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "dictate"
+
+[dependencies]
+ffmpeg = { path = "../voice-ffmpeg", package = "voice-ffmpeg" }
+models = { path = "../voice-models", package = "voice-models" }
+whisper = { path = "../voice-whisper", package = "voice-whisper" }
+dirs.workspace = true
+rusqlite.workspace = true

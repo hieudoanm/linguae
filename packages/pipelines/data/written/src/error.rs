@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-/// Errors raised while preparing the Linguae datasets.
+/// Errors raised while preparing the Voice datasets.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error("could not read {}: {source}", path.display())]
@@ -34,7 +34,7 @@ pub enum Error {
     InvalidArgument(String),
 
     #[error(
-        "could not locate packages/pipelines/data/written/datasets; run from the repository or set LINGUAE_DATA_DIR"
+        "could not locate packages/pipelines/data/written/datasets; run from the repository or set VOICE_DATA_DIR"
     )]
     DataRootNotFound,
 }

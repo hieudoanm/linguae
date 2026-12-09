@@ -1,7 +1,7 @@
 ---
 title: 'Why a Character-Level CNN'
-description: 'How Linguae\'s CharCNN turns raw characters into a 329-way language prediction — embeddings, parallel convolutions, masked pooling, and length embeddings.'
-author: 'Linguae Team'
+description: 'How OpenVoice\'s CharCNN turns raw characters into a 329-way language prediction — embeddings, parallel convolutions, masked pooling, and length embeddings.'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 2
 tags: ['machine-learning', 'cnn', 'rust', 'candle', 'architecture']
@@ -9,7 +9,7 @@ tags: ['machine-learning', 'cnn', 'rust', 'candle', 'architecture']
 
 # Why a Character-Level CNN
 
-The first design decision in Linguae was the input representation. Word-level
+The first design decision in OpenVoice was the input representation. Word-level
 models need a vocabulary per language — hundreds of thousands of tokens for 329
 languages, most of them rare. Character-level models sidestep that tentirely:
 the vocabulary is just the set of characters that appear in the training data.
@@ -20,7 +20,7 @@ the vocabulary is just the set of characters that appear in the training data.
 text → NFC normalize → collapse whitespace → char ids → CharCNN → logits[329]
 ```
 
-`linguae-core` implements `CharCNN` on top of Candle tensors. The shipped
+`voice-core` implements `CharCNN` on top of Candle tensors. The shipped
 `config.json` describes the exact architecture:
 
 | Component           | Value                                   |
@@ -71,5 +71,5 @@ The cost is capacity: the model must learn morphology from scratch, which is why
 the training set is millions of rows rather than thousands.
 
 > Next: [The Candle training loop](/blog/machine-learning-training-loop/) — how
-> `linguae-train` turns these tensors into a 58%-accurate 329-way classifier on
+> `voice-train` turns these tensors into a 58%-accurate 329-way classifier on
 > CPU.

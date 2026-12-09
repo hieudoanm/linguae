@@ -72,60 +72,60 @@ pub struct Config {
 impl Config {
     /// Build the configuration from environment variables and discovered paths.
     pub fn from_env() -> Result<Self> {
-        let train_root = env_path("LINGUAE_TRAIN_ROOT")
-            .or_else(|| env_path("LINGUAE_PACKAGE_ROOT"))
+        let train_root = env_path("VOICE_TRAIN_ROOT")
+            .or_else(|| env_path("VOICE_PACKAGE_ROOT"))
             .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")));
-        let data_root = discover_data_root(env_path("LINGUAE_DATA_DIR").as_deref())?;
-        let dataset_path = env_path("LINGUAE_DATASET_PATH");
+        let data_root = discover_data_root(env_path("VOICE_DATA_DIR").as_deref())?;
+        let dataset_path = env_path("VOICE_DATASET_PATH");
         let sources = build_sources(&data_root, dataset_path.as_deref());
 
         let config = Self {
             sources,
-            min_examples_per_language: env_usize("LINGUAE_MIN_EXAMPLES_PER_LANGUAGE", 100),
+            min_examples_per_language: env_usize("VOICE_MIN_EXAMPLES_PER_LANGUAGE", 100),
             max_rows_per_language_per_source: env_usize(
-                "LINGUAE_MAX_ROWS_PER_LANGUAGE_PER_SOURCE",
+                "VOICE_MAX_ROWS_PER_LANGUAGE_PER_SOURCE",
                 1000,
             ),
-            max_words_per_language: env_usize("LINGUAE_MAX_WORDS_PER_LANGUAGE", 100_000),
-            max_rows_per_language: env_usize("LINGUAE_MAX_ROWS_PER_LANGUAGE", 0),
-            max_rows: env_usize_opt("LINGUAE_MAX_ROWS"),
-            processed_dir: env_path("LINGUAE_PROCESSED_DIR")
+            max_words_per_language: env_usize("VOICE_MAX_WORDS_PER_LANGUAGE", 100_000),
+            max_rows_per_language: env_usize("VOICE_MAX_ROWS_PER_LANGUAGE", 0),
+            max_rows: env_usize_opt("VOICE_MAX_ROWS"),
+            processed_dir: env_path("VOICE_PROCESSED_DIR")
                 .unwrap_or_else(|| data_root.join("processed")),
-            plots_dir: env_path("LINGUAE_PLOTS_DIR")
+            plots_dir: env_path("VOICE_PLOTS_DIR")
                 .unwrap_or_else(|| train_root.join("artifacts").join("images")),
-            artifact_dir: env_path("LINGUAE_ARTIFACT_DIR")
-                .unwrap_or_else(|| train_root.join("artifacts").join("linguae")),
-            train_fraction: env_f64("LINGUAE_TRAIN_FRACTION", 0.8),
-            val_fraction: env_f64("LINGUAE_VAL_FRACTION", 0.1),
-            test_fraction: env_f64("LINGUAE_TEST_FRACTION", 0.1),
+            artifact_dir: env_path("VOICE_ARTIFACT_DIR")
+                .unwrap_or_else(|| train_root.join("artifacts").join("voice")),
+            train_fraction: env_f64("VOICE_TRAIN_FRACTION", 0.8),
+            val_fraction: env_f64("VOICE_VAL_FRACTION", 0.1),
+            test_fraction: env_f64("VOICE_TEST_FRACTION", 0.1),
             max_length: env_usize(
-                "LINGUAE_MAX_SEQUENCE_LENGTH",
-                env_usize("LINGUAE_MAX_LENGTH", 256),
+                "VOICE_MAX_SEQUENCE_LENGTH",
+                env_usize("VOICE_MAX_LENGTH", 256),
             ),
-            embedding_dim: env_usize("LINGUAE_EMBEDDING_DIM", 32),
-            num_filters: env_usize_list("LINGUAE_NUM_FILTERS", &[128, 128, 128]),
-            kernel_sizes: env_usize_list("LINGUAE_KERNEL_SIZES", &[3, 5, 7]),
-            dropout: env_f64("LINGUAE_DROPOUT", 0.3) as f32,
-            batch_size: env_usize("LINGUAE_BATCH_SIZE", 256),
-            length_bucketing: env_bool("LINGUAE_LENGTH_BUCKETING", true),
-            dynamic_padding: env_bool("LINGUAE_DYNAMIC_PADDING", true),
-            length_embedding: env_bool("LINGUAE_LENGTH_EMBEDDING", true),
-            mean_pooling: env_bool("LINGUAE_MEAN_POOLING", true),
+            embedding_dim: env_usize("VOICE_EMBEDDING_DIM", 32),
+            num_filters: env_usize_list("VOICE_NUM_FILTERS", &[128, 128, 128]),
+            kernel_sizes: env_usize_list("VOICE_KERNEL_SIZES", &[3, 5, 7]),
+            dropout: env_f64("VOICE_DROPOUT", 0.3) as f32,
+            batch_size: env_usize("VOICE_BATCH_SIZE", 256),
+            length_bucketing: env_bool("VOICE_LENGTH_BUCKETING", true),
+            dynamic_padding: env_bool("VOICE_DYNAMIC_PADDING", true),
+            length_embedding: env_bool("VOICE_LENGTH_EMBEDDING", true),
+            mean_pooling: env_bool("VOICE_MEAN_POOLING", true),
             length_bucket_boundaries: env_usize_list(
-                "LINGUAE_LENGTH_BUCKET_BOUNDARIES",
+                "VOICE_LENGTH_BUCKET_BOUNDARIES",
                 &[16, 32, 64, 128, 256],
             ),
-            epochs: env_usize("LINGUAE_EPOCHS", 10),
-            learning_rate: env_f64("LINGUAE_LEARNING_RATE", 1e-3),
-            weight_decay: env_f64("LINGUAE_WEIGHT_DECAY", 1e-4),
-            grad_clip_norm: env_f64("LINGUAE_GRAD_CLIP_NORM", 5.0),
-            early_stopping_patience: env_usize("LINGUAE_EARLY_STOPPING_PATIENCE", 2),
-            max_misclassified_examples: env_usize("LINGUAE_MAX_MISCLASSIFIED_EXAMPLES", 2000),
-            model_version: env_string("LINGUAE_MODEL_VERSION", "1.0.0"),
-            seed: env_u64("LINGUAE_SEED", 42),
-            device: env_string("LINGUAE_DEVICE", "auto"),
-            progress_every: env_usize("LINGUAE_PROGRESS_EVERY", 200).max(1),
-            plots: !env_bool("LINGUAE_NO_PLOTS", false),
+            epochs: env_usize("VOICE_EPOCHS", 10),
+            learning_rate: env_f64("VOICE_LEARNING_RATE", 1e-3),
+            weight_decay: env_f64("VOICE_WEIGHT_DECAY", 1e-4),
+            grad_clip_norm: env_f64("VOICE_GRAD_CLIP_NORM", 5.0),
+            early_stopping_patience: env_usize("VOICE_EARLY_STOPPING_PATIENCE", 2),
+            max_misclassified_examples: env_usize("VOICE_MAX_MISCLASSIFIED_EXAMPLES", 2000),
+            model_version: env_string("VOICE_MODEL_VERSION", "1.0.0"),
+            seed: env_u64("VOICE_SEED", 42),
+            device: env_string("VOICE_DEVICE", "auto"),
+            progress_every: env_usize("VOICE_PROGRESS_EVERY", 200).max(1),
+            plots: !env_bool("VOICE_NO_PLOTS", false),
         };
         config.validate()?;
         Ok(config)
@@ -225,7 +225,7 @@ pub fn discover_data_root(explicit: Option<&Path>) -> Result<PathBuf> {
             return Ok(path);
         }
         return Err(Error::Config(format!(
-            "LINGUAE_DATA_DIR={} is not a Linguae data directory",
+            "VOICE_DATA_DIR={} is not a Voice data directory",
             path.display()
         )));
     }
@@ -252,7 +252,7 @@ pub fn discover_data_root(explicit: Option<&Path>) -> Result<PathBuf> {
                     .join("pipelines")
                     .join("data")
                     .join("datasets"),
-                ancestor.join("crates").join("linguae-data").join("data"),
+                ancestor.join("crates").join("voice-data").join("data"),
                 ancestor.join("data"),
                 ancestor.to_path_buf(),
             ] {
@@ -264,7 +264,7 @@ pub fn discover_data_root(explicit: Option<&Path>) -> Result<PathBuf> {
     }
 
     Err(Error::NotFound(
-        "packages/pipelines/data/written/datasets; set LINGUAE_DATA_DIR to override".into(),
+        "packages/pipelines/data/written/datasets; set VOICE_DATA_DIR to override".into(),
     ))
 }
 
@@ -286,10 +286,10 @@ fn build_sources(data_root: &Path, dataset_path: Option<&Path>) -> Vec<SourceCon
     }
 
     let mut sources = Vec::new();
-    if !env_bool("LINGUAE_DISABLE_WILI", false) {
+    if !env_bool("VOICE_DISABLE_WILI", false) {
         sources.push(SourceConfig {
             name: "wili-2018".into(),
-            path: env_path("LINGUAE_WILI_CSV")
+            path: env_path("VOICE_WILI_CSV")
                 .unwrap_or_else(|| data_root.join("csv").join("wili-2018.csv")),
             text_column: "text".into(),
             label_column: "language".into(),
@@ -298,10 +298,10 @@ fn build_sources(data_root: &Path, dataset_path: Option<&Path>) -> Vec<SourceCon
             role: "long".into(),
         });
     }
-    if !env_bool("LINGUAE_DISABLE_TATOEBA", false) {
+    if !env_bool("VOICE_DISABLE_TATOEBA", false) {
         sources.push(SourceConfig {
             name: "tatoeba".into(),
-            path: env_path("LINGUAE_TATOEBA_TSV")
+            path: env_path("VOICE_TATOEBA_TSV")
                 .unwrap_or_else(|| data_root.join("csv").join("tatoeba.tsv")),
             text_column: "text".into(),
             label_column: "language".into(),
@@ -310,8 +310,8 @@ fn build_sources(data_root: &Path, dataset_path: Option<&Path>) -> Vec<SourceCon
             role: "short".into(),
         });
     }
-    if !env_bool("LINGUAE_DISABLE_WILI_WORDS", false) {
-        let path = env_path("LINGUAE_WILI_WORDS_CSV")
+    if !env_bool("VOICE_DISABLE_WILI_WORDS", false) {
+        let path = env_path("VOICE_WILI_WORDS_CSV")
             .unwrap_or_else(|| data_root.join("csv").join("wili-2018-words.csv"));
         if path.is_file() {
             sources.push(SourceConfig {
@@ -421,9 +421,11 @@ mod tests {
     #[test]
     fn rejects_even_kernels() {
         let root = temp_data_root();
-        std::env::set_var("LINGUAE_DATA_DIR", root.path());
+        // SAFETY: test-only, single-threaded env mutation before any threads spawn.
+        unsafe { std::env::set_var("VOICE_DATA_DIR", root.path()) };
         let mut config = Config::from_env().unwrap();
-        std::env::remove_var("LINGUAE_DATA_DIR");
+        // SAFETY: see above.
+        unsafe { std::env::remove_var("VOICE_DATA_DIR") };
         config.kernel_sizes = vec![2, 4];
         assert!(config.validate().is_err());
     }

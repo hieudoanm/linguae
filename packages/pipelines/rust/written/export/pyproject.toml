@@ -1,7 +1,7 @@
 [project]
-name = "linguae-model-export"
+name = "voice-model-export"
 version = "0.0.1"
-description = "Export the linguae CharCNN artifact to self-contained model files"
+description = "Export the voice CharCNN artifact to self-contained model files"
 readme = "README.md"
 authors = [
     { name = "HIEU DOAN", email = "49260251+hieudoanm@users.noreply.github.com" }

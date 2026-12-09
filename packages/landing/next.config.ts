@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
 
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under //linguae/
-  basePath: NODE_ENV === 'production' ? '/linguae' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/linguae' : '',
+  // GitHub Pages project site lives under //open.voice/
+  basePath: NODE_ENV === 'production' ? '/open.voice' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/open.voice' : '',
   images: { unoptimized: true },
 };
 

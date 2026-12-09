@@ -3,7 +3,7 @@ title: 'Where does the verb live? Word-order statistics'
 description:
   'Verb-lexicon position probes over 8 languages: V2 German, SVO English, and
   the honest noise floor of syntax-from-surface-stats.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 23
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

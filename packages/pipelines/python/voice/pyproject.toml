@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-tts"
+version = "0.1.0"
+description = "CPU-first neural TTS / voice-cloning pipeline for the Jarvis dataset"
+readme = "README.md"
+requires-python = "==3.15.2"
+license = { text = "MIT" }
+dependencies = [
+    "torch==2.15.0",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "soundfile==0.14.0",
+    "pyarrow==26.0.1",
+    "pyyaml==6.0.4",
+    "safetensors==0.8.0",
+]
+
+[project.optional-dependencies]
+onnx = ["onnx==1.22.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[project.scripts]
+voice-tts = "voice_tts.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

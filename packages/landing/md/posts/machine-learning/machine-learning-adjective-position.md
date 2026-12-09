@@ -4,7 +4,7 @@ description:
   'Token-position voting on real translation pairs: German uniformly
   pre-nominal, Spanish mostly post but comparatives flip, French genuinely
   splits — méchant lapin vs lapin diabolique.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 28
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -255,6 +255,6 @@ The numbers confirm the textbook description — with a French twist:
 
 This is why a fixed "adjective position" feature fails cross-lingually: the same
 syntactic slot is filled by different word classes in different languages. For
-`linguae`, the lesson is feature-level — a bag-of-words model can't see position
+`voice`, the lesson is feature-level — a bag-of-words model can't see position
 at all, which is part of why word order has to be handled by sequence models (or
 by char n-grams that accidentally encode local order).

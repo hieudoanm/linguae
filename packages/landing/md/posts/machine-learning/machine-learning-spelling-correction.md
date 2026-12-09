@@ -4,7 +4,7 @@ description:
   'Damerau-Levenshtein distance over a 300-word vocabulary: 15/17 typos
   recovered, and the two misses show exactly why dictionaries and language
   models exist.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 15
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

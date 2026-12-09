@@ -52,5 +52,5 @@ cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
 ## Validation
 
 `cargo test`, `cargo clippy --all-targets -- -D warnings`, and
-`cargo fmt --check` all clean — this is covered by the linguae
+`cargo fmt --check` all clean — this is covered by the voice
 `cli-quality` CI job (`cargo test --workspace`).

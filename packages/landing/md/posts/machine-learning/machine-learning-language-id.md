@@ -4,7 +4,7 @@ description:
   'Train a multinomial naive Bayes classifier on character 1-3-grams over 20
   Tatoeba languages — the pre-deep-learning approach to language ID, in pure
   Rust.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 9
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -12,7 +12,7 @@ tags: ['machine-learning', 'rust', 'notebook', 'nlp']
 
 # Identifying languages with character n-grams
 
-Before Linguae's character-level CNN, language identification was a solved
+Before OpenVoice's character-level CNN, language identification was a solved
 gradient-boosted-trees problem over **character n-gram counts** — the approach
 behind libraries like `whatlang` and `lingua`. The intuition is disarmingly
 simple: every language has a _signature_ made of short character sequences.
@@ -369,8 +369,8 @@ Two honest caveats:
 - **Tiny data.** 10 sentences per language is a toy; production `whatlang`
   models train on millions of sentences and n-grams up to 5.
 - **The sample is clean.** Real web text is noisy — mixed languages,
-  transliteration, emoji — which is why Linguae moved to a learned char-CNN with
-  a 13k-character vocabulary rather than a fixed n-gram table.
+  transliteration, emoji — which is why OpenVoice moved to a learned char-CNN
+  with a 13k-character vocabulary rather than a fixed n-gram table.
 
 But the n-gram signature idea survives inside the CNN: early conv layers with
 kernel sizes 3/5/7 are learning exactly these short character patterns, just

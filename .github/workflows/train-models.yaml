@@ -3,6 +3,11 @@ name: Train Models
 on:
   workflow_dispatch:
     inputs:
+      job:
+        description: 'Which job to run'
+        type: choice
+        options: [all, sign, words, written, voice]
+        default: 'all'
       dataset:
         description: 'Dataset under packages/pipelines/data/sign (e.g. us)'
         default: 'us'
@@ -21,6 +26,9 @@ on:
       words-workers:
         description: 'Parallel WordsAPI fetches'
         default: '8'
+      voice-steps:
+        description: 'Voice TTS training steps (CPU)'
+        default: '500'
 
 permissions:
   contents: read
@@ -32,6 +40,7 @@ concurrency:
 jobs:
   sign:
     name: Sign - Train & Export
+    if: ${{ inputs.job == 'all' || inputs.job == 'sign' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -86,6 +95,7 @@ jobs:
 
   words:
     name: Words - WordsAPI to docslite
+    if: ${{ inputs.job == 'all' || inputs.job == 'words' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     defaults:
@@ -130,6 +140,7 @@ jobs:
 
   written:
     name: Written - Datasets & Train
+    if: ${{ inputs.job == 'all' || inputs.job == 'written' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -151,18 +162,74 @@ jobs:
         run: packages/pipelines/data/written/fetch.sh
 
       - name: Build training CSVs
-        run: cargo run --release -p linguae-data -- all
+        run: cargo run --release -p voice-data -- all
 
       - name: Train (PyTorch)
         working-directory: packages/pipelines/python/written
         run: |
           uv sync --extra dev
-          uv run linguae-train-py train
+          uv run voice-train-py train
 
       - name: Upload model artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
           name: written-models
           path: packages/pipelines/python/written/models
+          retention-days: 7
+          overwrite: true
+
+  voice:
+    name: Voice - Jarvis TTS (CPU)
+    if: ${{ inputs.job == 'all' || inputs.job == 'voice' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Download Jarvis dataset
+        working-directory: packages/pipelines/data/voice
+        run: |
+          uv sync
+          uv run voice-fetch
+
+      - name: Validate dataset
+        working-directory: packages/pipelines/python/voice
+        run: |
+          uv sync --extra dev
+          uv run voice-tts data validate
+
+      - name: Train (CPU)
+        working-directory: packages/pipelines/python/voice
+        run: uv run voice-tts train --steps "${{ inputs.voice-steps || '500' }}"
+
+      - name: Evaluate
+        working-directory: packages/pipelines/python/voice
+        run: uv run voice-tts evaluate --checkpoint checkpoints/best.pt
+
+      - name: Synthesize sample
+        working-directory: packages/pipelines/python/voice
+        run: >
+          uv run voice-tts synthesize --checkpoint checkpoints/best.pt
+          --text "Hello, this is a test of the voice pipeline."
+          --output outputs/sample.wav
+
+      - name: Export
+        working-directory: packages/pipelines/python/voice
+        run: uv run voice-tts export --checkpoint checkpoints/best.pt --out exports
+
+      - name: Upload voice model artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: voice-tts-models
+          path: |
+            packages/pipelines/python/voice/checkpoints
+            packages/pipelines/python/voice/exports
+            packages/pipelines/python/voice/outputs/eval
           retention-days: 7
           overwrite: true

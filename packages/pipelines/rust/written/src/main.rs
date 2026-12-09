@@ -4,23 +4,23 @@ use candle_core::Device;
 use clap::{Args, Parser, Subcommand};
 use log::{info, warn};
 
-use linguae_train::config::Config;
-use linguae_train::data::EncodedSplit;
-use linguae_train::dataset::{clean_records, dataset_stats, split_records, Split};
-use linguae_train::error::{Error, Result};
-use linguae_train::export::{
-    evaluate, prepare_artifact_dir, write_artifact, write_label_mapping, ArtifactReport,
+use voice_train::config::Config;
+use voice_train::data::EncodedSplit;
+use voice_train::dataset::{Split, clean_records, dataset_stats, split_records};
+use voice_train::error::{Error, Result};
+use voice_train::export::{
+    ArtifactReport, evaluate, prepare_artifact_dir, write_artifact, write_label_mapping,
 };
-use linguae_train::model::{CharCnn, ModelConfig};
-use linguae_train::source::{load_sources, Record};
-use linguae_train::train::{predict, predict_probabilities, select_device, train};
-use linguae_train::vocab::Vocabulary;
+use voice_train::model::{CharCnn, ModelConfig};
+use voice_train::source::{Record, load_sources};
+use voice_train::train::{predict, predict_probabilities, select_device, train};
+use voice_train::vocab::Vocabulary;
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "linguae-train",
+    name = "voice-train",
     version,
-    about = "Train, evaluate and export the Linguae language detector"
+    about = "Train, evaluate and export the Voice language detector"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -111,7 +111,7 @@ fn run() -> Result<()> {
     {
         Command::Train(args) => run_train(args),
         Command::Convert(args) => {
-            linguae_train::convert::convert_artifact(
+            voice_train::convert::convert_artifact(
                 &args.source,
                 &args.destination,
                 args.overwrite,
@@ -120,8 +120,8 @@ fn run() -> Result<()> {
             Ok(())
         }
         Command::Verify(args) => {
-            let directory = linguae_core::resolve(args.artifact.as_deref())?;
-            linguae_train::verify::verify_artifact(&directory, &args.device, &args.texts)
+            let directory = voice_core::resolve(args.artifact.as_deref())?;
+            voice_train::verify::verify_artifact(&directory, &args.device, &args.texts)
         }
     }
 }
@@ -296,7 +296,7 @@ fn run_train(args: TrainArgs) -> Result<()> {
         unknown_character_rate,
     };
 
-    linguae_train::plots::write_all(
+    voice_train::plots::write_all(
         &config,
         &records,
         &train_result.history,

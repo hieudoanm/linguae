@@ -5,9 +5,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 echo "Building CLI..."
-cargo build --release -p linguae
+cargo build --release -p voice
 
-BIN="$ROOT/target/release/linguae"
+BIN="$ROOT/target/release/voice"
 
 echo
 echo "Running against examples/examples.txt"

@@ -1,6 +1,6 @@
 [package]
-name = "linguae-data"
-description = "Data preparation pipeline for the Linguae language detector"
+name = "voice-data"
+description = "Data preparation pipeline for the Voice language detector"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,7 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "linguae-data"
+name = "voice-data"
 path = "src/main.rs"
 
 [dependencies]

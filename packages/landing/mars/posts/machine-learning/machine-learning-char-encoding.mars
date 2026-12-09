@@ -8,7 +8,7 @@
     {
       "id": "cell-1",
       "cell_type": "markdown",
-      "source": "# From characters to tensors\n\nLinguae's model is a character-level CNN: it never sees words, only\ncharacters. The shipped artifact's `config.json` tells the story:\n\n- **Vocabulary:** 13,093 entries — every character observed in training,\n  plus `<pad>` (index 0) and `<unk>` (index 1).\n- **`max_length`:** 256 characters; longer inputs are truncated, shorter\n  ones right-padded.\n- **Normalisation:** NFC + whitespace collapse; `lowercase` is **off**.\n- **CNN:** three conv branches with kernel sizes 3, 5, and 7 — roughly\n  trigram, 5-gram, and 7-gram character windows.\n\nThis notebook reproduces the preprocessing on the same embedded Tatoeba\nsample and inspects the character statistics that make the approach work.",
+      "source": "# From characters to tensors\n\nVoice's model is a character-level CNN: it never sees words, only\ncharacters. The shipped artifact's `config.json` tells the story:\n\n- **Vocabulary:** 13,093 entries — every character observed in training,\n  plus `<pad>` (index 0) and `<unk>` (index 1).\n- **`max_length`:** 256 characters; longer inputs are truncated, shorter\n  ones right-padded.\n- **Normalisation:** NFC + whitespace collapse; `lowercase` is **off**.\n- **CNN:** three conv branches with kernel sizes 3, 5, and 7 — roughly\n  trigram, 5-gram, and 7-gram character windows.\n\nThis notebook reproduces the preprocessing on the same embedded Tatoeba\nsample and inspects the character statistics that make the approach work.",
       "metadata": {},
       "outputs": []
     },
