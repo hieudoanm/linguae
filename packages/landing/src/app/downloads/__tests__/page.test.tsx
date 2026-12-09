@@ -4,7 +4,7 @@ import Downloads, { metadata } from '../page';
 
 const html = renderToStaticMarkup(<Downloads />);
 const RELEASES =
-  'https://github.com/hieudoanm/linguae/releases/latest/download';
+  'https://github.com/hieudoanm/open.voice/releases/latest/download';
 
 describe('downloads page', () => {
   it('exports downloads metadata', () => {
@@ -14,7 +14,7 @@ describe('downloads page', () => {
 
   it('renders the intro with a link to the latest release', () => {
     expect(html).toContain(
-      'https://github.com/hieudoanm/linguae/releases/latest'
+      'https://github.com/hieudoanm/open.voice/releases/latest'
     );
     expect(html).toContain('latest release');
   });
@@ -31,14 +31,10 @@ describe('downloads page', () => {
   });
 
   it('links every release asset', () => {
-    expect(html).toContain(`${RELEASES}/cli-linguae-aarch64-apple-darwin`);
-    expect(html).toContain(`${RELEASES}/cli-linguae-x86_64-apple-darwin`);
-    expect(html).toContain(
-      `${RELEASES}/cli-linguae-x86_64-pc-windows-msvc.exe`
-    );
-    expect(html).toContain(
-      `${RELEASES}/cli-linguae-aarch64-pc-windows-msvc.exe`
-    );
-    expect(html).toContain(`${RELEASES}/cli-linguae-x86_64-unknown-linux-gnu`);
+    expect(html).toContain(`${RELEASES}/cli-voice-aarch64-apple-darwin`);
+    expect(html).toContain(`${RELEASES}/cli-voice-x86_64-apple-darwin`);
+    expect(html).toContain(`${RELEASES}/cli-voice-x86_64-pc-windows-msvc.exe`);
+    expect(html).toContain(`${RELEASES}/cli-voice-aarch64-pc-windows-msvc.exe`);
+    expect(html).toContain(`${RELEASES}/cli-voice-x86_64-unknown-linux-gnu`);
   });
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — Install the linguae CLI from the latest GitHub release, or
+# install.sh — Install the voice CLI from the latest GitHub release, or
 # build from source if no prebuilt binary is published.
 #
 # Usage:
@@ -8,10 +8,10 @@
 #   INSTALL_DIR=/usr/local/bin ./scripts/install.sh
 set -euo pipefail
 
-REPO="hieudoanm/linguae"
+REPO="hieudoanm/open.voice"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 
-echo "Installing linguae..."
+echo "Installing voice..."
 
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
 ARCH="$(uname -m | tr '[:upper:]' '[:lower:]')"
@@ -26,17 +26,17 @@ case "$OS" in
     *)      TRIPLE="${ARCH}-pc-windows-msvc" ;;
 esac
 
-BINARY_URL="https://github.com/${REPO}/releases/latest/download/cli-linguae-${TRIPLE}"
+BINARY_URL="https://github.com/${REPO}/releases/latest/download/cli-voice-${TRIPLE}"
 [[ "$OS" != "linux" && "$OS" != "darwin" ]] && BINARY_URL="${BINARY_URL}.exe"
 
 if command -v curl >/dev/null 2>&1; then
-    if curl -fsSL "$BINARY_URL" -o /tmp/linguae 2>/dev/null; then
-        chmod +x /tmp/linguae
+    if curl -fsSL "$BINARY_URL" -o /tmp/voice 2>/dev/null; then
+        chmod +x /tmp/voice
         mkdir -p "$INSTALL_DIR"
-        install -m 0755 /tmp/linguae "$INSTALL_DIR/linguae"
-        rm -f /tmp/linguae
-        echo "linguae installed to ${INSTALL_DIR}/linguae"
-        "$INSTALL_DIR/linguae" --help >/dev/null
+        install -m 0755 /tmp/voice "$INSTALL_DIR/voice"
+        rm -f /tmp/voice
+        echo "voice installed to ${INSTALL_DIR}/voice"
+        "$INSTALL_DIR/voice" --help >/dev/null
         exit 0
     fi
 fi
@@ -49,10 +49,10 @@ fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 cd "$TMP_DIR"
-git clone --depth 1 "https://github.com/${REPO}.git" linguae
-cd linguae/crates
-cargo build --release -p linguae
+git clone --depth 1 "https://github.com/${REPO}.git" voice
+cd voice/crates
+cargo build --release -p voice
 mkdir -p "$INSTALL_DIR"
-install -m 0755 target/release/linguae "$INSTALL_DIR/linguae"
-echo "linguae installed to ${INSTALL_DIR}/linguae"
-"$INSTALL_DIR/linguae" --help >/dev/null
+install -m 0755 target/release/voice "$INSTALL_DIR/voice"
+echo "voice installed to ${INSTALL_DIR}/voice"
+"$INSTALL_DIR/voice" --help >/dev/null

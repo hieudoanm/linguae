@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 const series = [
   {
     slug: 'machine-learning',
-    title: 'Machine Learning with Linguae',
+    title: 'Machine Learning with OpenVoice',
     description:
-      'A deep dive into the character-level CNN at the heart of Linguae: architecture, Candle training loop, dataset curation, evaluation, and the artifact format.',
+      'A deep dive into the character-level CNN at the heart of OpenVoice: architecture, Candle training loop, dataset curation, evaluation, and the artifact format.',
     posts: [
-      'machine-learning-linguae',
+      'machine-learning-voice',
       'machine-learning-char-cnn',
       'machine-learning-training-loop',
       'machine-learning-language-data',

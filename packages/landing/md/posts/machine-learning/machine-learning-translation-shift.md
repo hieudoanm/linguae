@@ -4,7 +4,7 @@ description:
   'Word-count vs character-count ratios across eng→spa/deu/fra pairs reveal
   pro-drop, compounding, and the morphological budget every translation
   negotiates.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 21
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

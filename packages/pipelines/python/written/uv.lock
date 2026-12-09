@@ -208,7 +208,7 @@ wheels = [
 ]
 
 [[package]]
-name = "linguae-train-py"
+name = "voice-train-py"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

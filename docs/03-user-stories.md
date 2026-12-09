@@ -1,6 +1,6 @@
 # 03 — User Stories
 
-- **As a developer**, I want `linguae "some text"` to print the detected
+- **As a developer**, I want `voice "some text"` to print the detected
   language offline. _Acceptance:_ CLI outputs a single language label.
 - **As a privacy-conscious user**, I want detection with zero network
   calls. _Acceptance:_ inference path has no sockets.

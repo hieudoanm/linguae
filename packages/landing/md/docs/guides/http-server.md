@@ -1,18 +1,18 @@
 # HTTP server
 
-`linguae serve` starts a small HTTP/1.1 server that exposes the same detector as
+`voice serve` starts a small HTTP/1.1 server that exposes the same detector as
 the CLI — no extra dependencies, the model is embedded in the binary.
 
 ## Run
 
 ```bash
-linguae serve                          # http://127.0.0.1:8080
-linguae serve --addr 0.0.0.0:9000      # custom bind address
-linguae serve --token s3cret           # require Authorization: Bearer s3cret
+voice serve                          # http://127.0.0.1:8080
+voice serve --addr 0.0.0.0:9000      # custom bind address
+voice serve --token s3cret           # require Authorization: Bearer s3cret
 ```
 
-The token can also come from `LINGUAE_SERVE_TOKEN`. Artifact selection uses the
-same rules as the CLI (`--artifact` / `LINGUAE_ARTIFACT_DIR`, then the embedded
+The token can also come from `VOICE_SERVE_TOKEN`. Artifact selection uses the
+same rules as the CLI (`--artifact` / `VOICE_ARTIFACT_DIR`, then the embedded
 model).
 
 ## Endpoints
@@ -34,4 +34,4 @@ curl -X POST http://127.0.0.1:8080/api/detect \
 ```
 
 `GET /openapi` returns the full OpenAPI document; `top_k` alternatives per
-response are configured with `linguae serve --top-k N` (default 3).
+response are configured with `voice serve --top-k N` (default 3).

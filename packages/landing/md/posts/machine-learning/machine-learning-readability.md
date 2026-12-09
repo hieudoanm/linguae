@@ -1,7 +1,7 @@
 ---
 title: 'Which language's sentences are hardest?'
 description: 'A language-agnostic difficulty index from corpus statistics ranks 19 Tatoeba languages — Finnish tops the chart on agglutinative density while Japanese exposes the tokenizer's limits.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 27
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -346,5 +346,5 @@ property of a text-in-a-language-for-a-reader**. Flesch works for English
 because it was calibrated on English readers. Our index works as a _relative_
 complexity measure across orthographies, but any real deployment needs
 per-language syllable dictionaries, morphological parsers, and reader models —
-which is exactly why `linguae` ships a char-level model: it sidesteps the need
-to tokenize "correctly" at all.
+which is exactly why `voice` ships a char-level model: it sidesteps the need to
+tokenize "correctly" at all.

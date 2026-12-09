@@ -3,9 +3,9 @@
 import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
-export const THEME_STORAGE_KEY = 'linguae-theme';
-export const LIGHT_THEME = 'linguae-light';
-export const DARK_THEME = 'linguae-dark';
+export const THEME_STORAGE_KEY = 'voice-theme';
+export const LIGHT_THEME = 'voice-light';
+export const DARK_THEME = 'voice-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;

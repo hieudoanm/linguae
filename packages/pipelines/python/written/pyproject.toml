@@ -3,9 +3,9 @@ requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "linguae-train-py"
+name = "voice-train-py"
 version = "0.1.0"
-description = "Python training pipeline for the Linguae character-level language detector"
+description = "Python training pipeline for the Voice character-level language detector"
 readme = "README.md"
 requires-python = "==3.15.2"
 license = { text = "MIT" }
@@ -20,7 +20,7 @@ dependencies = [
 dev = ["pytest==9.2.0", "ruff==0.17.6"]
 
 [project.scripts]
-linguae-train-py = "linguae_train.__main__:main"
+voice-train-py = "voice_train.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

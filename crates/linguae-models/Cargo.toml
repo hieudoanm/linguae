@@ -1,7 +1,0 @@
-[package]
-name = "linguae-models"
-version.workspace = true
-edition.workspace = true
-
-[lib]
-name = "models"

@@ -3,14 +3,14 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use log::info;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::error::{Error, Result};
 
 const SKIP_FILES: [&str; 4] = [
     "model.pt",
-    "linguae_inference.py",
+    "voice_inference.py",
     "example_inference.py",
     "__pycache__",
 ];
@@ -87,10 +87,7 @@ fn rewrite_config(destination: &Path) -> Result<()> {
     let mut config: Value = read_json(&path)?;
     if let Some(object) = config.as_object_mut() {
         object.insert("framework".into(), json!("candle"));
-        object.insert(
-            "artifact_schema".into(),
-            json!("linguae.language-detector/2"),
-        );
+        object.insert("artifact_schema".into(), json!("voice.language-detector/2"));
         object.insert("weights".into(), json!("model.safetensors"));
         object.remove("torch_version");
     }
@@ -120,15 +117,12 @@ fn rewrite_manifest(destination: &Path) -> Result<()> {
     }
     if let Some(object) = manifest.as_object_mut() {
         object.insert("schema_version".into(), json!(2));
-        object.insert(
-            "artifact_schema".into(),
-            json!("linguae.language-detector/2"),
-        );
+        object.insert("artifact_schema".into(), json!("voice.language-detector/2"));
         object.insert("files".into(), json!(files));
         object.insert(
             "environment".into(),
             json!({
-                "linguae_train": env!("CARGO_PKG_VERSION"),
+                "voice_train": env!("CARGO_PKG_VERSION"),
                 "candle": "0.11.1",
                 "platform": std::env::consts::OS,
             }),

@@ -1,4 +1,4 @@
-//! Shared fixtures for the `linguae-data` integration tests.
+//! Shared fixtures for the `voice-data` integration tests.
 
 #![allow(dead_code)]
 

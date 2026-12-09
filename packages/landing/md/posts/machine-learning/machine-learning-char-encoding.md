@@ -4,7 +4,7 @@ description:
   'How text becomes CharCNN input: the 13k-character vocabulary, 256-token
   window, and the character bigram statistics that make language ID work —
   computed live in Rust.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 8
 tags: ['machine-learning', 'rust', 'notebook', 'datasets', 'nlp']
@@ -12,8 +12,8 @@ tags: ['machine-learning', 'rust', 'notebook', 'datasets', 'nlp']
 
 # From characters to tensors
 
-Linguae's model is a character-level CNN: it never sees words, only characters.
-The shipped artifact's `config.json` tells the story:
+OpenVoice's model is a character-level CNN: it never sees words, only
+characters. The shipped artifact's `config.json` tells the story:
 
 - **Vocabulary:** 13,093 entries — every character observed in training, plus
   `<pad>` (index 0) and `<unk>` (index 1).

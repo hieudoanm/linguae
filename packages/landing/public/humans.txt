@@ -1,7 +1,7 @@
 /* TEAM */
-Project: Linguae — Local-first language identification
-Site: https://hieudoanm.github.io/linguae/
-Source: https://github.com/hieudoanm/linguae
+Project: OpenVoice — Local-first language identification
+Site: https://hieudoanm.github.io/open.voice/
+Source: https://github.com/hieudoanm/open.voice
 
 /* SITE */
 Last update: 2026/11/08

@@ -4,7 +4,7 @@ description:
   'Trigram overlap coefficient across vocabularies: spa↔fra yields a cognate
   goldmine (dormir/dormir, simplemente/simplement) while spa↔deu stays
   near-empty — similarity proposes, alignment disposes.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 30
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

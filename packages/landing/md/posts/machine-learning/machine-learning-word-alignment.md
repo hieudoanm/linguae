@@ -4,7 +4,7 @@ description:
   'IBM Model 1-lite on real English–Spanish/German/French sentence pairs:
   co-occurrence counts produce translation candidates, and content words align
   far better than function words.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 11
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -20,9 +20,9 @@ they co-occur across hundreds of examples.
 
 This notebook trains a real IBM1-lite model on **genuine Tatoeba translation
 pairs** — sentences linked through Tatoeba's own translation graph, extracted
-from the same 13.6M-sentence corpus Linguae trains on. 40 `eng↔spa`, `eng↔deu`,
-and `eng↔fra` pairs is tiny by MT standards, but enough to watch the EM loop
-bootstrap a lexicon from co-occurrence alone.
+from the same 13.6M-sentence corpus OpenVoice trains on. 40 `eng↔spa`,
+`eng↔deu`, and `eng↔fra` pairs is tiny by MT standards, but enough to watch the
+EM loop bootstrap a lexicon from co-occurrence alone.
 
 ```rust
 const PAIRS_SPA: &str = concat!(

@@ -3,7 +3,7 @@ title: 'Finding names with a capital letter'
 description:
   'The pre-ML NER heuristic run over 19 languages: works in English, drowns in
   German noun capitalization, and finds literally nothing in Japanese.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 20
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -370,8 +370,8 @@ Japanese. Production multilingual NER (Stanza, spaCy, GLiNER) handles this by
 training per-language or using script-aware features — the humble capital letter
 is only one signal among many.
 
-The deeper point for the linguae blog series: the same pattern appears in
-language ID (char n-grams work everywhere, word n-grams don't) and sentiment
-(lexicons don't transfer without translation). **Linguistic features are
-language-specific until proven otherwise** — which is why `linguae` trains one
-model per script family rather than a single universal one.
+The deeper point for the voice blog series: the same pattern appears in language
+ID (char n-grams work everywhere, word n-grams don't) and sentiment (lexicons
+don't transfer without translation). **Linguistic features are language-specific
+until proven otherwise** — which is why `voice` trains one model per script
+family rather than a single universal one.

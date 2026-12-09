@@ -54,7 +54,7 @@ impl Vocabulary {
     }
 
     pub fn encode(&self, text: &str, max_length: usize) -> Vec<u32> {
-        linguae_core::text::encode_text(text, &self.char_to_id, max_length)
+        voice_core::text::encode_text(text, &self.char_to_id, max_length)
     }
 
     /// Share of characters in `records` that are not in the vocabulary.

@@ -4,7 +4,7 @@ description:
   'Classify Unicode blocks by hand, profile script mixing and readability
   proxies (TTR, word length) for 19 languages — the cheapest language-ID signal
   there is.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 13
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -414,7 +414,7 @@ ukr: rus 0.00  ara 1.00  ces 1.00
 own block: Cyrillic for `rus`/`ukr`, Greek→(not in sample), Arabic for `ara`,
 Hebrew for `heb`, Devanagari for `hin`, kana+Han for `jpn`, Hangul for `kor`,
 Thai absent but Thai block is mapped. A script histogram alone gets most of
-language ID right — which is why `linguae`'s first CNN layer can be so shallow.
+language ID right — which is why `voice`'s first CNN layer can be so shallow.
 
 **Mixed-script languages stand out.** `jpn` shows the highest `mix` score —
 kanji (Han) + hiragana + katakana + ASCII digits/letters in every sentence. Any

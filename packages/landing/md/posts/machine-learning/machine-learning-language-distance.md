@@ -4,7 +4,7 @@ description:
   'IDF-weighted character trigram vectors, cosine distance, and agglomerative
   clustering recover Germanic, Romance, Slavic, and script families from 10
   sentences per language.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 12
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

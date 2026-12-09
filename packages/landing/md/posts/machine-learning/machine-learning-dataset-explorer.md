@@ -3,17 +3,17 @@ title: 'Exploring the Training Data'
 description:
   'A runnable companion to Curating Language Data: embedded samples of Tatoeba,
   WiLI-2018, and the word lists explored with plain Rust in a Mars notebook.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 7
 tags: ['machine-learning', 'rust', 'notebook', 'datasets', 'nlp']
 ---
 
-# Exploring Linguae's training data
+# Exploring OpenVoice's training data
 
-Linguae's language detector is only as good as the corpus behind it. The
-training pipeline in `crates/linguae-data` and `crates/linguae-train` ingests
-three sources:
+OpenVoice's language detector is only as good as the corpus behind it. The
+training pipeline in `crates/voice-data` and `crates/voice-train` ingests three
+sources:
 
 - **Tatoeba** — ~13.6M short sentence translations (`id, language, text`).
 - **WiLI-2018** — ~235k longer Wikipedia-style paragraphs.

@@ -7,7 +7,7 @@ const POSTS_DIR = path.join(process.cwd(), 'md', 'posts');
 const POST_FILE = /^[a-z0-9-]+\.md$/i;
 // Must match basePath in next.config.ts (GitHub Pages project site).
 // Used in raw HTML hrefs, so basePath is not applied automatically.
-const BASE_PATH = process.env.NODE_ENV === 'production' ? '/linguae' : '';
+const BASE_PATH = process.env.NODE_ENV === 'production' ? '/voice' : '';
 
 export interface BlogPost {
   /** URL slug — the filename without .md */

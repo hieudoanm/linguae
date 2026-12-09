@@ -4,7 +4,7 @@ description:
   'A 24-word hand-built bilingual sentiment lexicon scores eng/spa/deu/fra
   sentence pairs — 74% sign agreement, and every miss teaches something about
   inflection and tokenization.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 17
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

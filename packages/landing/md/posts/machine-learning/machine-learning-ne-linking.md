@@ -1,7 +1,7 @@
 ---
 title: 'Named-entity linking across languages'
 description: 'Muiriel survives spa/deu/fra translation verbatim. Character similarity proposes candidates; IBM1 co-occurrence disposes — catching was→was (German 'what') as a false friend.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 26
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -316,7 +316,7 @@ friend shows high similarity and ~zero co-occurrence because the two words never
 actually translate each other. That two-signal test — _look similar_ AND _behave
 as translations_ — is the core of cross-lingual lexicon induction done right.
 
-For `linguae` itself: this is why the CharCNN works — character similarity is a
+For `voice` itself: this is why the CharCNN works — character similarity is a
 strong language signal precisely because related languages share orthographic
 patterns. But the false-friend table is a reminder that similarity is not
 semantics; it's a feature, not an answer.

@@ -1,9 +1,9 @@
 ---
 title: 'The Model Artifact'
 description:
-  'What linguae-train exports — config, vocabulary, labels, weights, metrics,
-  and manifest — and how the CLI and its HTTP/MCP servers consume it.'
-author: 'Linguae Team'
+  'What voice-train exports — config, vocabulary, labels, weights, metrics, and
+  manifest — and how the CLI and its HTTP/MCP servers consume it.'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 6
 tags: ['machine-learning', 'rust', 'safetensors', 'artifact', 'deployment']
@@ -11,8 +11,8 @@ tags: ['machine-learning', 'rust', 'safetensors', 'artifact', 'deployment']
 
 # The Model Artifact
 
-Training produces more than weights. `linguae-train` exports a self-contained
-**artifact** — a `linguae.pt` bundle or an artifact directory under
+Training produces more than weights. `voice-train` exports a self-contained
+**artifact** — a `voice.pt` bundle or an artifact directory under
 `packages/pipelines/rust/written/artifacts/` — that is the single unit the CLI,
 its HTTP server, and its MCP server consume.
 
@@ -30,12 +30,12 @@ The directory form keeps each piece in its own file:
 | `manifest.json`     | Provenance: datasets, git SHA, training config         |
 | evaluation CSVs     | Per-language and per-bucket metrics                    |
 
-The `linguae.pt` form packs config, vocabulary, labels, and weights into a
-single PyTorch checkpoint — the CLI prefers it and can even fall back to a copy
+The `voice.pt` form packs config, vocabulary, labels, and weights into a single
+PyTorch checkpoint — the CLI prefers it and can even fall back to a copy
 embedded in the binary, so a fresh install needs no artifact download at all.
 
-The schema is versioned: `linguae.language-detector/2` with `schema_version: 1`
-— loaders can reject artifacts they don't understand instead of silently
+The schema is versioned: `voice.language-detector/2` with `schema_version: 1` —
+loaders can reject artifacts they don't understand instead of silently
 misreading tensors.
 
 ## Why safetensors
@@ -44,25 +44,25 @@ misreading tensors.
 no pickle, no arbitrary code execution on load. That matters for a CLI that
 downloads artifacts — pickle-based formats (`.pkl`, `.pt`) are convenient but
 traditionally unsafe to load from untrusted sources. Candle's pickle reader
-parses the `.pt` structure without executing artifact code, and Linguae's own
+parses the `.pt` structure without executing artifact code, and OpenVoice's own
 loader never executes artifact contents either way.
 
 ## Who consumes it
 
 ```
 artifact/
-├── linguae CLI        loads it directly (--artifact or LINGUAE_ARTIFACT_DIR)
-├── linguae serve      HTTP API on top of the same artifact
-└── linguae mcp        MCP tools on top of the same artifact
+├── voice CLI        loads it directly (--artifact or VOICE_ARTIFACT_DIR)
+├── voice serve      HTTP API on top of the same artifact
+└── voice mcp        MCP tools on top of the same artifact
 ```
 
-The model is embedded in the `linguae` binary itself (~3 MB), so the CLI works
-out of the box; `--artifact` or `LINGUAE_ARTIFACT_DIR` points it at a newer
-checkpoint when you train one.
+The model is embedded in the `voice` binary itself (~3 MB), so the CLI works out
+of the box; `--artifact` or `VOICE_ARTIFACT_DIR` points it at a newer checkpoint
+when you train one.
 
 ## Verification
 
-`linguae-train verify` reloads the artifact and re-runs a smoke evaluation,
+`voice-train verify` reloads the artifact and re-runs a smoke evaluation,
 checking that config, vocabulary, labels, and tensor shapes agree. The manifest
 records the datasets and config used, so a shipped artifact is reproducible:
 same CSVs + same config + same code = same model.
@@ -76,6 +76,6 @@ the model itself.
 
 ---
 
-_This concludes the Machine Learning with Linguae series. The
+_This concludes the Machine Learning with OpenVoice series. The
 [documentation](/docs/) covers installation, training, and the HTTP server; the
-[repository](https://github.com/hieudoanm/linguae) has the full source._
+[repository](https://github.com/hieudoanm/open.voice) has the full source._

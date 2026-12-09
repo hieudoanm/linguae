@@ -1,0 +1,17 @@
+[package]
+name = "voice-dictate-tui"
+description = "Terminal UI for local dictation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "dictate_tui"
+
+[dependencies]
+dictate = { path = "../voice-dictate", package = "voice-dictate" }
+chrono.workspace = true
+crossterm.workspace = true
+ratatui.workspace = true

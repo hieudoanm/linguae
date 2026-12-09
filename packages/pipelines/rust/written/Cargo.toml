@@ -1,6 +1,6 @@
 [package]
-name = "linguae-train"
-description = "Training pipeline for the Linguae character-level language detector"
+name = "voice-train"
+description = "Training pipeline for the Voice character-level language detector"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,11 +8,11 @@ license.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "linguae-train"
+name = "voice-train"
 path = "src/main.rs"
 
 [dependencies]
-linguae-core = { path = "../../../../crates/linguae-core" }
+voice-core = { path = "../../../../crates/voice-core" }
 candle-core.workspace = true
 candle-nn.workspace = true
 chrono.workspace = true
@@ -28,8 +28,8 @@ thiserror.workspace = true
 
 [features]
 default = []
-cuda = ["candle-core/cuda", "candle-nn/cuda", "linguae-core/cuda"]
-metal = ["candle-core/metal", "candle-nn/metal", "linguae-core/metal"]
+cuda = ["candle-core/cuda", "candle-nn/cuda", "voice-core/cuda"]
+metal = ["candle-core/metal", "candle-nn/metal", "voice-core/metal"]
 
 [dev-dependencies]
 tempfile = "=3.27.0"

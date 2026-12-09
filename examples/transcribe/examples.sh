@@ -17,7 +17,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$ROOT/target/release/linguae"
+BIN="$ROOT/target/release/voice"
 VIDEOS="$ROOT/examples/transcribe/videos"
 OUT="$ROOT/examples/transcribe/transcripts"
 AUD="$ROOT/examples/transcribe/audio"
@@ -26,7 +26,7 @@ AUDIO="${AUDIO:-}"
 AUDIO_ONLY="${AUDIO_ONLY:-0}"
 
 if [[ ! -x "$BIN" ]]; then
-    echo "error: $BIN not found; run 'cargo build --release -p linguae' first" >&2
+    echo "error: $BIN not found; run 'cargo build --release -p voice' first" >&2
     exit 1
 fi
 

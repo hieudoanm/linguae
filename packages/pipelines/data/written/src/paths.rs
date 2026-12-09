@@ -5,14 +5,14 @@ use crate::error::{Error, Result};
 /// Locate the `packages/pipelines/data/written/datasets` directory by walking up from the
 /// current directory and the executable.
 pub fn find_data_root() -> Result<PathBuf> {
-    if let Some(raw) = std::env::var_os("LINGUAE_DATA_DIR") {
+    if let Some(raw) = std::env::var_os("VOICE_DATA_DIR") {
         if !raw.is_empty() {
             let root = expand_tilde(Path::new(&raw));
             if is_data_root(&root) {
                 return Ok(root);
             }
             return Err(Error::InvalidArgument(format!(
-                "LINGUAE_DATA_DIR={raw:?} is not a Linguae data directory"
+                "VOICE_DATA_DIR={raw:?} is not a Voice data directory"
             )));
         }
     }
@@ -41,7 +41,7 @@ pub fn find_data_root() -> Result<PathBuf> {
                     .join("pipelines")
                     .join("data")
                     .join("datasets"),
-                candidate.join("crates").join("linguae-data").join("data"),
+                candidate.join("crates").join("voice-data").join("data"),
                 candidate.to_path_buf(),
             ] {
                 if is_data_root(&option) {
@@ -70,14 +70,14 @@ pub struct Layout {
 }
 
 impl Layout {
-    /// Resolve the default layout, honouring `LINGUAE_*` environment overrides.
+    /// Resolve the default layout, honouring `VOICE_*` environment overrides.
     pub fn discover(data_root: Option<&Path>) -> Result<Self> {
         let data_root = match data_root {
             Some(path) => {
                 let path = expand_tilde(path);
                 if !is_data_root(&path) {
                     return Err(Error::InvalidArgument(format!(
-                        "{} is not a Linguae data directory",
+                        "{} is not a Voice data directory",
                         path.display()
                     )));
                 }
@@ -88,21 +88,21 @@ impl Layout {
 
         Ok(Self {
             data_root: data_root.clone(),
-            wili_dir: env_path("LINGUAE_WILI_DIR", data_root.join("txt").join("wili-2018")),
+            wili_dir: env_path("VOICE_WILI_DIR", data_root.join("txt").join("wili-2018")),
             wili_csv: env_path(
-                "LINGUAE_WILI_CSV",
+                "VOICE_WILI_CSV",
                 data_root.join("csv").join("wili-2018.csv"),
             ),
             tatoeba_tsv: env_path(
-                "LINGUAE_TATOEBA_TSV",
+                "VOICE_TATOEBA_TSV",
                 data_root.join("csv").join("tatoeba.tsv"),
             ),
             tatoeba_csv: env_path(
-                "LINGUAE_TATOEBA_CSV",
+                "VOICE_TATOEBA_CSV",
                 data_root.join("csv").join("tatoeba.csv"),
             ),
             words_csv: env_path(
-                "LINGUAE_WILI_WORDS_CSV",
+                "VOICE_WILI_WORDS_CSV",
                 data_root.join("csv").join("wili-2018-words.csv"),
             ),
         })

@@ -1,6 +1,6 @@
-# Linguae Data
+# Voice Data
 
-Data pipeline and artifacts for the Linguae character-level language detector.
+Data pipeline and artifacts for the Voice character-level language detector.
 
 Training combines three datasets:
 
@@ -51,21 +51,21 @@ datasets/txt/wili-2018/*.txt
   → datasets/csv/wili-2018-words.csv      (words: text, language, count)
 
 datasets/csv/wili-2018.csv + datasets/csv/tatoeba.tsv + datasets/csv/wili-2018-words.csv
-  → packages/pipelines/rust/written (cargo run -p linguae-train -- train)
+  → packages/pipelines/rust/written (cargo run -p voice-train -- train)
   → datasets/processed/labels.json
   → packages/pipelines/rust/written/artifacts/images/*.svg
-  → packages/pipelines/rust/written/artifacts/linguae/
+  → packages/pipelines/rust/written/artifacts/voice/
 ```
 
 ### Steps
 
-1. **Raw text → CSV** — `cargo run -p linguae-data -- wili` reads the raw
+1. **Raw text → CSV** — `cargo run -p voice-data -- wili` reads the raw
    `x_train.txt`/`y_train.txt`/`x_test.txt`/`y_test.txt` pairs and produces a
    single CSV with columns `text, language`.
-2. **Tatoeba → CSV** — `cargo run -p linguae-data -- tatoeba` converts the
+2. **Tatoeba → CSV** — `cargo run -p voice-data -- tatoeba` converts the
    headerless `id`, `language`, `text` TSV and drops rows with empty or `\N`
    labels.
-3. **Extract words** — `cargo run -p linguae-data -- words` tokenises the WiLI
+3. **Extract words** — `cargo run -p voice-data -- words` tokenises the WiLI
    splits and writes the most frequent words per language with their counts.
 4. **Load the sources** — the Rust trainer reads the WiLI CSV, the Tatoeba
    TSV, and (when present) the word CSV, validating each source separately.
@@ -74,11 +74,11 @@ datasets/csv/wili-2018.csv + datasets/csv/tatoeba.tsv + datasets/csv/wili-2018-w
    code, contradictory labels and duplicate `(text, language)` pairs are
    dropped, and each source is subsampled per language. The word source uses
    its own per-language cap.
-6. **Train** — `cargo run -p linguae-train -- train` splits the combined frame
+6. **Train** — `cargo run -p voice-train -- train` splits the combined frame
    per language and trains the character-level CNN with Candle, writing
    `labels.json`, SVG plots, and the exported artifact.
 7. **Export** — a self-contained safetensors artifact is written to
-   `packages/pipelines/rust/written/artifacts/linguae/`.
+   `packages/pipelines/rust/written/artifacts/voice/`.
 
 ## Datasets
 
@@ -120,8 +120,8 @@ does not list Tatoeba-only labels.
 
 ```bash
 ./fetch.sh                                # download raw WiLI-2018 + Tatoeba (resumable)
-cargo run --release -p linguae-data -- all   # build the WiLI, Tatoeba and word CSVs
-cargo run --release -p linguae-train -- train
+cargo run --release -p voice-data -- all   # build the WiLI, Tatoeba and word CSVs
+cargo run --release -p voice-train -- train
 ```
 
 `fetch.sh` downloads the WiLI-2018 archive from Zenodo (MD5-verified) into
@@ -161,7 +161,7 @@ variables.
 - `labels.json` maps language codes to integer indices for the model's output
   layer; it is regenerated during training.
 - Default filtering keeps labels with at least 100 examples and at most 1000
-  rows per sentence source. Override with `LINGUAE_MIN_EXAMPLES_PER_LANGUAGE`
-  and `LINGUAE_MAX_ROWS_PER_LANGUAGE_PER_SOURCE`.
-- The word source is capped separately by `LINGUAE_MAX_WORDS_PER_LANGUAGE`
-  (default 100,000 per language). Disable it with `LINGUAE_DISABLE_WILI_WORDS=1`.
+  rows per sentence source. Override with `VOICE_MIN_EXAMPLES_PER_LANGUAGE`
+  and `VOICE_MAX_ROWS_PER_LANGUAGE_PER_SOURCE`.
+- The word source is capped separately by `VOICE_MAX_WORDS_PER_LANGUAGE`
+  (default 100,000 per language). Disable it with `VOICE_DISABLE_WILI_WORDS=1`.

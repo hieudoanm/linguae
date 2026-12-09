@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
 Next.js 16 (App Router) static-export landing page + Tailwind CSS v4 + DaisyUI
-5, deployed to GitHub Pages at `https://hieudoanm.github.io/linguae/` (project
-site — `basePath: "/linguae"`, `assetPrefix` likewise in production).
+5, deployed to GitHub Pages at `https://hieudoanm.github.io/open.voice/`
+(project site — `basePath: "/voice"`, `assetPrefix` likewise in production).
 
 ## Commands
 
@@ -22,19 +22,19 @@ pnpm run lint
   `CTA`, `Footer`, `SectionHead`, `Terminal`). These files are **byte-identical
   across all `hieudoanm/*/packages/landing` repos** — do not fork them; pass
   content via props instead.
-- `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `linguae`
-  light theme.
+- `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `voice` light
+  theme.
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`, `robots.txt`,
-  `sitemap.xml`, `humans.txt`, served under `/linguae/` in production.
+  `sitemap.xml`, `humans.txt`, served under `/voice/` in production.
 
 ## Conventions
 
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features or API routes.
-- `basePath`/`assetPrefix` are `/linguae` in production builds; `next/link` and
+- `basePath`/`assetPrefix` are `/voice` in production builds; `next/link` and
   metadata get it automatically, raw `<img src>` paths must include it (see the
   `LOGO` constant in `layout.tsx`).
-- Themes are `linguae-light`/`linguae-dark` (dark default) via `data-theme` on
+- Themes are `voice-light`/`voice-dark` (dark default) via `data-theme` on
   `<html>`; accent colours differ per repo.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for

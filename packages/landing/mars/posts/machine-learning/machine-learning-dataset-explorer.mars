@@ -1,14 +1,14 @@
 {
   "format_version": 2,
   "metadata": {
-    "title": "Exploring Linguae's training data",
+    "title": "Exploring Voice's training data",
     "language": "rust"
   },
   "cells": [
     {
       "id": "cell-1",
       "cell_type": "markdown",
-      "source": "# Exploring Linguae's training data\n\nLinguae's language detector is only as good as the corpus behind it. The\ntraining pipeline in `crates/linguae-data` and `crates/linguae-train` ingests\nthree sources:\n\n- **Tatoeba** — ~13.6M short sentence translations (`id, language, text`).\n- **WiLI-2018** — ~235k longer Wikipedia-style paragraphs.\n- **WiLI-2018 word lists** — ~3M `(text, language, count)` frequent-word rows.\n\nAfter cleaning, deduplication, label aliasing, and per-source subsampling the\nfinal training set is **2,476,508 rows across 329 languages**.\n\nThis notebook embeds a small deterministic sample of each source — 190\nTatoeba sentences across 19 languages, 38 WiLI paragraphs, and the top words\nfor six languages — and explores it with plain Rust. The same `split('\\t')`\nparsing works on the full CSVs.",
+      "source": "# Exploring Voice's training data\n\nVoice's language detector is only as good as the corpus behind it. The\ntraining pipeline in `crates/voice-data` and `crates/voice-train` ingests\nthree sources:\n\n- **Tatoeba** — ~13.6M short sentence translations (`id, language, text`).\n- **WiLI-2018** — ~235k longer Wikipedia-style paragraphs.\n- **WiLI-2018 word lists** — ~3M `(text, language, count)` frequent-word rows.\n\nAfter cleaning, deduplication, label aliasing, and per-source subsampling the\nfinal training set is **2,476,508 rows across 329 languages**.\n\nThis notebook embeds a small deterministic sample of each source — 190\nTatoeba sentences across 19 languages, 38 WiLI paragraphs, and the top words\nfor six languages — and explores it with plain Rust. The same `split('\\t')`\nparsing works on the full CSVs.",
       "metadata": {},
       "outputs": []
     },

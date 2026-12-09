@@ -1,6 +1,6 @@
 # Model and architecture
 
-Linguae trains a **character-level convolutional neural network** from scratch
+OpenVoice trains a **character-level convolutional neural network** from scratch
 with [Candle](https://github.com/huggingface/candle) — no pretrained weights, no
 downloads at inference time.
 
@@ -18,5 +18,5 @@ problems of word-level models.
 | WiLI-2018       | Long paragraphs across ~235 languages |
 | WiLI word lists | Per-language vocabulary               |
 
-The `linguae-data` crate builds the CSV corpora; `linguae-train` trains the CNN
-and exports the artifact consumed by the CLI and HTTP server.
+The `voice-data` crate builds the CSV corpora; `voice-train` trains the CNN and
+exports the artifact consumed by the CLI and HTTP server.

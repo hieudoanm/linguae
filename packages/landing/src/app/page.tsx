@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/linguae';
+const GITHUB = 'https://github.com/hieudoanm/open.voice';
 
 const FEATURES: Feature[] = [
   {
@@ -55,19 +55,19 @@ const FEATURES: Feature[] = [
   {
     icon: PiRobot,
     title: 'MCP server',
-    body: 'linguae mcp gives agents language detection as a tool — pipe text in, get an ISO 639-3 code and confidence scores back.',
+    body: 'voice mcp gives agents language detection as a tool — pipe text in, get an ISO 639-3 code and confidence scores back.',
   },
   {
     icon: PiWaveform,
     title: 'Local transcription',
-    body: 'linguae transcribe turns video and audio files — or URLs via yt-dlp — into txt, srt, vtt or json transcripts with in-process whisper.cpp. --detect identifies the transcript language.',
+    body: 'voice transcribe turns video and audio files — or URLs via yt-dlp — into txt, srt, vtt or json transcripts with in-process whisper.cpp. --detect identifies the transcript language.',
   },
 ];
 
 const HERO_LINES = [
-  '$ linguae "Bonjour tout le monde"',
+  '$ voice "Bonjour tout le monde"',
   'fra',
-  '$ linguae --format json "Это тест"',
+  '$ voice --format json "Это тест"',
   '{',
   '  "language": "rus",',
   '  "confidence": 0.98',
@@ -77,12 +77,12 @@ const HERO_LINES = [
 const DEMO_TERMINALS: { caption: string; lines: string[]; wide?: boolean }[] = [
   {
     caption: 'French',
-    lines: ['$ linguae "Bonjour tout le monde, comment allez-vous ?"', 'fra'],
+    lines: ['$ voice "Bonjour tout le monde, comment allez-vous ?"', 'fra'],
   },
   {
     caption: 'JSON output',
     lines: [
-      '$ linguae --format json "Это тестовый пример текста"',
+      '$ voice --format json "Это тестовый пример текста"',
       '{',
       '  "language": "rus",',
       '  "confidence": 0.98',
@@ -91,7 +91,7 @@ const DEMO_TERMINALS: { caption: string; lines: string[]; wide?: boolean }[] = [
   },
   {
     caption: 'Batch from file',
-    lines: ['$ linguae --file texts.txt', 'fra', 'eng', 'rus', 'deu'],
+    lines: ['$ voice --file texts.txt', 'fra', 'eng', 'rus', 'deu'],
   },
 ];
 
@@ -114,10 +114,10 @@ const STEPS = [
 ];
 
 const INSTALL_LINES = [
-  '$ git clone https://github.com/hieudoanm/linguae',
-  '$ cd linguae',
-  '$ cargo build --release -p linguae',
-  '$ ./target/release/linguae "Bonjour tout le monde"',
+  '$ git clone https://github.com/hieudoanm/open.voice',
+  '$ cd voice',
+  '$ cargo build --release -p voice',
+  '$ ./target/release/voice "Bonjour tout le monde"',
   'fra',
 ];
 
@@ -143,7 +143,7 @@ const HomePage: NextPage = () => (
   <main>
     <Hero
       title="Detect the language of any text, entirely offline."
-      description="Linguae trains a character-level CNN from scratch with Candle and ships a standalone Rust binary. Your text never leaves your machine — no cloud APIs, no pretrained weights, no network calls."
+      description="OpenVoice trains a character-level CNN from scratch with Candle and ships a standalone Rust binary. Your text never leaves your machine — no cloud APIs, no pretrained weights, no network calls."
       primary={{ label: 'Get started', href: '#install' }}
       secondary={{ label: 'See it in action', href: '#demo' }}
       stats={[
@@ -215,7 +215,7 @@ const HomePage: NextPage = () => (
 
     <CTA
       title="Ready to identify languages?"
-      description="One binary, fully offline — build linguae and start detecting."
+      description="One binary, fully offline — build voice and start detecting."
       primary={{ label: 'Download', href: '/downloads/' }}
       secondary={{ label: 'View Docs', href: '/docs/' }}
     />

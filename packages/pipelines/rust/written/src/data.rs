@@ -4,7 +4,7 @@ use candle_core::{Device, Tensor};
 
 use crate::error::Result;
 use crate::source::Record;
-use crate::vocab::{Vocabulary, PAD_ID};
+use crate::vocab::{PAD_ID, Vocabulary};
 
 /// Character-id sequences and integer labels for one split.
 #[derive(Debug, Clone, Default)]

@@ -1,4 +1,4 @@
-//! Integration tests for the `linguae-data` binary.
+//! Integration tests for the `voice-data` binary.
 
 mod common;
 
@@ -8,13 +8,13 @@ use assert_cmd::Command;
 use common::Fixture;
 use predicates::prelude::*;
 
-fn linguae_data() -> Command {
-    Command::cargo_bin("linguae-data").expect("binary is built")
+fn voice_data() -> Command {
+    Command::cargo_bin("voice-data").expect("binary is built")
 }
 
 #[test]
 fn prints_help() {
-    linguae_data()
+    voice_data()
         .arg("--help")
         .assert()
         .success()
@@ -35,7 +35,7 @@ fn runs_every_conversion_with_the_all_subcommand() {
         "1\teng\tHello, world\n2\tfra\tBonjour le monde\n",
     );
 
-    linguae_data()
+    voice_data()
         .args(["--data-dir", fixture.root().to_str().unwrap()])
         .args(["--log-level", "error"])
         .args(["all", "--max-words", "10"])
@@ -57,7 +57,7 @@ fn words_train_only_skips_the_test_split() {
     fixture.write_wili_split("train", &[("alpha beta", "eng")]);
     fixture.write_wili_split("test", &[("gamma delta", "eng")]);
 
-    linguae_data()
+    voice_data()
         .args(["--data-dir", fixture.root().to_str().unwrap()])
         .args(["--log-level", "error"])
         .args(["words", "--train-only"])
@@ -78,7 +78,7 @@ fn honours_explicit_input_and_output_paths() {
     let input = fixture.write_file("custom/tatoeba.tsv", "1\teng\tHello\n2\t\\N\tignored\n");
     let output = fixture.root().join("custom/out.csv");
 
-    linguae_data()
+    voice_data()
         .args(["--data-dir", fixture.root().to_str().unwrap()])
         .args(["--log-level", "error"])
         .arg("tatoeba")
@@ -100,7 +100,7 @@ fn reports_errors_with_a_non_zero_exit_code() {
     let fixture = Fixture::new();
     fixture.write_wili_split("train", &[("Hello", "eng")]);
 
-    linguae_data()
+    voice_data()
         .args(["--data-dir", fixture.root().to_str().unwrap()])
         .args(["--log-level", "error"])
         .arg("wili")

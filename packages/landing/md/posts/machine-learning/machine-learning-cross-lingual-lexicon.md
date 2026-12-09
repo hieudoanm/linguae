@@ -4,7 +4,7 @@ description:
   'IBM Model 1 EM on 40 Tatoeba sentence pairs induces a spa/deu/fra lexicon
   from scratch — top-10 recall hits 26/28 for Spanish while top-1 stalls near
   35%. Coverage, ambiguity, and inflection, measured.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 24
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

@@ -4,7 +4,7 @@ description:
   'Ordered suffix-stripping rules collapse verb paradigms and gender pairs
   across Spanish, Portuguese, Italian, and French — and over-stem exactly where
   linguists predicted.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 18
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']

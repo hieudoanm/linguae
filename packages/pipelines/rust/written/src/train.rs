@@ -8,7 +8,7 @@ use candle_nn::{loss, ops};
 use log::{info, warn};
 
 use crate::config::Config;
-use crate::data::{prepare_batch, EncodedSplit};
+use crate::data::{EncodedSplit, prepare_batch};
 use crate::error::{Error, Result};
 use crate::metrics::TestPrediction;
 use crate::model::CharCnn;
@@ -50,7 +50,7 @@ pub fn select_device(preference: &str) -> Result<Device> {
         }
         return Ok(Device::Cpu);
     }
-    Ok(linguae_core::parse_device(preference)?)
+    Ok(voice_core::parse_device(preference)?)
 }
 
 pub fn train(

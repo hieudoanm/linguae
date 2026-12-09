@@ -1,10 +1,10 @@
-//! Training pipeline for the Linguae character-level language detector.
+//! Training pipeline for the Voice character-level language detector.
 //!
 //! This crate ports the former Python training script to Rust. It loads the
 //! shared datasets under `packages/pipelines/data/written/datasets`, cleans and splits them,
 //! builds a character vocabulary, trains a CharCNN with Candle, evaluates it,
 //! renders SVG plots with plotters and exports a safetensors artifact that
-//! `linguae-core` and the Python server can load.
+//! `voice-core` and the Python server can load.
 
 pub mod config;
 pub mod convert;

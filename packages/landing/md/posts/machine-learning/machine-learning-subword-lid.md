@@ -4,7 +4,7 @@ description:
   'BPE-lite learns 60 character merges, then multinomial naive Bayes over
   subword unigrams+bigrams hits 77% true leave-one-out — landing exactly between
   the char (84%) and word (66%) models.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 25
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
@@ -427,7 +427,7 @@ Honest caveats:
   only the most dominant patterns; deeper morphology needs more merges and more
   corpus.
 
-The deeper point for `linguae`: the shipped CharCNN doesn't need explicit
+The deeper point for `voice`: the shipped CharCNN doesn't need explicit
 segmentation — the conv layers _learn_ subword-like features implicitly. But
 understanding BPE explains _why_ char models work: subword structure is real,
 learnable, and sits exactly between our two earlier feature families.

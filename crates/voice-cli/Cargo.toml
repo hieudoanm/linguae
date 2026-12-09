@@ -1,0 +1,35 @@
+[package]
+name = "voice"
+description = "Command-line language detection powered by the Voice character-level model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "voice"
+path = "src/main.rs"
+
+[dependencies]
+voice-core = { path = "../voice-core" }
+dictate = { path = "../voice-dictate", package = "voice-dictate" }
+dictate_tui = { path = "../voice-dictate-tui", package = "voice-dictate-tui" }
+ffmpeg = { path = "../voice-ffmpeg", package = "voice-ffmpeg" }
+models = { path = "../voice-models", package = "voice-models" }
+whisper = { path = "../voice-whisper", package = "voice-whisper" }
+clap = { version = "=4.6.10", features = ["derive", "env"] }
+serde.workspace = true
+serde_json.workspace = true
+yt-dlp = "=2.11.0"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "net", "fs", "io-util"] }
+
+[features]
+default = []
+cuda = ["voice-core/cuda"]
+metal = ["voice-core/metal"]
+
+[dev-dependencies]
+assert_cmd = "=2.2.2"
+predicates = "=3.1.4"
+tempfile = "=3.27.0"

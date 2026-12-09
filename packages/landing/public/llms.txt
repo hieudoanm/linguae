@@ -1,36 +1,36 @@
-# Linguae
+# OpenVoice
 
-> Linguae detects the language of any text with a character-level CNN trained from scratch in Rust. No cloud calls, no pretrained weights — your text never leaves your machine.
+> OpenVoice detects the language of any text with a character-level CNN trained from scratch in Rust. No cloud calls, no pretrained weights — your text never leaves your machine.
 
-- Repository: https://github.com/hieudoanm/linguae
-- Site: https://hieudoanm.github.io/linguae/
+- Repository: https://github.com/hieudoanm/open.voice
+- Site: https://hieudoanm.github.io/open.voice/
 
 ## Documentation
 
 ### concepts
 
-- [Model and architecture](https://hieudoanm.github.io/linguae/docs/concepts/model-and-architecture/)
+- [Model and architecture](https://hieudoanm.github.io/open.voice/docs/concepts/model-and-architecture/)
 ### getting-started
 
-- [Installation](https://hieudoanm.github.io/linguae/docs/getting-started/installation/)
-- [Train and run](https://hieudoanm.github.io/linguae/docs/getting-started/train-and-run/)
+- [Installation](https://hieudoanm.github.io/open.voice/docs/getting-started/installation/)
+- [Train and run](https://hieudoanm.github.io/open.voice/docs/getting-started/train-and-run/)
 ### guides
 
-- [HTTP server and web app](https://hieudoanm.github.io/linguae/docs/guides/http-server/)
-- [MCP server](https://hieudoanm.github.io/linguae/docs/guides/mcp-server/)
+- [HTTP server and web app](https://hieudoanm.github.io/open.voice/docs/guides/http-server/)
+- [MCP server](https://hieudoanm.github.io/open.voice/docs/guides/mcp-server/)
 ### overview
 
-- [linguae documentation](https://hieudoanm.github.io/linguae/docs/)
+- [voice documentation](https://hieudoanm.github.io/open.voice/docs/)
 
 ## Blog
 
-- [Blog index](https://hieudoanm.github.io/linguae/blog/)
-- [Series](https://hieudoanm.github.io/linguae/blog/series/)
-- [Machine Learning with Linguae](https://hieudoanm.github.io/linguae/blog/machine-learning-linguae/)
-- [Why a character-level CNN](https://hieudoanm.github.io/linguae/blog/machine-learning-char-cnn/)
-- [The Candle training loop](https://hieudoanm.github.io/linguae/blog/machine-learning-training-loop/)
-- [Curating language data](https://hieudoanm.github.io/linguae/blog/machine-learning-language-data/)
-- [Evaluating 329 languages](https://hieudoanm.github.io/linguae/blog/machine-learning-evaluation/)
-- [The model artifact](https://hieudoanm.github.io/linguae/blog/machine-learning-artifact/)
-- [Exploring the training data (notebook)](https://hieudoanm.github.io/linguae/blog/machine-learning-dataset-explorer/)
-- [From characters to tensors (notebook)](https://hieudoanm.github.io/linguae/blog/machine-learning-char-encoding/)
+- [Blog index](https://hieudoanm.github.io/open.voice/blog/)
+- [Series](https://hieudoanm.github.io/open.voice/blog/series/)
+- [Machine Learning with OpenVoice](https://hieudoanm.github.io/open.voice/blog/machine-learning-voice/)
+- [Why a character-level CNN](https://hieudoanm.github.io/open.voice/blog/machine-learning-char-cnn/)
+- [The Candle training loop](https://hieudoanm.github.io/open.voice/blog/machine-learning-training-loop/)
+- [Curating language data](https://hieudoanm.github.io/open.voice/blog/machine-learning-language-data/)
+- [Evaluating 329 languages](https://hieudoanm.github.io/open.voice/blog/machine-learning-evaluation/)
+- [The model artifact](https://hieudoanm.github.io/open.voice/blog/machine-learning-artifact/)
+- [Exploring the training data (notebook)](https://hieudoanm.github.io/open.voice/blog/machine-learning-dataset-explorer/)
+- [From characters to tensors (notebook)](https://hieudoanm.github.io/open.voice/blog/machine-learning-char-encoding/)

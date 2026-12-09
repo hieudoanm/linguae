@@ -1,15 +1,16 @@
-# Environment & stack — Linguae
+# Environment & stack — OpenVoice
 
 ## Environment Variables
 
-- `LINGUAE_DATA_DIR`: Dataset directory (default: `packages/pipelines/data/written/datasets`).
-- `LINGUAE_ARTIFACT_DIR`: Artifact directory (default: `packages/pipelines/rust/written/artifacts/linguae`); honoured by the CLI (`--artifact` env fallback).
-- `LINGUAE_DEVICE`: Inference device for the CLI `--device` flag (`cpu`, `cuda`, or `metal`, `mps` alias).
-- `LINGUAE_SERVE_TOKEN`: Bearer token required by `linguae serve` endpoints.
-- `LINGUAE_MODEL_DIR`: Directory holding whisper `.bin` model files for `linguae transcribe` (default: `~/.cache/linguae/models`; yt-dlp binary installs to `~/.cache/linguae/dlp`).
-- Training honours the same `LINGUAE_*` variables as the previous Python
+- `VOICE_DATA_DIR`: Dataset directory (default: `packages/pipelines/data/written/datasets`).
+- `VOICE_ARTIFACT_DIR`: Artifact directory (default: `packages/pipelines/rust/written/artifacts/voice`); honoured by the CLI (`--artifact` env fallback).
+- `VOICE_DEVICE`: Inference device for the CLI `--device` flag (`cpu`, `cuda`, or `metal`, `mps` alias).
+- `VOICE_SERVE_TOKEN`: Bearer token required by `voice serve` endpoints.
+- `VOICE_MODEL_DIR`: Directory holding whisper `.bin` model files for `voice transcribe`/`dictate` (default: `~/.cache/voice/models`; yt-dlp binary installs to `~/.cache/voice/dlp`).
+- `VOICE_DICTATE_DB`: Path to the dictation SQLite database (default: platform data dir `voice/dictate.db`) holding transcription history, dictionary words, and settings.
+- Training honours the same `VOICE_*` variables as the previous Python
   trainer; see `packages/pipelines/rust/written/README.md` for the full list.
-- The Rust CLI resolves artifacts relative to `--artifact`, `LINGUAE_ARTIFACT_DIR`, the current directory and its parents, or the executable and its parents.
+- The Rust CLI resolves artifacts relative to `--artifact`, `VOICE_ARTIFACT_DIR`, the current directory and its parents, or the executable and its parents.
 
 ## Tech Stack
 

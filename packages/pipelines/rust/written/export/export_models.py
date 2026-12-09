@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Export the linguae CharCNN artifact to self-contained single-file formats.
+"""Export the voice CharCNN artifact to self-contained single-file formats.
 
 Reads config.json, vocabulary.json and model.safetensors from the artifact
 directory, rebuilds the model, sanity-checks a few predictions, and writes
 three files that each bundle weights + config + vocab + labels:
 
-    linguae.pt      PyTorch checkpoint (torch.load)
-    linguae.pkl     pickle of config + numpy weights + vocab + labels
-    linguae.joblib  same payload via joblib (joblib.load)
+    voice.pt      PyTorch checkpoint (torch.load)
+    voice.pkl     pickle of config + numpy weights + vocab + labels
+    voice.joblib  same payload via joblib (joblib.load)
 
 Run with the bundled venv (Python 3.13):
     .venv/bin/python export_models.py [artifact_dir] [out_dir]
 
-Defaults: ../artifacts/linguae, ../artifacts/models
+Defaults: ../artifacts/voice, ../artifacts/models
 """
 
 import json
@@ -64,7 +64,7 @@ def load_safetensors(path: Path) -> dict[str, torch.Tensor]:
 
 
 class CharCNN(nn.Module):
-    """Mirror of crates/linguae-core/src/model.rs CharCnn::forward."""
+    """Mirror of crates/voice-core/src/model.rs CharCnn::forward."""
 
     def __init__(self, cfg: dict, sd: dict[str, torch.Tensor]):
         super().__init__()
@@ -124,7 +124,7 @@ class CharCNN(nn.Module):
 
 
 def normalize_text(text: str) -> str:
-    """Mirror of crates/linguae-core/src/text.rs normalize_text."""
+    """Mirror of crates/voice-core/src/text.rs normalize_text."""
     normalized = unicodedata.normalize("NFC", text)
     out = []
     pending_space = False
@@ -166,15 +166,15 @@ def export_pickle_payload(
         "vocab": vocab,
         "labels": labels,
     }
-    with open(out_dir / "linguae.pkl", "wb") as f:
+    with open(out_dir / "voice.pkl", "wb") as f:
         pickle.dump(payload, f, protocol=pickle.HIGHEST_PROTOCOL)
     try:
         import joblib
 
-        joblib.dump(payload, out_dir / "linguae.joblib")
+        joblib.dump(payload, out_dir / "voice.joblib")
     except ImportError:
         # joblib files are plain pickles; joblib.load() reads them either way.
-        with open(out_dir / "linguae.joblib", "wb") as f:
+        with open(out_dir / "voice.joblib", "wb") as f:
             pickle.dump(payload, f, protocol=pickle.HIGHEST_PROTOCOL)
 
 
@@ -182,7 +182,7 @@ def main() -> int:
     artifact = Path(
         sys.argv[1]
         if len(sys.argv) > 1
-        else Path(__file__).resolve().parents[1] / "artifacts" / "linguae"
+        else Path(__file__).resolve().parents[1] / "artifacts" / "voice"
     )
     out_dir = (
         Path(sys.argv[2])
@@ -238,11 +238,11 @@ def main() -> int:
                 )
                 return 1
 
-    export_pt(model, cfg, vocab, labels, out_dir / "linguae.pt")
-    print(f"exported {out_dir / 'linguae.pt'}")
+    export_pt(model, cfg, vocab, labels, out_dir / "voice.pt")
+    print(f"exported {out_dir / 'voice.pt'}")
 
     export_pickle_payload(model, cfg, vocab, labels, out_dir)
-    print(f"exported {out_dir / 'linguae.pkl'} and {out_dir / 'linguae.joblib'}")
+    print(f"exported {out_dir / 'voice.pkl'} and {out_dir / 'voice.joblib'}")
 
     return 0
 

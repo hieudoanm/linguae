@@ -1,9 +1,9 @@
 ---
 title: 'Evaluating 329 Languages'
 description:
-  'How Linguae measures its CharCNN — accuracy by text length and source,
+  'How OpenVoice measures its CharCNN — accuracy by text length and source,
   per-language F1, confidence calibration, and leakage checks.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 5
 tags: ['machine-learning', 'evaluation', 'metrics', 'rust', 'nlp']
@@ -12,9 +12,9 @@ tags: ['machine-learning', 'evaluation', 'metrics', 'rust', 'nlp']
 # Evaluating 329 Languages
 
 Headline accuracy hides everything that matters for a language identifier.
-Linguae's `metrics.json` breaks the test set down along the axes users actually
-care about: **how long is the input**, **which corpus it came from**, **which
-language it is**, and **how confident the model was**.
+OpenVoice's `metrics.json` breaks the test set down along the axes users
+actually care about: **how long is the input**, **which corpus it came from**,
+**which language it is**, and **how confident the model was**.
 
 ## Accuracy by input length
 

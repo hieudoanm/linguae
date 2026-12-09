@@ -1,15 +1,15 @@
 # data
 
-Data packages for Linguae — training corpora, dataset conversion, and
+Data packages for Voice — training corpora, dataset conversion, and
 linguistic resources used by the character-level language detection pipeline.
 
 ## Purpose
 
-Holds the data pipeline components for Linguae:
+Holds the data pipeline components for Voice:
 
-- `data/written/` — `linguae-data` dataset conversion + corpora (`datasets/`)
+- `data/written/` — `voice-data` dataset conversion + corpora (`datasets/`)
 - `data/sign/us/` — ASL JPGs (sign language recognition)
-- Training data and artifacts used by `linguae-train`
+- Training data and artifacts used by `voice-train`
 
 ## Conventions
 
@@ -21,7 +21,7 @@ Holds the data pipeline components for Linguae:
 
 ```bash
 # From packages/data or the repo root
-cargo run --release -p linguae-data -- all
+cargo run --release -p voice-data -- all
 ```
 
 See `packages/pipelines/` for training pipeline details and `docs/` for the

@@ -1,6 +1,6 @@
 .PHONY: sync export clean
 
-ARTIFACT_DIR ?= ../artifacts/linguae
+ARTIFACT_DIR ?= ../artifacts/voice
 OUT_DIR ?= ../artifacts/models
 
 sync:

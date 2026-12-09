@@ -3,7 +3,7 @@ title: 'Language ID with word n-grams'
 description:
   'Multinomial naive Bayes over word unigrams+bigrams — 66% LOO accuracy, and a
   masterclass in why char and word features are complements, not competitors.'
-author: 'Linguae Team'
+author: 'OpenVoice Team'
 date: '2026-11-30'
 order: 16
 tags: ['machine-learning', 'rust', 'notebook', 'nlp']
