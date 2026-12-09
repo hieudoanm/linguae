@@ -27,6 +27,7 @@ def load_checkpoint(
         d_model=cfg["model"]["d_model"],
         n_mels=cfg["features"]["n_mels"],
         mel_layers=cfg["model"].get("mel_layers", 4),
+        dropout=cfg["model"].get("dropout", 0.0),
     ).to(device)
     model.load_state_dict(state["model"])
     model.eval()
@@ -81,7 +82,7 @@ def evaluate(
                 n_fft=mel_cfg["n_fft"],
                 hop_length=hop,
                 n_mels=mel_cfg["n_mels"],
-                n_iter=cfg["evaluation"].get("gl_iterations", 32),
+                n_iter=cfg["evaluation"].get("gl_iterations", 64),
                 fmin=mel_cfg.get("fmin", 0.0),
                 fmax=mel_cfg.get("fmax"),
             ).numpy()

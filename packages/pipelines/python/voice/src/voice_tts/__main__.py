@@ -154,7 +154,7 @@ def main() -> int:
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--text", required=True)
     p.add_argument("--output", required=True)
-    p.add_argument("--gl-iterations", type=int, default=32)
+    p.add_argument("--gl-iterations", type=int, default=64)
     p.set_defaults(fn=cmd_synthesize)
 
     args = parser.parse_args()

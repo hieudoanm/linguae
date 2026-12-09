@@ -121,6 +121,7 @@ def train(
         d_model=cfg["model"]["d_model"],
         n_mels=cfg["features"]["n_mels"],
         mel_layers=cfg["model"].get("mel_layers", 4),
+        dropout=cfg["model"].get("dropout", 0.0),
     ).to(device)
 
     opt_cfg = cfg["training"]
@@ -173,7 +174,16 @@ def train(
             if step >= total_steps:
                 break
             batch_samples = [train_samples[j] for j in order[i : i + batch_size]]
-            batch = collate(batch_samples, vocab, mel_fn, sr, hop, device)
+            batch = collate(
+                batch_samples,
+                vocab,
+                mel_fn,
+                sr,
+                hop,
+                device,
+                augment=opt_cfg.get("augment", True),
+                seed=step,
+            )
             fps = sr / hop
             mel_pred, log_dur = model.forward_teacher_forced(
                 batch["text_ids"], batch["text_mask"], batch["durations"], fps

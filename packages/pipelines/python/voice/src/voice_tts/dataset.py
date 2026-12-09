@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import random
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -102,6 +103,26 @@ def split_samples(
     return train, val
 
 
+def augment_wave(wav: torch.Tensor, rng: random.Random) -> torch.Tensor:
+    """Gain jitter, additive noise, and speed perturbation (±10%)."""
+    gain_db = rng.uniform(-6.0, 6.0)
+    wav = wav * (10.0 ** (gain_db / 20.0))
+
+    rms = wav.pow(2).mean().sqrt().clamp(min=1e-6)
+    snr_db = rng.uniform(15.0, 30.0)
+    noise = torch.randn_like(wav) * (rms / (10.0 ** (snr_db / 20.0)))
+    wav = wav + noise
+
+    speed = rng.uniform(0.9, 1.1)
+    if abs(speed - 1.0) > 1e-3:
+        n = wav.shape[0]
+        new_n = max(int(n / speed), 1)
+        wav = torch.nn.functional.interpolate(
+            wav.view(1, 1, -1).float(), size=new_n, mode="linear", align_corners=False
+        ).view(-1)
+    return wav.clamp(-1.0, 1.0)
+
+
 def collate(
     batch: list[Sample],
     vocab,
@@ -109,8 +130,11 @@ def collate(
     sr: int,
     hop: int,
     device: torch.device,
+    augment: bool = False,
+    seed: int = 0,
 ) -> dict:
     """Encode texts, compute log-mels and per-char durations (seconds)."""
+    rng = random.Random(seed)
     texts = [vocab.encode(s.text) for s in batch]
     max_len = max(len(t) for t in texts)
     text_ids = torch.zeros(len(batch), max_len, dtype=torch.long)
@@ -122,11 +146,14 @@ def collate(
     mels, mel_mask, durations = [], [], []
     for s in batch:
         wav = torch.from_numpy(np.ascontiguousarray(s.audio))
+        if augment:
+            wav = augment_wave(wav, rng)
+        dur_s = float(wav.shape[0]) / sr
         mel = mel_fn(wav, sr)
         mels.append(mel)
         mel_mask.append(torch.ones(mel.shape[1], dtype=torch.bool))
         # distribute audio seconds evenly across characters
-        durations.append(torch.full((len(s.text),), s.duration_s / max(len(s.text), 1)))
+        durations.append(torch.full((len(s.text),), dur_s / max(len(s.text), 1)))
 
     from .mel import pad_mels
 

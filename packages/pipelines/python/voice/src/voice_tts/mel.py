@@ -68,7 +68,7 @@ def griffin_lim(
     n_fft: int = 1024,
     hop_length: int = 256,
     n_mels: int = 80,
-    n_iter: int = 32,
+    n_iter: int = 64,
     fmin: float = 0.0,
     fmax: float | None = None,
 ) -> torch.Tensor:

@@ -64,6 +64,7 @@ def _export_onnx(ckpt_path: str, state: dict, cfg: dict, path: Path) -> str | No
         d_model=cfg["model"]["d_model"],
         n_mels=cfg["features"]["n_mels"],
         mel_layers=cfg["model"].get("mel_layers", 4),
+        dropout=cfg["model"].get("dropout", 0.0),
     )
     model.load_state_dict(state["model"])
     model.eval()

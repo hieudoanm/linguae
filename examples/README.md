@@ -23,3 +23,18 @@ Agents and humans can edit `examples.txt` to add more cases.
 ./examples/transcribe/examples.sh            # all videos + urls.txt
 FORMAT=txt MODEL=small ./examples/transcribe/examples.sh
 ```
+
+## Jarvis voice example
+
+`jarvis/` synthesizes Jarvis-style phrases with the `voice-tts` CPU model
+(`packages/pipelines/python/voice`). Unzip the trained artifact there first:
+
+```bash
+cd examples/jarvis
+unzip voice-tts-models.zip
+./examples.sh          # generate + speak each line (afplay on macOS)
+./examples.sh --no-play # only write WAVs -> outputs/audio/
+```
+
+`phrases.txt` holds Jarvis-style Iron Man lines; edit it freely. The zip and generated audio are
+gitignored — grab the artifact from the `voice-tts-models` CI workflow run.

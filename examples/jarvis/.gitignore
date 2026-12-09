@@ -1,0 +1,6 @@
+voice-tts-models.zip
+voice-tts-models/
+checkpoints/
+exports/
+outputs/
+*.wav

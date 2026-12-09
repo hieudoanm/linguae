@@ -12,14 +12,16 @@ from torch import nn
 
 
 class ConvBlock(nn.Module):
-    def __init__(self, cin: int, cout: int, kernel: int = 5) -> None:
+    def __init__(self, cin: int, cout: int, kernel: int = 5, dropout: float = 0.0) -> None:
         super().__init__()
         pad = kernel // 2
         self.net = nn.Sequential(
             nn.Conv1d(cin, cout, kernel, padding=pad),
             nn.GELU(),
+            nn.Dropout(dropout),
             nn.Conv1d(cout, cout, kernel, padding=pad),
             nn.GELU(),
+            nn.Dropout(dropout),
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -41,10 +43,10 @@ class DurationPredictor(nn.Module):
 
 
 class MelDecoder(nn.Module):
-    def __init__(self, dim: int, n_mels: int, n_layers: int = 4) -> None:
+    def __init__(self, dim: int, n_mels: int, n_layers: int = 4, dropout: float = 0.0) -> None:
         super().__init__()
         self.inp = nn.Conv1d(dim, dim, 5, padding=2)
-        self.blocks = nn.ModuleList(ConvBlock(dim, dim) for _ in range(n_layers))
+        self.blocks = nn.ModuleList(ConvBlock(dim, dim, dropout=dropout) for _ in range(n_layers))
         self.out = nn.Conv1d(dim, n_mels, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -66,6 +68,7 @@ class MicroTTS(nn.Module):
         mel_layers: int = 4,
         min_char_sec: float = 0.03,
         max_char_sec: float = 1.0,
+        dropout: float = 0.0,
     ) -> None:
         super().__init__()
         self.min_char_sec = min_char_sec
@@ -74,11 +77,12 @@ class MicroTTS(nn.Module):
         self.encoder = nn.Sequential(
             nn.Conv1d(d_model, d_model, 5, padding=2),
             nn.GELU(),
-            ConvBlock(d_model, d_model),
-            ConvBlock(d_model, d_model),
+            nn.Dropout(dropout),
+            ConvBlock(d_model, d_model, dropout=dropout),
+            ConvBlock(d_model, d_model, dropout=dropout),
         )
         self.duration = DurationPredictor(d_model)
-        self.decoder = MelDecoder(d_model, n_mels, mel_layers)
+        self.decoder = MelDecoder(d_model, n_mels, mel_layers, dropout=dropout)
 
     def encode(self, text_ids: torch.Tensor, text_mask: torch.Tensor) -> torch.Tensor:
         """(B, T) -> (B, d_model, T) hidden states."""

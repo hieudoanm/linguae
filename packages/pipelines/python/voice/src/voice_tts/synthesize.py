@@ -16,7 +16,7 @@ def synthesize(
     text: str,
     output: str,
     cfg: dict | None = None,
-    gl_iterations: int = 32,
+    gl_iterations: int = 64,
 ) -> str:
     device = torch.device("cpu")
     model, vocab, model_cfg = load_checkpoint(checkpoint, device)
@@ -45,6 +45,10 @@ def synthesize(
         fmin=mel_cfg.get("fmin", 0.0),
         fmax=mel_cfg.get("fmax"),
     )
+    wav = wav - wav.mean()  # remove DC offset from GL inversion
+    peak = wav.abs().max()
+    if peak > 1e-6:
+        wav = wav / peak * 0.95  # normalize: model output is ~20 dB too quiet
     out = Path(output)
     out.parent.mkdir(parents=True, exist_ok=True)
     save_wav(str(out), wav.numpy(), sr)
