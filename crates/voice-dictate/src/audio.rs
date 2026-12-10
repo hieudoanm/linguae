@@ -334,6 +334,7 @@ fn parse_pactl_sources(text: &str) -> Vec<InputDevice> {
 mod tests {
     use super::*;
 
+    #[cfg(target_os = "macos")]
     #[test]
     fn avfoundation_parser_keeps_only_audio_devices() {
         let text = "[AVFoundation indev @ 0x1] AVFoundation video devices:\n\
