@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Download the Jarvis voice dataset from Hugging Face"
 requires-python = "==3.15.2"
 dependencies = [
-    "huggingface-hub==1.7.2",
+    "huggingface-hub==1.33.0",
     "pyarrow==26.0.1",
     "python-dotenv==1.2.4",
     "soundfile==0.14.0",
