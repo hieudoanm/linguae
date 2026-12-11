@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Version updates are handled by Renovate; this entry exists only to
+  # scope security-update ignores. open-pull-requests-limit: 0 keeps
+  # Dependabot from opening version-update PRs.
+  - package-ecosystem: pip
+    directory: '/packages/pipelines/python/voice-xtts'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      # torch and torchaudio are pinned as a matched pair (==2.5.1);
+      # bumping either alone is unsatisfiable, so Dependabot's single-dep
+      # security updates always fail. Upgrade both together manually.
+      - dependency-name: 'torch'
+      - dependency-name: 'torchaudio'
