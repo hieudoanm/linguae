@@ -21,7 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 onnx = ["onnx==1.23.2"]
-dev = ["pytest==9.2.0", "ruff==0.17.6"]
+dev = ["pytest==9.2.0", "ruff==0.17.7"]
 
 [project.scripts]
 voice-tts = "voice_tts.__main__:main"
