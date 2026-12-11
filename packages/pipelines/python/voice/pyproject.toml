@@ -7,7 +7,7 @@ name = "voice-tts"
 version = "0.1.0"
 description = "CPU-first neural TTS / voice-cloning pipeline for the Jarvis dataset"
 readme = "README.md"
-requires-python = "==3.15.2"
+requires-python = "==3.15.3"
 license = { text = "MIT" }
 dependencies = [
     "torch==2.15.0",
